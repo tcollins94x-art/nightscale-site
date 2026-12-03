@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nightscale.co.uk/sitemap.xml
