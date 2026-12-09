@@ -258,6 +258,37 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .mini-facts b{font-size:1.25rem;font-weight:500;letter-spacing:-.02em}
 .mini-facts span{color:var(--soft);font-weight:300;font-size:.92rem}
 @media (max-width:560px){.mini-facts{grid-template-columns:1fr}}
+
+/* ===== 3 pillars: Sales (blue) · Marketing (indigo) · Delivery (soft violet) ===== */
+:root{--sales:#2563EB;--mkt:#6366F1;--del:#8B5CF6}
+[data-p="sales"]{--pc:var(--sales);--pg:linear-gradient(var(--sales),var(--sales));--pt:#EEF4FF}
+[data-p="marketing"]{--pc:var(--mkt);--pg:linear-gradient(var(--mkt),var(--mkt));--pt:#EFEFFE}
+[data-p="delivery"]{--pc:var(--del);--pg:linear-gradient(var(--del),var(--del));--pt:#F4EFFE}
+.pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:500;padding:6px 13px;border-radius:999px;background:var(--pt);color:var(--pc);text-decoration:none;white-space:nowrap}
+.pchip i{width:7px;height:7px;border-radius:50%;background:var(--pg,var(--pc))}
+/* Pillar panels (services) */
+.intro .wrap{padding-block:clamp(48px,7vw,80px) 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.intro h1{font-size:clamp(2.2rem,4.8vw,3.6rem);max-width:20ch}
+.pillars{display:flex;flex-direction:column;gap:20px}
+.pillar{border-radius:26px;border:1px solid var(--line);background:linear-gradient(150deg,var(--pt),#fff 62%);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px)}
+.pillar .side{display:flex;flex-direction:column;gap:16px}
+.pillar .num{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);font-weight:500}
+.pillar h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.pillar .side p{color:var(--soft);font-weight:300}
+.pillar .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.pillar .links a{color:var(--pc);font-weight:500;text-decoration:none}
+.pillar .links a:hover{text-decoration:underline}
+.pillar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pillar li{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.pillar li b{font-weight:500;display:flex;align-items:center;gap:8px}
+.pillar li b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);flex:none}
+.pillar li span{color:var(--soft);font-weight:300;font-size:.95rem}
+@media (max-width:860px){.pillar{grid-template-columns:1fr}}
+@media (max-width:520px){.pillar ul{grid-template-columns:1fr}}
+.audit-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.audit-card p{color:var(--soft);font-weight:300}
+
 </style>
 
 </head>
@@ -360,10 +391,10 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
       <div class="stack">
         <span class="kicker">About the founder</span>
         <h2>Commercial experience, built into AI.</h2>
-        <p>Nightscale was founded by Tom Collins. Tom spent years in senior roles across B2B sales, B2C sales and recruitment, many of them selling directly to the directors of multimillion-pound organisations, and closed <strong>more than £2m in sales</strong> along the way.</p>
+        <p>Nightscale was founded by Tom Collins. Tom spent years in senior roles across B2B sales, B2C sales and recruitment, many of them selling directly to the directors of multimillion-pound organisations, and closed <strong>more than £6m in sales</strong> along the way.</p>
         <p>He has been <strong>building with AI since 2020</strong>. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
         <p>Nightscale exists to remove that cap. We start with how your business wins and delivers work, then build the AI systems that let it do more of both.</p>
-        <div class="mini-facts"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£2m+</b><span>Closed in sales</span></div><div><b>Director-level</b><span>B2B selling</span></div></div>
+        <div class="mini-facts"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£6m+</b><span>Closed in sales</span></div><div><b>Director-level</b><span>B2B selling</span></div></div>
       </div>
     </div>
   </section>
@@ -391,17 +422,15 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 </template>
 
 <template id="t-services">
-  <section class="page-hero"><div class="wrap">
-    <span class="crumbs"><a href="#home">Home</a> / Services</span>
-    <h1>AI systems for every kind of B2B business.</h1>
-    <p class="lede">From professional services to manufacturing, the same problems hold growth back: too few conversations, slow follow-up and too much admin. We build the systems that fix them.</p>
-    <div class="stats" data-stats></div>
-    <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Book a free audit <span class="ac" aria-hidden="true">→</span></a>
+  <section class="intro"><div class="wrap">
+    <span class="kicker">Services</span>
+    <h1>Three pillars. One growth partner.</h1>
+    <p class="lede">We build AI systems across sales, marketing and delivery. Start with the free audit and we'll tell you which to build first.</p>
+    <div class="pchips" data-pchips></div>
   </div></section>
-  <div data-strip></div>
-  <section class="band"><div class="wrap">
-    <div class="head center"><span class="kicker">Services</span><h2>What we build.</h2><p class="lede">Start with the free audit and we'll tell you which one to build first.</p></div>
-    <div class="cards" data-cards></div>
+  <section class="band" style="padding-top:40px"><div class="wrap">
+    <div class="pillars" data-pillars></div>
+    <div class="audit-card" style="margin-top:20px"><div class="stack" style="gap:4px"><span class="kicker">Start here · Free · 30 minutes</span><h3>Not sure which to build first?</h3><p>The free AI audit maps where AI can win you customers and save your team time.</p></div><a class="ghost" href="#ai-audit">About the audit →</a></div>
   </div></section>
   <section class="band t"><div class="wrap">
     <div class="head center"><span class="kicker">Sectors</span><h2>Built for businesses across B2B.</h2><p class="lede">If you sell to other businesses, the same systems apply. Here's how they fit some of the sectors we build for.</p></div>
@@ -533,7 +562,7 @@ const CONFIG = {
 /* ====================== */
 
 const STATS = [
-  {b:"£2m+", s:"closed in sales"},
+  {b:"£6m+", s:"closed in sales"},
   {b:"Since 2020", s:"building with AI"},
   {b:"30 min", s:"free AI audit"},
   {b:"Fixed", s:"project pricing"}
@@ -548,6 +577,19 @@ const SERVICES = [
   {id:"lead-generation", tag:"Pipeline", t:"AI lead generation", d:"Targeted lists, researched cold email and follow-up that books meetings with the right buyers."},
   {id:"crm-automation", tag:"Conversion", t:"CRM & sales automation", d:"Instant lead response, CRM updates and reactivation of the leads you already have."},
   {id:"ai-agents", tag:"Agents", t:"Custom AI agents", d:"Agents for research, support and internal requests, with clear limits and monitoring."}
+];
+
+/* The 3 pillars. Colours live in CSS ([data-p="..."]). Edit copy here. */
+const PILLARS = [
+  {id:"sales", n:"Sales", h:"Win more of the right clients.", d:"Systems that find buyers, start conversations and keep every lead moving until it books.",
+   items:[["AI lead generation","Targeted lists, researched cold email and follow-up that books meetings."],["Speed to lead","Every enquiry answered and qualified in minutes, day or night."],["Reply handling","Replies sorted, answered in your voice and followed up."],["CRM & reactivation","Pipelines that update themselves, and old leads brought back to life."]],
+   links:[["lead-generation","AI lead generation"],["crm-automation","CRM & sales automation"]]},
+  {id:"marketing", n:"Marketing", h:"Stay in front of your buyers.", d:"The marketing work that eats your week, automated and checked by you before anything goes out.",
+   items:[["Client reporting","Weekly reports with AI commentary, built from the data you already have."],["Campaigns & nurture","Personalised follow-up that keeps past enquiries and clients warm."],["Lead magnets","Tailored audits and mock-ups that give prospects a reason to talk."],["Content drafts","Posts and emails drafted in your tone of voice, ready for review."]],
+   links:[["ai-audit","Talk it through on a free audit"]]},
+  {id:"delivery", n:"Delivery", h:"Serve more clients, faster.", d:"Systems that take admin off your team, so every client gets a faster, smoother service.",
+   items:[["Client onboarding","Forms, welcome emails, folders and set-up handled automatically."],["Inbox triage","Incoming emails sorted, answered or escalated."],["Business brain","An internal assistant that answers from your own documents."],["Custom AI agents","Agents with one clear job, connected to your tools and checked."]],
+   links:[["ai-automation","AI automation"],["ai-agents","Custom AI agents"]]}
 ];
 
 const SECTORS = [
@@ -595,6 +637,8 @@ function fill(root){
     el.innerHTML = `<div class="strip"><div class="wrap strip-in"><span class="kicker" style="color:var(--faint)">Tools we build with</span><div class="marquee"><div class="track">${items}<span class="dup" style="display:contents" aria-hidden="true">${items}</span></div></div></div></div>`;
   });
   root.querySelectorAll("[data-cards]").forEach(el=>{el.innerHTML = SERVICES.map(s=>`<a class="card" href="#${s.id}"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="go">Learn more <span aria-hidden="true">→</span></span></a>`).join("")});
+  root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i><span class="pl">${esc(p.n)}</span></span>`).join("")});
+  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></article>`).join("")});
   root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=>`<div class="sector"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")});
   root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li><span class="n">0${i+1}</span>${s.opt?'<span class="opt">Optional</span>':""}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
