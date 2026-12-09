@@ -261,13 +261,15 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .mini-facts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
 
 /* ===== 3 pillars: Sales (blue) · Marketing (indigo) · Delivery (soft violet) ===== */
-:root{--sales:#2563EB;--mkt:#6366F1;--del:#8B5CF6}
-[data-p="sales"]{--pc:var(--sales);--pt:#EEF4FF}
-[data-p="marketing"]{--pc:var(--mkt);--pt:#EFEFFE}
-[data-p="delivery"]{--pc:var(--del);--pt:#F4EFFE}
+:root{--sales:#2563EB;--del:#8B5CF6;--blend:linear-gradient(90deg,#2563EB,#8B5CF6)}
+[data-p="sales"]{--pc:var(--sales);--pg:linear-gradient(var(--sales),var(--sales));--pt:#EEF4FF}
+[data-p="marketing"]{--pc:var(--sales);--pg:var(--blend);--pt:#F1F0FE}
+/* Marketing = the blue-to-purple blend, so text accents get gradient text */
+em[data-p="marketing"],[data-p="marketing"] :is(.go,.num,.links a,.pl){background:var(--blend);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-p="delivery"]{--pc:var(--del);--pg:linear-gradient(var(--del),var(--del));--pt:#F4EFFE}
 .pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .pchip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:500;padding:6px 13px;border-radius:999px;background:var(--pt);color:var(--pc);text-decoration:none;white-space:nowrap}
-.pchip i{width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.pchip i{width:7px;height:7px;border-radius:50%;background:var(--pg,var(--pc))}
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;width:760px;height:560px;right:-200px;top:-80px;background:radial-gradient(closest-side,rgba(37,99,235,.09),transparent),radial-gradient(closest-side at 30% 70%,rgba(139,92,246,.06),transparent);filter:blur(30px);pointer-events:none;z-index:-1}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);max-width:13ch}
@@ -278,7 +280,9 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 /* Pillar cards (home) */
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:960px){.pgrid{grid-template-columns:1fr}}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0;border-top:3px solid var(--pc)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pg)}
+.pcard .cap{font-size:.84rem;color:var(--faint)}
 .pcard p{color:var(--soft);font-weight:300;font-size:.97rem}
 .pcard svg{width:100%;height:auto;display:block}
 .pcard .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--soft)}
@@ -301,7 +305,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .pillar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pillar li{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .pillar li b{font-weight:500;display:flex;align-items:center;gap:8px}
-.pillar li b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc);flex:none}
+.pillar li b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);flex:none}
 .pillar li span{color:var(--soft);font-weight:300;font-size:.95rem}
 @media (max-width:860px){.pillar{grid-template-columns:1fr}}
 @media (max-width:520px){.pillar ul{grid-template-columns:1fr}}
@@ -333,7 +337,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .build .stack p{color:var(--soft);font-weight:300}
 .build ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .build li{display:flex;gap:10px;color:var(--soft);font-weight:300}
-.build li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc);margin-top:.62em;flex:none}
+.build li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);margin-top:.62em;flex:none}
 .build .tags{justify-content:flex-start}
 .build .tags span{background:var(--paper);color:var(--soft)}
 .disclose{font-size:.8rem;color:var(--faint)}
@@ -646,13 +650,13 @@ const SERVICES = [
 
 /* The 3 pillars. Colours live in CSS ([data-p="..."]). Edit copy here. */
 const PILLARS = [
-  {id:"sales", n:"Sales", h:"Win more of the right clients.", d:"Systems that find buyers, start conversations and keep every lead moving until it books.", metric:"Meetings booked", end:20, mid:"170 100, 215 28",
+  {id:"sales", n:"Sales", h:"Win more of the right clients.", d:"Systems that find buyers, start conversations and keep every lead moving until it books.", cap:"Meetings booked each month, same team",
    items:[["AI lead generation","Targeted lists, researched cold email and follow-up that books meetings."],["Speed to lead","Every enquiry answered and qualified in minutes, day or night."],["Reply handling","Replies sorted, answered in your voice and followed up."],["CRM & reactivation","Pipelines that update themselves, and old leads brought back to life."]],
    links:[["lead-generation","AI lead generation"],["crm-automation","CRM & sales automation"]]},
-  {id:"marketing", n:"Marketing", h:"Stay in front of your buyers.", d:"The marketing work that eats your week, automated and checked by you before anything goes out.", metric:"Campaigns sent", end:28, mid:"150 100, 230 44",
+  {id:"marketing", n:"Marketing", h:"Stay in front of your buyers.", d:"The marketing work that eats your week, automated and checked by you before anything goes out.", cap:"Campaigns and reports going out each week",
    items:[["Client reporting","Weekly reports with AI commentary, built from the data you already have."],["Campaigns & nurture","Personalised follow-up that keeps past enquiries and clients warm."],["Lead magnets","Tailored audits and mock-ups that give prospects a reason to talk."],["Content drafts","Posts and emails drafted in your tone of voice, ready for review."]],
    links:[["ai-audit","Talk it through on a free audit"]]},
-  {id:"delivery", n:"Delivery", h:"Serve more clients, faster.", d:"Systems that take admin off your team, so every client gets a faster, smoother service.", metric:"Clients served", end:24, mid:"190 102, 225 34",
+  {id:"delivery", n:"Delivery", h:"Serve more clients, faster.", d:"Systems that take admin off your team, so every client gets a faster, smoother service.", cap:"Admin hours down, clients served up",
    items:[["Client onboarding","Forms, welcome emails, folders and set-up handled automatically."],["Inbox triage","Incoming emails sorted, answered or escalated."],["Business brain","An internal assistant that answers from your own documents."],["Custom AI agents","Agents with one clear job, connected to your tools and checked."]],
    links:[["ai-automation","AI automation"],["ai-agents","Custom AI agents"]]}
 ];
@@ -708,23 +712,38 @@ function fill(root){
     el.innerHTML = `<div class="strip"><div class="wrap strip-in"><span class="kicker" style="color:var(--faint)">Tools we build with</span><div class="marquee"><div class="track">${items}<span class="dup" style="display:contents" aria-hidden="true">${items}</span></div></div></div></div>`;
   });
   root.querySelectorAll("[data-cards]").forEach(el=>{el.innerHTML = SERVICES.map(s=>`<a class="card" href="#${s.id}"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="go">Learn more <span aria-hidden="true">→</span></span></a>`).join("")});
-  root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i>${esc(p.n)}</span>`).join("")});
-  root.querySelectorAll("[data-pcards]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<div class="pcard fx" data-p="${p.id}"><span class="pchip" data-p="${p.id}" style="align-self:flex-start"><i></i>0${i+1} · ${esc(p.n)}</span><h3>${esc(p.h)}</h3>${miniChart(p)}<div class="legend"><span><i style="background:var(--pc)"></i>${esc(p.metric)}</span><span><i style="background:#C9C9C4"></i>Team hours</span></div><p>${esc(p.d)}</p><a class="go" href="#services">What we build →</a></div>`).join("")});
+  root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i><span class="pl">${esc(p.n)}</span></span>`).join("")});
+  root.querySelectorAll("[data-pcards]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<div class="pcard fx" data-p="${p.id}"><span class="pchip" data-p="${p.id}" style="align-self:flex-start"><i></i><span class="pl">0${i+1} · ${esc(p.n)}</span></span><h3>${esc(p.h)}</h3>${GRAPHICS[p.id]()}<span class="cap">${esc(p.cap)}</span><p>${esc(p.d)}</p><a class="go" href="#services">What we build →</a></div>`).join("")});
   root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<article class="pillar fx" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></article>`).join("")});
   root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=> s.other
     ? `<div class="scard other fx"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><a data-cal href="${CONFIG.BOOKING_URL}">Get in touch →</a></div>`
-    : `<div class="scard fx" data-p="${s.p[0]}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.p.map(x=>`<span data-p="${x}">${esc(PILLARS.find(p=>p.id===x).n)}</span>`).join("")}</div></div>`).join("")});
-  root.querySelectorAll("[data-bcards]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<a class="bcard fx" data-p="${b.p}" href="#builds"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i>${esc(PILLARS.find(p=>p.id===b.p).n)}</span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p></div></a>`).join("")});
-  root.querySelectorAll("[data-builds]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<article class="build fx" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="stack" style="gap:14px"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i>${esc(PILLARS.find(p=>p.id===b.p).n)}</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">${esc(b.t)}</h2><p>${esc(b.d)}</p><ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${b.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="disclose">Demo build shown with sample data.</span></div></article>`).join("")});
+    : `<div class="scard fx" data-p="${s.p[0]}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.p.map(x=>`<span data-p="${x}"><span class="pl">${esc(PILLARS.find(p=>p.id===x).n)}</span></span>`).join("")}</div></div>`).join("")});
+  root.querySelectorAll("[data-bcards]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<a class="bcard fx" data-p="${b.p}" href="#builds"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${esc(PILLARS.find(p=>p.id===b.p).n)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p></div></a>`).join("")});
+  root.querySelectorAll("[data-builds]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<article class="build fx" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="stack" style="gap:14px"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${esc(PILLARS.find(p=>p.id===b.p).n)}</span></span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">${esc(b.t)}</h2><p>${esc(b.d)}</p><ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${b.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="disclose">Demo build shown with sample data.</span></div></article>`).join("")});
   root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li><span class="n">0${i+1}</span>${s.opt?'<span class="opt">Optional</span>':""}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
   root.querySelectorAll("[data-cta]").forEach(el=>{el.innerHTML = `<div class="cta"><span class="kicker">Free AI audit</span><h2>Let's talk.</h2><p class="lede">Book a free 30-minute call. We'll look at how your business runs today and show you where AI can help it grow.</p>${CAL("Book your free audit")}<p style="color:var(--faint);font-size:.92rem">Or email tom@nightscale.co.uk</p></div>`});
   renderPrice(root);
 }
-function miniChart(p){
-  const out = `M12 104 L60 101 C${p.mid}, 288 ${p.end}`;
-  return `<svg viewBox="0 0 300 124" role="img" aria-label="${esc(p.metric)} rise while team hours stay flat"><g stroke="#E3E3DF"><line x1="12" y1="30" x2="288" y2="30"/><line x1="12" y1="70" x2="288" y2="70"/><line x1="12" y1="110" x2="288" y2="110"/></g><path d="${out} L288 110 L12 110Z" fill="var(--pc)" fill-opacity=".08"/><path d="M12 100 L288 97" fill="none" stroke="#C9C9C4" stroke-width="3" stroke-linecap="round"/><path d="${out}" fill="none" stroke="var(--pc)" stroke-width="3" stroke-linecap="round"/><circle cx="288" cy="${p.end}" r="5" fill="var(--pc)" stroke="#fff" stroke-width="2"/></svg>`;
-}
+/* One graphic per pillar, each showing a different kind of gain. Figures are illustrative. */
+const GRAPHICS = {
+  sales(){ // bars: meetings per month jump after go-live
+    const h=[20,22,21,24,42,60,78,98];
+    const bars=h.map((v,i)=>`<rect x="${14+i*35}" y="${112-v}" width="22" height="${v}" rx="5" fill="${i<4?'#E3E3DF':'#2563EB'}" ${i<4?'':`fill-opacity="${.55+i*.06}"`}/>`).join("");
+    return `<svg viewBox="0 0 300 124" role="img" aria-label="Bar chart: meetings booked each month rise after systems go live"><line x1="6" y1="112" x2="294" y2="112" stroke="#E3E3DF"/>${bars}<line x1="149" y1="4" x2="149" y2="112" stroke="#2563EB" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="155" y="12" font-family="DM Sans, sans-serif" font-size="11" fill="#2563EB">Systems go live</text></svg>`;
+  },
+  marketing(){ // calendar grid filling up week by week
+    const filled=[2,4,7,10]; let sq="";
+    filled.forEach((n,r)=>{ for(let c=0;c<10;c++) sq+=`<rect x="${52+c*23}" y="${8+r*27}" width="17" height="17" rx="4" fill="${c<n?'url(#gm)':'#EEEEEB'}"/>`; });
+    const labels=filled.map((_,r)=>`<text x="8" y="${21+r*27}" font-family="DM Sans, sans-serif" font-size="11" fill="#8D8D92">Wk ${r+1}</text>`).join("");
+    return `<svg viewBox="0 0 300 124" role="img" aria-label="Calendar grid: campaigns and reports going out fill more of each week"><defs><linearGradient id="gm" x1="52" x2="276" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>${labels}${sq}</svg>`;
+  },
+  delivery(){ // before/after bars: admin hours down, clients served up
+    const t=(x,y,v,c,w)=>`<text x="${x}" y="${y}" font-family="DM Sans, sans-serif" font-size="11" fill="${c}" ${w?'font-weight="500"':''}>${v}</text>`;
+    const bar=(y,w,c)=>`<rect x="8" y="${y}" width="${w}" height="12" rx="6" fill="${c}"/>`;
+    return `<svg viewBox="0 0 300 124" role="img" aria-label="Before and after: admin hours per week fall while clients served rise">${t(8,12,"Admin hours a week","#5F5F63")}${bar(20,220,"#E3E3DF")}${t(236,30,"32h","#8D8D92")}${bar(36,56,"#8B5CF6")}${t(72,46,"8h","#8B5CF6",1)}${t(8,72,"Clients served","#5F5F63")}${bar(80,92,"#E3E3DF")}${t(108,90,"12","#8D8D92")}${bar(96,232,"#8B5CF6")}${t(248,106,"30","#8B5CF6",1)}<g font-family="DM Sans, sans-serif" font-size="10" fill="#8D8D92"><rect x="196" y="4" width="8" height="8" rx="2" fill="#E3E3DF"/><text x="208" y="11">Before</text><rect x="246" y="4" width="8" height="8" rx="2" fill="#8B5CF6"/><text x="258" y="11">After</text></g></svg>`;
+  }
+};
 function renderPrice(root){
   (root||document).querySelectorAll("[data-price]").forEach(el=>{
     el.innerHTML = showPricing ? `<p class="price-line">Projects from <b>${esc(CONFIG.PRICE_FROM)}</b>. ${esc(CONFIG.PRICE_NOTE)}</p>` : "";
