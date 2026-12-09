@@ -258,7 +258,6 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .mini-facts b{font-size:1.25rem;font-weight:500;letter-spacing:-.02em}
 .mini-facts span{color:var(--soft);font-weight:300;font-size:.92rem}
 @media (max-width:560px){.mini-facts{grid-template-columns:1fr}}
-.mini-facts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
 
 /* ===== 3 pillars: Sales (blue) · Marketing (indigo) · Delivery (soft violet) ===== */
 :root{--sales:#2563EB;--mkt:#6366F1;--del:#8B5CF6}
@@ -268,35 +267,6 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .pchip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:500;padding:6px 13px;border-radius:999px;background:var(--pt);color:var(--pc);text-decoration:none;white-space:nowrap}
 .pchip i{width:7px;height:7px;border-radius:50%;background:var(--pg,var(--pc))}
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:760px;height:560px;right:-200px;top:-80px;background:radial-gradient(closest-side,rgba(37,99,235,.09),transparent),radial-gradient(closest-side at 30% 70%,rgba(139,92,246,.06),transparent);filter:blur(30px);pointer-events:none;z-index:-1}
-.hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);max-width:13ch}
-.hero h1 em{font-style:normal;color:var(--pc)}
-.hero .wrap{gap:24px}
-.hero-note{font-size:.88rem;color:var(--faint);margin-top:-8px}
-.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:980px;margin-top:28px;text-align:left}
-.fcard{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -28px color-mix(in srgb,var(--pc) 60%,transparent);animation:float 6s ease-in-out infinite}
-.fcard:nth-child(2){animation-delay:-2s;transform:translateY(-10px)}
-.fcard:nth-child(3){animation-delay:-4s}
-.fcard i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.85rem;color:#fff;background:var(--pc)}
-.fcard b{display:block;font-weight:500;font-size:.95rem;line-height:1.3}
-.fcard span{display:block;font-size:.8rem;color:var(--faint);line-height:1.35}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@media (max-width:860px){.feed{grid-template-columns:1fr;max-width:420px}.fcard:nth-child(2){transform:none}}
-
-/* Pillar cards (home) */
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:960px){.pgrid{grid-template-columns:1fr}}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pg)}
-.pcard .cap{font-size:.84rem;color:var(--faint)}
-.pcard p{color:var(--soft);font-weight:300;font-size:.97rem}
-.pcard svg{width:100%;height:auto;display:block}
-.pcard .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--soft)}
-.pcard .legend span{display:flex;align-items:center;gap:8px}
-.pcard .legend i{width:16px;height:3px;border-radius:2px}
-.pcard .go{margin-top:auto;font-weight:500;color:var(--pc);text-decoration:none}
-
 /* Pillar panels (services) */
 .intro .wrap{padding-block:clamp(48px,7vw,80px) 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .intro h1{font-size:clamp(2.2rem,4.8vw,3.6rem);max-width:20ch}
@@ -319,45 +289,6 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .audit-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .audit-card p{color:var(--soft);font-weight:300}
 
-/* Sectors (focused) */
-.scards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:960px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.scards{grid-template-columns:1fr}}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.scard p{color:var(--soft);font-weight:300;font-size:.97rem}
-.scard .tags{justify-content:flex-start;margin-top:auto}
-.scard .tags span{background:var(--pt);color:var(--pc)}
-.scard.other{background:linear-gradient(150deg,#EEF4FF,#F4EFFE);border-color:#D9DCFB}
-.scard.other a{font-weight:500;color:var(--blue);text-decoration:none;margin-top:auto}
-
-/* Builds */
-.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:960px){.bgrid{grid-template-columns:1fr}}
-.bcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;min-width:0;transition:transform .2s ease,border-color .2s ease}
-.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
-.bcard img,.build img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
-.bcard .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px}
-.bcard p{color:var(--soft);font-weight:300;font-size:.95rem}
-.builds{display:flex;flex-direction:column;gap:24px}
-.build{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.5vw,28px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
-.build img{border-radius:16px;border:1px solid var(--line)}
-.build .stack p{color:var(--soft);font-weight:300}
-.build ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.build li{display:flex;gap:10px;color:var(--soft);font-weight:300}
-.build li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);margin-top:.62em;flex:none}
-.build .tags{justify-content:flex-start}
-.build .tags span{background:var(--paper);color:var(--soft)}
-.disclose{font-size:.8rem;color:var(--faint)}
-@media (max-width:860px){.build{grid-template-columns:1fr}}
-
-/* Soft gradient brush that follows the cursor (cards, panels, sections) */
-.fx{position:relative;isolation:isolate;overflow:hidden}
-.fx::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:var(--fs,460px);height:var(--fs,460px);left:calc(var(--mx,50%) - var(--fs,460px)/2);top:calc(var(--my,50%) - var(--fs,460px)/2);border-radius:50%;
-  background:radial-gradient(closest-side at 42% 45%,color-mix(in srgb,var(--pc,#2563EB) 26%,transparent),transparent),radial-gradient(closest-side at 62% 58%,color-mix(in srgb,#8B5CF6 18%,transparent),transparent);
-  filter:blur(34px);opacity:0;transition:opacity .45s ease}
-section.fx{--fs:900px}
-section.fx::after{filter:blur(60px)}
-@media (hover:hover){.fx:hover::after{opacity:1}section.fx:hover::after{opacity:.55}}
 </style>
 
 </head>
@@ -368,7 +299,6 @@ section.fx::after{filter:blur(60px)}
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#home">Home</a>
       <a href="#services">Services</a>
-      <a href="#builds">Builds</a>
     </nav>
     <div class="nav-right">
       <a class="talk sm" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -388,7 +318,6 @@ section.fx::after{filter:blur(60px)}
     </div>
     <nav aria-label="Footer">
       <a href="#services">Services</a>
-      <a href="#builds">Builds</a>
       <a href="#ai-audit">Free AI audit</a>
       <a href="#ai-automation">AI automation</a>
       <a href="#lead-generation">Lead generation</a>
@@ -405,47 +334,44 @@ section.fx::after{filter:blur(60px)}
 <template id="t-home">
   <section class="hero">
     <div class="wrap">
-      <span class="kicker">AI growth partner for B2B companies</span>
-      <h1>Sell <em data-p="sales">more</em>. Market <em data-p="marketing">smarter</em>. Deliver <em data-p="delivery">faster</em>.</h1>
-      <p class="lede">AI systems for B2B companies across sales, marketing and delivery, so your team does more without adding headcount.</p>
-      <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Book a free AI audit <span class="ac" aria-hidden="true">→</span></a>
-      <span class="hero-note">30 minutes · No obligation · You keep the ideas</span>
-      <div class="feed" aria-label="Examples of what our systems do">
-        <div class="fcard" data-p="sales"><i>✓</i><div><b>Meeting booked</b><span>Sales · SaaS director · 2 min ago</span></div></div>
-        <div class="fcard" data-p="marketing"><i>✓</i><div><b>14 client reports sent</b><span>Marketing · AI commentary added</span></div></div>
-        <div class="fcard" data-p="delivery"><i>✓</i><div><b>New client onboarded</b><span>Delivery · Kick-off call booked</span></div></div>
-      </div>
-      <span class="illus">Example activity from our systems</span>
+      <h1>Your AI growth partner for B2B companies.</h1>
+      <p class="lede">We design and build AI systems that win more customers, speed up delivery and take repetitive work off your team, so your business can grow without growing its overheads.</p>
+      <div class="stats" data-stats></div>
+      <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <div data-strip></div>
 
-  <section class="band fx">
+  <section class="band">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">How scale works</span>
         <h2>Same team. More output.</h2>
-        <p class="lede">Once AI systems take on the repetitive work in sales, marketing and delivery, your business handles far more without the workload growing with it.</p>
+        <p class="lede">Once AI systems take on the repetitive work, from email and admin to follow-up and reporting, your business can handle far more without the workload growing with it.</p>
       </div>
-      <div class="pgrid" data-pcards></div>
-      <p class="illus" style="text-align:center;margin-top:18px">Illustration of the principle, not client data.</p>
+      <div class="curve">
+        <div class="stack" style="gap:14px">
+          <h3>Output grows. Headcount doesn't have to.</h3>
+          <div class="legend"><span><i style="background:#2563EB"></i>Work handled</span><span><i style="background:#C9C9C4"></i>Team hours</span></div>
+          <span class="illus">Illustration of the principle, not client data.</span>
+        </div>
+        <svg viewBox="0 0 520 190" role="img" aria-label="Line chart: work handled rises steeply after systems go live while team hours stay flat">
+          <g stroke="#E3E3DF" stroke-width="1"><line x1="20" y1="40" x2="500" y2="40"/><line x1="20" y1="95" x2="500" y2="95"/><line x1="20" y1="150" x2="500" y2="150"/></g>
+          <line x1="140" y1="20" x2="140" y2="160" stroke="#2563EB" stroke-opacity=".35" stroke-dasharray="3 4"/>
+          <text x="148" y="30" font-family="DM Sans, sans-serif" font-size="12" fill="#2563EB">Systems go live</text>
+          <path d="M20 135 L140 132 C220 120 300 80 380 52 S470 26 500 22" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+          <path d="M20 135 L140 132 C220 120 300 80 380 52 S470 26 500 22 L500 160 L20 160Z" fill="#2563EB" fill-opacity=".07"/>
+          <path d="M20 128 L500 124" fill="none" stroke="#C9C9C4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="500" cy="22" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>
+          <text x="20" y="182" font-family="DM Sans, sans-serif" font-size="12" fill="#8D8D92">Before</text>
+          <text x="500" y="182" text-anchor="end" font-family="DM Sans, sans-serif" font-size="12" fill="#8D8D92">Months after launch</text>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <section class="band t fx">
-    <div class="wrap">
-      <div class="head center">
-        <span class="kicker">Builds</span>
-        <h2>See it working.</h2>
-        <p class="lede">A few of the systems we've built, shown with sample data.</p>
-      </div>
-      <div class="bgrid" data-bcards></div>
-      <div style="display:flex;justify-content:center;margin-top:40px"><a class="ghost" href="#builds">See all builds →</a></div>
-    </div>
-  </section>
-
-  <section class="band">
+  <section class="band t">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">Why Nightscale</span>
@@ -459,21 +385,21 @@ section.fx::after{filter:blur(60px)}
     </div>
   </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap founder">
-      <div class="portrait"><picture><source srcset="founder.webp?v=3" type="image/webp"><img src="founder.jpg?v=3" alt="Tom Collins, founder of Nightscale" width="1200" height="1500" loading="lazy"></picture></div>
+      <div class="portrait"><picture><source srcset="/founder.webp?v=3" type="image/webp"><img src="/founder.jpg?v=3" alt="Tom Collins, founder of Nightscale" width="1200" height="1500" loading="lazy"></picture></div>
       <div class="stack">
         <span class="kicker">About the founder</span>
         <h2>Commercial experience, built into AI.</h2>
         <p>Nightscale was founded by Tom Collins. Tom spent years in senior roles across B2B sales, B2C sales and recruitment, many of them selling directly to the directors of multimillion-pound organisations, and closed <strong>more than £6m in sales</strong> along the way.</p>
         <p>He has been <strong>building with AI since 2020</strong>. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
         <p>Nightscale exists to remove that cap. We start with how your business wins and delivers work, then build the AI systems that let it do more of both.</p>
-        <div class="mini-facts two"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£6m+</b><span>Closed in sales</span></div></div>
+        <div class="mini-facts"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£6m+</b><span>Closed in sales</span></div><div><b>Director-level</b><span>B2B selling</span></div></div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band t">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">How it works</span>
@@ -485,14 +411,14 @@ section.fx::after{filter:blur(60px)}
     </div>
   </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap narrow">
       <div class="head center"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
       <div data-faq></div>
     </div>
   </section>
 
-  <section class="band"><div class="wrap" data-cta></div></section>
+  <section class="band t"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-services">
@@ -504,31 +430,19 @@ section.fx::after{filter:blur(60px)}
   </div></section>
   <section class="band" style="padding-top:40px"><div class="wrap">
     <div class="pillars" data-pillars></div>
-    <div class="audit-card fx" style="margin-top:20px"><div class="stack" style="gap:4px"><span class="kicker">Start here · Free · 30 minutes</span><h3>Not sure which to build first?</h3><p>The free AI audit maps where AI can win you customers and save your team time.</p></div><a class="ghost" href="#ai-audit">About the audit →</a></div>
+    <div class="audit-card" style="margin-top:20px"><div class="stack" style="gap:4px"><span class="kicker">Start here · Free · 30 minutes</span><h3>Not sure which to build first?</h3><p>The free AI audit maps where AI can win you customers and save your team time.</p></div><a class="ghost" href="#ai-audit">About the audit →</a></div>
   </div></section>
-  <section class="band t fx"><div class="wrap">
-    <div class="head center"><span class="kicker">Sectors</span><h2>Where we focus.</h2><p class="lede">We specialise in three kinds of B2B business, and the same systems carry over to most others.</p></div>
-    <div class="scards" data-sectors></div>
+  <section class="band t"><div class="wrap">
+    <div class="head center"><span class="kicker">Sectors</span><h2>Built for businesses across B2B.</h2><p class="lede">If you sell to other businesses, the same systems apply. Here's how they fit some of the sectors we build for.</p></div>
+    <div class="sectors" data-sectors></div>
   </div></section>
   <section class="band"><div class="wrap"><div class="head center"><span class="kicker">How it works</span><h2>Four simple steps.</h2></div><ol class="steps" data-steps></ol><div data-price></div></div></section>
   <section class="band t"><div class="wrap" data-cta></div></section>
 </template>
 
-<template id="t-builds">
-  <section class="intro"><div class="wrap">
-    <span class="kicker">Builds</span>
-    <h1>Systems we've built.</h1>
-    <p class="lede">Demo builds shown with sample data. Each one can be adapted to your tools, process and sector.</p>
-    <div class="pchips" data-pchips></div>
-  </div></section>
-  <section class="band" style="padding-top:40px"><div class="wrap">
-    <div class="builds" data-builds></div>
-  </div></section>
-  <section class="band t"><div class="wrap" data-cta></div></section>
-</template>
-
 <template id="t-ai-audit">
   <section class="page-hero"><div class="wrap">
+    <span class="crumbs"><a href="#home">Home</a> / <a href="#services">Services</a> / Free AI audit</span>
     <span class="kicker">Start here · Free · 30 minutes</span>
     <h1>Find out where AI can grow your business.</h1>
     <p class="lede">A 30-minute call where we look at how your business wins and delivers work today, then point out the two or three AI systems that would make the biggest difference.</p>
@@ -555,7 +469,8 @@ section.fx::after{filter:blur(60px)}
 
 <template id="t-ai-automation">
   <section class="page-hero"><div class="wrap">
-    <span class="kicker" data-p="delivery" style="color:var(--pc)">Delivery · Capacity</span>
+    <span class="crumbs"><a href="#home">Home</a> / <a href="#services">Services</a> / AI automation</span>
+    <span class="kicker">Capacity</span>
     <h1>Do more without adding headcount.</h1>
     <p class="lede">Repetitive work quietly caps how fast a business can grow. We find the tasks your team repeats every day and hand them to systems that do them in seconds.</p>
     <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -574,7 +489,8 @@ section.fx::after{filter:blur(60px)}
 
 <template id="t-lead-generation">
   <section class="page-hero"><div class="wrap">
-    <span class="kicker" data-p="sales" style="color:var(--pc)">Sales · Pipeline</span>
+    <span class="crumbs"><a href="#home">Home</a> / <a href="#services">Services</a> / AI lead generation</span>
+    <span class="kicker">Pipeline</span>
     <h1>More meetings with the customers you want.</h1>
     <p class="lede">Outbound systems that find the right businesses, research each one and write emails that sound like a person, then follow up until there's an answer.</p>
     <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -597,7 +513,8 @@ section.fx::after{filter:blur(60px)}
 
 <template id="t-crm-automation">
   <section class="page-hero"><div class="wrap">
-    <span class="kicker" data-p="sales" style="color:var(--pc)">Sales · Conversion</span>
+    <span class="crumbs"><a href="#home">Home</a> / <a href="#services">Services</a> / CRM &amp; sales automation</span>
+    <span class="kicker">Conversion</span>
     <h1>Close more of the leads you already have.</h1>
     <p class="lede">Speed and follow-up win business. We automate the parts of your sales process that slip when everyone is busy, so no good lead goes quiet.</p>
     <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -616,7 +533,8 @@ section.fx::after{filter:blur(60px)}
 
 <template id="t-ai-agents">
   <section class="page-hero"><div class="wrap">
-    <span class="kicker" data-p="delivery" style="color:var(--pc)">Delivery · Agents</span>
+    <span class="crumbs"><a href="#home">Home</a> / <a href="#services">Services</a> / Custom AI agents</span>
+    <span class="kicker">Agents</span>
     <h1>AI agents with a clear job to do.</h1>
     <p class="lede">Agents that research, draft, answer and update your systems, built around one well-defined task each, connected to your tools and checked before anything goes out.</p>
     <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -663,36 +581,30 @@ const SERVICES = [
 
 /* The 3 pillars. Colours live in CSS ([data-p="..."]). Edit copy here. */
 const PILLARS = [
-  {id:"sales", n:"Sales", h:"Win more of the right clients.", d:"Systems that find buyers, start conversations and keep every lead moving until it books.", cap:"Meetings booked each month, same team",
+  {id:"sales", n:"Sales", h:"Win more of the right clients.", d:"Systems that find buyers, start conversations and keep every lead moving until it books.",
    items:[["AI lead generation","Targeted lists, researched cold email and follow-up that books meetings."],["Speed to lead","Every enquiry answered and qualified in minutes, day or night."],["Reply handling","Replies sorted, answered in your voice and followed up."],["CRM & reactivation","Pipelines that update themselves, and old leads brought back to life."]],
    links:[["lead-generation","AI lead generation"],["crm-automation","CRM & sales automation"]]},
-  {id:"marketing", n:"Marketing", h:"Stay in front of your buyers.", d:"The marketing work that eats your week, automated and checked by you before anything goes out.", cap:"Campaigns and reports going out each week",
+  {id:"marketing", n:"Marketing", h:"Stay in front of your buyers.", d:"The marketing work that eats your week, automated and checked by you before anything goes out.",
    items:[["Client reporting","Weekly reports with AI commentary, built from the data you already have."],["Campaigns & nurture","Personalised follow-up that keeps past enquiries and clients warm."],["Lead magnets","Tailored audits and mock-ups that give prospects a reason to talk."],["Content drafts","Posts and emails drafted in your tone of voice, ready for review."]],
    links:[["ai-audit","Talk it through on a free audit"]]},
-  {id:"delivery", n:"Delivery", h:"Serve more clients, faster.", d:"Systems that take admin off your team, so every client gets a faster, smoother service.", cap:"Admin hours down, clients served up",
+  {id:"delivery", n:"Delivery", h:"Serve more clients, faster.", d:"Systems that take admin off your team, so every client gets a faster, smoother service.",
    items:[["Client onboarding","Forms, welcome emails, folders and set-up handled automatically."],["Inbox triage","Incoming emails sorted, answered or escalated."],["Business brain","An internal assistant that answers from your own documents."],["Custom AI agents","Agents with one clear job, connected to your tools and checked."]],
    links:[["ai-automation","AI automation"],["ai-agents","Custom AI agents"]]}
 ];
 
-/* Focus niches + a catch-all card. p = which pillars to tag. */
 const SECTORS = [
-  {n:"Recruitment agencies", d:"Candidate and client outreach at volume, database reactivation and follow-up that never slips.", p:["sales","delivery"]},
-  {n:"B2B SaaS", d:"More qualified demos without hiring SDRs, instant replies to sign-ups and lost deals re-engaged.", p:["sales","marketing"]},
-  {n:"Marketing agencies", d:"Client reports with AI commentary, smoother onboarding and a steady flow of new-business calls.", p:["marketing","delivery"]},
-  {n:"Another sector?", d:"Our systems carry over to most B2B businesses with very little change. Tell us how you work and we'll show you what fits.", other:true}
-];
-
-/* Portfolio builds. Images live in /builds. Always demo data: keep the disclosure line. */
-const BUILDS = [
-  {p:"sales", img:"builds/lead-gen.webp", t:"AI outbound that books meetings", s:"Every lead researched, written to and followed up, with replies landing as booked calls.",
-   d:"Prospects are pulled from a sheet or CRM, researched by AI and sent a personal email from warmed inboxes. Follow-ups run on day 3 and day 7 and stop on reply.",
-   pts:["Personal first lines based on real research","Follow-ups that stop the moment someone replies","Booked calls logged in the CRM with a Slack alert"], tools:["n8n","OpenAI","Google Sheets","Instantly","Cal.com","Slack"]},
-  {p:"sales", img:"builds/reply-handler.webp", t:"Every reply answered", s:"AI reads each reply, answers from your approved playbook and follows up until the lead books.",
-   d:"Replies to outreach are picked up within a minute, sorted into ten types and answered in the lead's tone. You choose what sends on its own and what needs a one-click approval.",
-   pts:["Ten reply types, from interested to out of office","Safe replies send themselves, the rest wait for approval in Slack","Daily re-engagement for 'not now' and quiet leads"], tools:["n8n","OpenAI","Gmail / Instantly","Slack","Cal.com"]},
-  {p:"delivery", img:"builds/business-brain.webp", t:"An AI business brain", s:"Your team asks a question and gets an answer from your own documents, with sources.",
-   d:"Policies, SOPs and price guides are turned into an internal assistant that answers in seconds, shows where each answer came from and can log simple requests.",
-   pts:["Answers from your own documents in seconds","Cites every source and says when it doesn't know","Logs requests and alerts the right person"], tools:["n8n","OpenAI","Supabase","Slack"]}
+  {n:"Professional services", d:"Law firms, accountants and consultancies winning work and handling client admin faster.", t:["Lead generation","Client onboarding"]},
+  {n:"Marketing & creative agencies", d:"More new-business conversations and less time lost to reporting and hand-offs.", t:["Outbound","Reporting"]},
+  {n:"Software & SaaS", d:"Faster responses to trial sign-ups and demos, and reactivation of lost deals.", t:["Lead response","Reactivation"]},
+  {n:"IT & managed services", d:"Meetings with local businesses that need better IT, and quicker ticket triage.", t:["Outbound","Inbox triage"]},
+  {n:"Recruitment & HR", d:"Candidate and client outreach at volume, with follow-up that never slips.", t:["Outreach","CRM automation"]},
+  {n:"Financial services & brokers", d:"Enquiries qualified in minutes and past clients re-engaged at renewal time.", t:["Lead response","Reactivation"]},
+  {n:"Property & real estate", d:"Every enquiry answered fast and routed to the right person.", t:["Lead response","CRM automation"]},
+  {n:"Manufacturing & engineering", d:"New trade accounts found and quotes followed up without chasing by hand.", t:["Lead generation","Quote follow-up"]},
+  {n:"Logistics & wholesale", d:"Order admin, account updates and customer emails handled automatically.", t:["Workflows","Inbox triage"]},
+  {n:"Healthcare & clinics", d:"Patient and partner enquiries answered quickly, with admin taken off the front desk.", t:["Lead response","Admin"]},
+  {n:"Education & training", d:"Course enquiries followed up and corporate training sold to the right buyers.", t:["Outbound","Follow-up"]},
+  {n:"Coaching & consulting", d:"A steady pipeline of discovery calls and less time on admin between sessions.", t:["Lead generation","Agents"]}
 ];
 
 const STEPS = [
@@ -705,13 +617,13 @@ const STEPS = [
 const FAQ = [
   {q:"Is the audit really free?", a:"Yes. It's 30 minutes, and you keep the ideas whether or not we work together."},
   {q:"Do I need to be technical?", a:"No. We handle the build and show your team how to use what we've made."},
-  {q:"What kinds of businesses do you work with?", a:"We focus on recruitment agencies, B2B SaaS companies and marketing agencies, but our systems carry over to most B2B businesses. If you sell to other businesses, get in touch."},
+  {q:"What kinds of businesses do you work with?", a:"B2B businesses of all kinds, from agencies and professional services to manufacturers, software companies and wholesalers."},
   {q:"What tools do you use?", a:"Proven platforms such as n8n, Make, Zapier, Apify, Instantly and Apollo, with AI models for research and writing. Everything runs on accounts you own."},
   {q:"How long does a build take?", a:"Most systems are live within two to four weeks of the proposal being signed."}
 ];
 
-const ROUTES = ["home","services","builds","ai-audit","ai-automation","lead-generation","crm-automation","ai-agents"];
-const TITLES = {home:"Nightscale · Your AI growth partner",services:"Services · Nightscale",builds:"Builds · Nightscale","ai-audit":"Free AI audit · Nightscale","ai-automation":"AI automation · Nightscale","lead-generation":"AI lead generation · Nightscale","crm-automation":"CRM & sales automation · Nightscale","ai-agents":"Custom AI agents · Nightscale"};
+const ROUTES = ["home","services","ai-audit","ai-automation","lead-generation","crm-automation","ai-agents"];
+const TITLES = {home:"Nightscale · Your AI growth partner",services:"Services · Nightscale","ai-audit":"Free AI audit · Nightscale","ai-automation":"AI automation · Nightscale","lead-generation":"AI lead generation · Nightscale","crm-automation":"CRM & sales automation · Nightscale","ai-agents":"Custom AI agents · Nightscale"};
 
 const app = document.getElementById("app");
 const showPricing = CONFIG.SHOW_PRICING;
@@ -726,37 +638,13 @@ function fill(root){
   });
   root.querySelectorAll("[data-cards]").forEach(el=>{el.innerHTML = SERVICES.map(s=>`<a class="card" href="#${s.id}"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="go">Learn more <span aria-hidden="true">→</span></span></a>`).join("")});
   root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i><span class="pl">${esc(p.n)}</span></span>`).join("")});
-  root.querySelectorAll("[data-pcards]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<div class="pcard fx" data-p="${p.id}"><span class="pchip" data-p="${p.id}" style="align-self:flex-start"><i></i><span class="pl">0${i+1} · ${esc(p.n)}</span></span><h3>${esc(p.h)}</h3>${GRAPHICS[p.id]()}<span class="cap">${esc(p.cap)}</span><p>${esc(p.d)}</p><a class="go" href="#services">What we build →</a></div>`).join("")});
-  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<article class="pillar fx" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></article>`).join("")});
-  root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=> s.other
-    ? `<div class="scard other fx"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><a data-cal href="${CONFIG.BOOKING_URL}">Get in touch →</a></div>`
-    : `<div class="scard fx" data-p="${s.p[0]}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.p.map(x=>`<span data-p="${x}"><span class="pl">${esc(PILLARS.find(p=>p.id===x).n)}</span></span>`).join("")}</div></div>`).join("")});
-  root.querySelectorAll("[data-bcards]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<a class="bcard fx" data-p="${b.p}" href="#builds"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${esc(PILLARS.find(p=>p.id===b.p).n)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p></div></a>`).join("")});
-  root.querySelectorAll("[data-builds]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<article class="build fx" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="stack" style="gap:14px"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${esc(PILLARS.find(p=>p.id===b.p).n)}</span></span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">${esc(b.t)}</h2><p>${esc(b.d)}</p><ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${b.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div><span class="disclose">Demo build shown with sample data.</span></div></article>`).join("")});
+  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></article>`).join("")});
+  root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=>`<div class="sector"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")});
   root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li><span class="n">0${i+1}</span>${s.opt?'<span class="opt">Optional</span>':""}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
   root.querySelectorAll("[data-cta]").forEach(el=>{el.innerHTML = `<div class="cta"><span class="kicker">Free AI audit</span><h2>Let's talk.</h2><p class="lede">Book a free 30-minute call. We'll look at how your business runs today and show you where AI can help it grow.</p>${CAL("Book your free audit")}<p style="color:var(--faint);font-size:.92rem">Or email tom@nightscale.co.uk</p></div>`});
   renderPrice(root);
 }
-/* One graphic per pillar, each showing a different kind of gain. Figures are illustrative. */
-const GRAPHICS = {
-  sales(){ // bars: meetings per month jump after go-live
-    const h=[20,22,21,24,42,60,78,98];
-    const bars=h.map((v,i)=>`<rect x="${14+i*35}" y="${112-v}" width="22" height="${v}" rx="5" fill="${i<4?'#E3E3DF':'#2563EB'}" ${i<4?'':`fill-opacity="${.55+i*.06}"`}/>`).join("");
-    return `<svg viewBox="0 0 300 124" role="img" aria-label="Bar chart: meetings booked each month rise after systems go live"><line x1="6" y1="112" x2="294" y2="112" stroke="#E3E3DF"/>${bars}<line x1="149" y1="4" x2="149" y2="112" stroke="#2563EB" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="155" y="12" font-family="DM Sans, sans-serif" font-size="11" fill="#2563EB">Systems go live</text></svg>`;
-  },
-  marketing(){ // calendar grid filling up week by week
-    const filled=[2,4,7,10]; let sq="";
-    filled.forEach((n,r)=>{ for(let c=0;c<10;c++) sq+=`<rect x="${52+c*23}" y="${8+r*27}" width="17" height="17" rx="4" fill="${c<n?'url(#gm)':'#EEEEEB'}"/>`; });
-    const labels=filled.map((_,r)=>`<text x="8" y="${21+r*27}" font-family="DM Sans, sans-serif" font-size="11" fill="#8D8D92">Wk ${r+1}</text>`).join("");
-    return `<svg viewBox="0 0 300 124" role="img" aria-label="Calendar grid: campaigns and reports going out fill more of each week"><defs><linearGradient id="gm" x1="52" x2="276" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>${labels}${sq}</svg>`;
-  },
-  delivery(){ // before/after bars: admin hours down, clients served up
-    const t=(x,y,v,c,w)=>`<text x="${x}" y="${y}" font-family="DM Sans, sans-serif" font-size="11" fill="${c}" ${w?'font-weight="500"':''}>${v}</text>`;
-    const bar=(y,w,c)=>`<rect x="8" y="${y}" width="${w}" height="12" rx="6" fill="${c}"/>`;
-    return `<svg viewBox="0 0 300 124" role="img" aria-label="Before and after: admin hours per week fall while clients served rise">${t(8,12,"Admin hours a week","#5F5F63")}${bar(20,220,"#E3E3DF")}${t(236,30,"32h","#8D8D92")}${bar(36,56,"#8B5CF6")}${t(72,46,"8h","#8B5CF6",1)}${t(8,72,"Clients served","#5F5F63")}${bar(80,92,"#E3E3DF")}${t(108,90,"12","#8D8D92")}${bar(96,232,"#8B5CF6")}${t(248,106,"30","#8B5CF6",1)}<g font-family="DM Sans, sans-serif" font-size="10" fill="#8D8D92"><rect x="196" y="4" width="8" height="8" rx="2" fill="#E3E3DF"/><text x="208" y="11">Before</text><rect x="246" y="4" width="8" height="8" rx="2" fill="#8B5CF6"/><text x="258" y="11">After</text></g></svg>`;
-  }
-};
 function renderPrice(root){
   (root||document).querySelectorAll("[data-price]").forEach(el=>{
     el.innerHTML = showPricing ? `<p class="price-line">Projects from <b>${esc(CONFIG.PRICE_FROM)}</b>. ${esc(CONFIG.PRICE_NOTE)}</p>` : "";
@@ -790,13 +678,6 @@ menuBtn.addEventListener("click",()=>{const o=nav.classList.toggle("open");menuB
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>8),{passive:true});
 window.addEventListener("hashchange",render);
-/* Cursor-following soft brush on .fx elements */
-document.addEventListener("pointermove",e=>{
-  if(e.pointerType!=="mouse") return;
-  for(const el of e.composedPath()){
-    if(el.classList && el.classList.contains("fx")){const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px");}
-  }
-},{passive:true});
 render();
 </script>
 
