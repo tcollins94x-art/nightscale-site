@@ -269,8 +269,11 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 .pchip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:500;padding:6px 13px;border-radius:999px;background:var(--pt);color:var(--pc);text-decoration:none;white-space:nowrap}
 .pchip i{width:7px;height:7px;border-radius:50%;background:var(--pc)}
 .hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:760px;height:560px;right:-200px;top:-80px;background:radial-gradient(closest-side,rgba(37,99,235,.16),transparent),radial-gradient(closest-side at 30% 70%,rgba(139,92,246,.12),transparent);filter:blur(30px);pointer-events:none;z-index:-1}
+.hero::before{content:"";position:absolute;width:760px;height:560px;right:-200px;top:-80px;background:radial-gradient(closest-side,rgba(37,99,235,.09),transparent),radial-gradient(closest-side at 30% 70%,rgba(139,92,246,.06),transparent);filter:blur(30px);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);max-width:13ch}
 .hero h1 em{font-style:normal;color:var(--pc)}
+.hero .wrap{gap:24px}
+.hero-note{font-size:.88rem;color:var(--faint);margin-top:-8px}
 
 /* Pillar cards (home) */
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -391,11 +394,11 @@ section.fx::after{filter:blur(60px)}
 <template id="t-home">
   <section class="hero">
     <div class="wrap">
-      <div class="pchips" data-pchips></div>
+      <span class="kicker">AI growth partner for B2B companies</span>
       <h1>Sell <em data-p="sales">more</em>. Market <em data-p="marketing">smarter</em>. Deliver <em data-p="delivery">faster</em>.</h1>
       <p class="lede">AI systems for B2B companies across sales, marketing and delivery, so your team does more without adding headcount.</p>
-      <div class="stats" data-stats></div>
-      <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
+      <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Book a free AI audit <span class="ac" aria-hidden="true">→</span></a>
+      <span class="hero-note">30 minutes · No obligation · You keep the ideas</span>
     </div>
   </section>
 
