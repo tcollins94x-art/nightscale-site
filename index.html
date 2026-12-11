@@ -269,30 +269,26 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 /* Pillar panels (services) */
 .intro .wrap{padding-block:clamp(48px,7vw,80px) 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .intro h1{font-size:clamp(2.2rem,4.8vw,3.6rem);max-width:20ch}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0}
-.pillar{border-radius:26px;border:1px solid var(--line);background:linear-gradient(170deg,var(--pt),#fff 46%);padding:clamp(22px,2.4vw,30px);display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:22px;min-width:0}
-@supports not (grid-template-rows:subgrid){.pillar{display:flex;flex-direction:column}}
+.pillars{display:flex;flex-direction:column;gap:20px}
+.pillar{border-radius:28px;border:1px solid var(--line);background:linear-gradient(150deg,var(--pt),#fff 60%);padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:center;min-width:0}
+.pillar .side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .pillar .side{display:flex;flex-direction:column;gap:14px}
 .pillar .num{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);font-weight:500}
-.pillar h2{font-size:clamp(1.6rem,2.4vw,2rem)}
+.pillar h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
 .pillar .side p{color:var(--soft);font-weight:300}
 .pillar .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
 .pillar .links a{color:var(--pc);font-weight:500;text-decoration:none}
 .pillar .links a:hover{text-decoration:underline}
-.pillar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.pillar li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.pillar ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.pillar li{display:flex;flex-direction:column;gap:2px}
 .pillar li b{font-weight:500;display:flex;align-items:center;gap:8px}
 .pillar li b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);flex:none}
 .pillar li span{color:var(--soft);font-weight:300;font-size:.92rem;padding-left:15px}
-@media (max-width:980px){.pillars{grid-template-columns:1fr;row-gap:16px}.pillar{display:flex;flex-direction:column}}
+@media (max-width:900px){.pillar{grid-template-columns:1fr}}
+@media (max-width:560px){.pillar ul{grid-template-columns:1fr}}
 /* Example build mock-ups under each pillar */
-.ex{display:flex;flex-direction:column;gap:10px}
-.ex .demo{flex:1}
-.ex-h{min-height:1.3em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.ex-h .num{font-size:.72rem}
-.ex-h a{font-size:.85rem;color:var(--pc);font-weight:500;text-decoration:none;white-space:nowrap}
-.ex-h a:hover{text-decoration:underline}
-.ex h3{font-size:1.05rem}
+.ex{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ex .num{font-size:.72rem}
 .demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.82rem;line-height:1.4;box-shadow:0 26px 44px -32px rgba(15,30,61,.4)}
 .demo-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;color:var(--faint)}
 .demo-h b{color:var(--ink);font-weight:500;font-size:.8rem}
@@ -340,8 +336,20 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
 .build .tags{justify-content:flex-start}
 .disclose{font-size:.8rem;color:var(--faint)}
 @media (max-width:860px){.build{grid-template-columns:1fr}}
-.audit-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.audit-card p{color:var(--soft);font-weight:300}
+.audit-cta{border-radius:32px;border:1px solid #DCE3FB;background:radial-gradient(120% 140% at 0% 0%,#EEF4FF 0%,transparent 55%),radial-gradient(120% 140% at 100% 100%,#F4EFFE 0%,transparent 55%),#fff;padding:clamp(48px,7vw,88px) 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;box-shadow:0 40px 80px -60px rgba(37,99,235,.5)}
+.audit-cta h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.audit-cta .lede{max-width:52ch}
+/* How it works: clean connected flow */
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;position:relative}
+.timeline::before{content:"";position:absolute;left:28px;right:calc((100% - 108px) / 4 - 28px);top:27px;height:2px;background:linear-gradient(90deg,var(--sales),var(--mkt),var(--del));opacity:.45}
+.timeline li{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
+.timeline .dot{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:500;color:var(--c,var(--sales));border:2px solid var(--c,var(--sales));box-shadow:0 0 0 8px var(--tint),0 14px 28px -14px var(--c,var(--sales));position:relative;z-index:1;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.timeline li:nth-child(2){--c:#4F6AF0}.timeline li:nth-child(3){--c:var(--mkt)}.timeline li:nth-child(4){--c:var(--del)}
+.timeline li.opt .dot{border-style:dashed}
+.timeline h3{font-size:1.2rem}
+.timeline p{color:var(--soft);font-weight:300;font-size:.97rem;max-width:30ch}
+.tl-opt{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--del);font-weight:500;vertical-align:middle;margin-left:6px}
+@media (max-width:820px){.timeline{grid-template-columns:1fr;gap:34px}.timeline::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:linear-gradient(180deg,var(--sales),var(--mkt),var(--del))}.timeline li{padding-left:84px;min-height:56px;justify-content:center}.timeline .dot{position:absolute;left:0;top:0;margin:0}}
 
 </style>
 
@@ -439,21 +447,8 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head center">
-        <span class="kicker">Why Nightscale</span>
-        <h2>We advise, then we build.</h2>
-      </div>
-      <div class="three">
-        <div><h3>Commercial first</h3><p>We start with your revenue and your bottlenecks, not the technology. Every system has to earn its place.</p></div>
-        <div><h3>Working systems</h3><p>You get software running in your business within weeks, on tools you own, not a deck of ideas.</p></div>
-        <div><h3>Fixed, clear scope</h3><p>One agreed outcome at one agreed price, written down before any work starts.</p></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap founder">
       <div class="portrait"><picture><source srcset="/founder.webp?v=3" type="image/webp"><img src="/founder.jpg?v=3" alt="Tom Collins, founder of Nightscale" width="1200" height="1500" loading="lazy"></picture></div>
       <div class="stack">
@@ -467,26 +462,26 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
     </div>
   </section>
 
-  <section class="band">
+  <section class="band t">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">How it works</span>
         <h2>From first call to a running system.</h2>
       </div>
-      <ol class="steps" data-steps></ol>
+      <ol class="timeline" data-steps></ol>
       <div data-price></div>
       <div style="display:flex;justify-content:center;margin-top:40px"><a class="ghost" href="#services">Explore our services →</a></div>
     </div>
   </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap narrow">
       <div class="head center"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
       <div data-faq></div>
     </div>
   </section>
 
-  <section class="band"><div class="wrap" data-cta></div></section>
+  <section class="band t"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-services">
@@ -498,14 +493,12 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
   </div></section>
   <section class="band" style="padding-top:40px"><div class="wrap">
     <div class="pillars" data-pillars></div>
-    <div class="audit-card" style="margin-top:20px"><div class="stack" style="gap:4px"><span class="kicker">Start here · Free · 30 minutes</span><h3>Not sure which to build first?</h3><p>The free AI audit maps where AI can win you customers and save your team time.</p></div><a class="ghost" href="#ai-audit">About the audit →</a></div>
   </div></section>
   <section class="band t"><div class="wrap">
     <div class="head center"><span class="kicker">Sectors</span><h2>Built for businesses across B2B.</h2><p class="lede">If you sell to other businesses, the same systems apply. Here's how they fit some of the sectors we build for.</p></div>
     <div class="sectors" data-sectors></div>
   </div></section>
-  <section class="band"><div class="wrap"><div class="head center"><span class="kicker">How it works</span><h2>Four simple steps.</h2></div><ol class="steps" data-steps></ol><div data-price></div></div></section>
-  <section class="band t"><div class="wrap" data-cta></div></section>
+  <section class="band"><div class="wrap" data-audit></div></section>
 </template>
 
 <template id="t-portfolio">
@@ -518,11 +511,7 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
   <section class="band" style="padding-top:40px"><div class="wrap">
     <div class="builds" data-builds></div>
   </div></section>
-  <section class="band t"><div class="wrap">
-    <div class="head center"><span class="kicker">MVP builds</span><h2>Built to a brief.</h2><p class="lede">First versions scoped and built in response to real business briefs. Each comes with a phased plan, so the first phase pays for the next.</p></div>
-    <div class="bgrid two" data-mvps></div>
-  </div></section>
-  <section class="band"><div class="wrap" data-cta></div></section>
+  <section class="band t"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-ai-audit">
@@ -714,14 +703,8 @@ const BUILDS = [
    d:"Policies, SOPs and price guides are turned into an internal assistant that answers in seconds, shows where each answer came from and can log simple requests.",
    pts:["Answers from your own documents in seconds","Cites every source and says when it doesn't know","Logs requests and alerts the right person"], tools:["n8n","OpenAI","Supabase","Slack"]}
 ];
-const MVPS = [
-  {p:"sales", img:"builds/no-show-recovery.webp", t:"No-shows rebooked and held", s:"Every no-show and reschedule in the CRM is caught, followed up by SMS or email and rebooked on a rep's calendar.", tools:["n8n","HubSpot","Twilio","Slack"]},
-  {p:"sales", img:"builds/odoo-instant-lead-follow-up.webp", t:"Every new lead contacted in under a minute", s:"New leads get a welcome email and WhatsApp within a minute, worded for the campaign they came from.", tools:["n8n","Odoo","WhatsApp","Gmail"]},
-  {p:"sales", img:"builds/exa-prospect-discovery.webp", t:"Fresh prospects every morning", s:"New companies that match your criteria are found, scored for fit and paired with verified decision-makers and drafts to review.", tools:["n8n","Exa","Apollo","Google Sheets"]},
-  {p:"delivery", img:"builds/real-estate-ai-assistants.webp", t:"A daily briefing for every advisor", s:"Each advisor starts the day with their priorities, new property matches and the buyers who need a follow-up.", tools:["n8n","CRM","WhatsApp","Email"]}
-];
 /* Shown on the home page under "Recent builds" */
-const RECENT = [BUILDS[1], BUILDS[2], MVPS[0]];
+const RECENT = [BUILDS[0], BUILDS[1], BUILDS[2]];
 
 const SECTORS = [
   {n:"Professional services", d:"Law firms, accountants and consultancies winning work and handling client admin faster.", t:["Lead generation","Client onboarding"]},
@@ -767,14 +750,14 @@ function fill(root){
   });
   root.querySelectorAll("[data-cards]").forEach(el=>{el.innerHTML = SERVICES.map(s=>`<a class="card" href="#${s.id}"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="go">Learn more <span aria-hidden="true">→</span></span></a>`).join("")});
   root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i><span class="pl">${esc(p.n)}</span></span>`).join("")});
-  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>{const ex=EXAMPLES[p.id];return `<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div><div class="ex"><div class="ex-h"><span class="num">Example build</span>${ex.link?`<a href="#${ex.link}">See more →</a>`:""}</div><h3>${esc(ex.t)}</h3>${ex.html}</div></article>`}).join("")});
+  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>{const ex=EXAMPLES[p.id];return `<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></div><div class="ex"><span class="num">Example build · ${esc(ex.t)}</span>${ex.html}</div></article>`}).join("")});
+  root.querySelectorAll("[data-audit]").forEach(el=>{el.innerHTML = `<div class="audit-cta"><span class="kicker">Free AI audit · 30 minutes</span><h2>Not sure where to start?</h2><p class="lede">We'll look at how your business runs today, show you where AI can win you clients and save your team time, and tell you what to build first.</p>${CAL("Book your free audit")}</div>`});
   const pname = id => esc(PILLARS.find(p=>p.id===id).n);
   const tags = b => `<div class="tags">${b.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
   root.querySelectorAll("[data-bcards]").forEach(el=>{el.innerHTML = RECENT.map(b=>`<a class="bcard" data-p="${b.p}" href="#portfolio"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p></div></a>`).join("")});
   root.querySelectorAll("[data-builds]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<article class="build" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="stack" style="gap:14px"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">${esc(b.t)}</h2><p>${esc(b.d)}</p><ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${tags(b)}<span class="disclose">Demo build shown with sample data.</span></div></article>`).join("")});
-  root.querySelectorAll("[data-mvps]").forEach(el=>{el.innerHTML = MVPS.map(b=>`<article class="bcard" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p>${tags(b)}</div></article>`).join("")});
   root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=>`<div class="sector"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")});
-  root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li><span class="n">0${i+1}</span>${s.opt?'<span class="opt">Optional</span>':""}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")});
+  root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li${s.opt?' class="opt"':""}><span class="dot">0${i+1}</span><h3>${esc(s.t)}${s.opt?' <span class="tl-opt">Optional</span>':""}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
   root.querySelectorAll("[data-cta]").forEach(el=>{el.innerHTML = `<div class="cta"><span class="kicker">Free AI audit</span><h2>Let's talk.</h2><p class="lede">Book a free 30-minute call. We'll look at how your business runs today and show you where AI can help it grow.</p>${CAL("Book your free audit")}<p style="color:var(--faint);font-size:.92rem">Or email tom@nightscale.co.uk</p></div>`});
   renderPrice(root);
