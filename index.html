@@ -460,6 +460,26 @@ a.ptop:hover{transform:translateY(-2px)}
 @media (max-width:860px){.dcta{grid-template-columns:1fr}}
 .dark.glow::after{display:none}
 
+/* hero graphic */
+.dhero:not(.sm) h1,.dhero:not(.sm) .lede,.dhero:not(.sm) .kicker{max-width:min(60ch,56%)}
+.dhero:not(.sm) h1{max-width:58%}
+.hero-art{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:390px;display:flex;flex-direction:column;gap:14px}
+.hc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -30px rgba(15,30,61,.45)}
+.hc:nth-child(2){margin-left:-36px;margin-right:36px}
+.hc b{display:block;font-weight:600;font-size:.95rem}.hc span{font-size:.8rem;color:var(--faint)}
+.hc em{font-style:normal}
+.hc-foot{display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--faint);padding-left:6px}
+.hc-foot .live{font-size:.8rem}
+@media (max-width:1100px){.hero-art{display:none}.dhero:not(.sm) h1,.dhero:not(.sm) .lede,.dhero:not(.sm) .kicker{max-width:none}}
+/* founder widgets */
+.fwidgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.fw{position:relative;overflow:hidden;border-radius:16px;padding:18px 18px 16px;background:linear-gradient(160deg,var(--pt),#fff 70%);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.fw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pc)}
+.fw .kicker{color:var(--pc);font-size:.68rem}
+.fw b{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;color:var(--pc);margin-top:4px}
+.fw span:last-child{color:var(--soft);font-size:.88rem;line-height:1.4}
+@media (max-width:560px){.fwidgets{grid-template-columns:1fr}}
+
 </style>
 
 </head>
@@ -513,6 +533,7 @@ a.ptop:hover{transform:translateY(-2px)}
       <h1>More clients.<br>Less admin.<br><em>No new hires.</em></h1>
       <p class="lede">The everyday jobs that eat your team's week, like replying to enquiries, chasing paperwork and writing reports, can now run themselves. We build the systems that do them for you.</p>
       <div class="dchips"><span class="dchip" data-p="sales"><i></i>Win more clients</span><span class="dchip" data-p="marketing"><i></i>Get found and referred</span><span class="dchip" data-p="delivery"><i></i>Run smoother</span></div>
+<div class="hero-art" aria-hidden="true"><div class="hc" data-p="sales"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg></span><div><b>New enquiry answered</b><span>42 sec · Saturday, 9:14pm</span></div><em class="pill ok">Call booked</em></div><div class="hc" data-p="marketing"><span class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><div><b>Review requested</b><span>Sent after the job was signed off</span></div><em class="pill">★★★★★</em></div><div class="hc" data-p="delivery"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><b>Weekly report ready</b><span>Monday, 8:00am · in your inbox</span></div><em class="pill">Review</em></div><div class="hc-foot"><span class="live">3 systems running</span><span>while your team gets on with clients</span></div></div>
       <div class="ctas"><a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Book your free AI audit <span class="ac" aria-hidden="true">→</span></a><a class="ghost" href="#services">See what we do →</a></div>
     </div>
   </section>
@@ -545,8 +566,6 @@ a.ptop:hover{transform:translateY(-2px)}
     <div class="dhead"><span class="kicker">The difference it makes</span><h2>What a typical business <em>could expect.</em></h2><p class="lede">Every business is different, so these are illustrative estimates. Your free audit gives you figures based on your own numbers.</p></div>
     <div class="g4"><div class="dcard stat" data-p="sales"><span class="kicker">Enquiry replies</span><b>Under 1 min</b><p>instead of hours, even at weekends</p></div><div class="dcard stat" data-p="marketing"><span class="kicker">Time back</span><b>10 to 20 hrs</b><p>a week of admin taken off the team</p></div><div class="dcard stat" data-p="delivery"><span class="kicker">Missed appointments</span><b>Up to 30%</b><p>fewer no-shows with reminders and rebooking</p></div><div class="dcard stat" data-p="sales"><span class="kicker">Follow-up</span><b>100%</b><p>of leads followed up, none forgotten</p></div></div>
     <p class="fine">Illustrative estimates only, not guaranteed results. Actual outcomes depend on your business, volumes and the tasks automated.</p>
-    <span class="kicker" style="display:block;margin-top:36px">Where our experience comes from</span>
-    <div class="g3" style="margin-top:14px"><div class="dcard"><h3>Sales leadership</h3><p>Led a sales team that delivered around £6m in revenue over three years.</p></div><div class="dcard"><h3>AI customer support</h3><p>Helped build the AI support systems that let a UK tech company go from ~100 support staff to ~10.</p></div><div class="dcard"><h3>Scaling a service business</h3><p>Built the systems and outreach that helped a talent agency grow from 20 to 50+ staff.</p></div></div>
   </div></section>
 
   <section class="band">
@@ -556,9 +575,9 @@ a.ptop:hover{transform:translateY(-2px)}
         <span class="kicker">About the founder</span>
         <h2>Commercial experience, built into AI.</h2>
         <p>Nightscale was founded by Tom Collins. Tom spent years in senior roles across B2B sales, B2C sales and recruitment, many of them selling directly to the directors of multimillion-pound organisations, and closed <strong>more than £6m in sales</strong> along the way.</p>
-        <p>He has been <strong>building with AI since 2020</strong>. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
+        <p>He has been <strong>building with AI since 2020</strong>, from AI support systems that took a UK tech company from around 100 support staff to 10, to the systems and outreach that helped a talent agency grow from 20 to more than 50 people. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
         <p>Nightscale exists to remove that cap. We start with how your business wins and delivers work, then build the AI systems that let it do more of both.</p>
-        <div class="mini-facts"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£6m+</b><span>Closed in sales</span></div><div><b>Director-level</b><span>B2B selling</span></div></div>
+        <div class="fwidgets"><div class="fw" data-p="sales"><span class="kicker">Sales</span><b>£6m+</b><span>closed in sales, selling to directors</span></div><div class="fw" data-p="marketing"><span class="kicker">AI support</span><b>100 → 10</b><span>support team, after AI took the load</span></div><div class="fw" data-p="delivery"><span class="kicker">Scaling</span><b>20 → 50+</b><span>staff at a talent agency Tom helped scale</span></div></div>
       </div>
     </div>
   </section>
