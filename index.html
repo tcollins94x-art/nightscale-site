@@ -21,7 +21,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Inter:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@700&display=swap">
 <style>
 /* Layout: clean, centred, lots of air. Off-white paper, near-black ink, one blue from the logo used sparingly.
    Single committed light theme. Hash-routed pages: home, services, portfolio, 5 service pages. Every CTA opens Cal.com directly. */
@@ -362,6 +362,124 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
 [data-p="delivery"].glow{--g1:rgba(139,92,246,.13);--g2:rgba(99,102,241,.06)}
 @media (hover:none){.glow::after{display:none}}
 
+/* ===== Client-pack style (11 Dec) ===== */
+h1,h2{font-weight:700;letter-spacing:-.035em}
+h3{font-weight:600}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+.kicker{font-weight:600}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.band{position:relative;overflow:hidden}
+.band>.wrap{position:relative;z-index:1}
+/* hero */
+.dhero{position:relative;overflow:hidden}
+.dhero>.wrap{position:relative;z-index:1;padding-block:clamp(72px,10vw,128px) clamp(64px,8vw,112px);display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.dhero h1{font-size:clamp(3.1rem,8.4vw,6.4rem);line-height:.98;letter-spacing:-.045em}
+.dhero.sm>.wrap{padding-block:clamp(64px,8vw,104px) clamp(48px,6vw,72px)}
+.dhero.sm h1{font-size:clamp(2.4rem,5.4vw,4.2rem);max-width:20ch;line-height:1.04}
+.dhero .lede{max-width:60ch}
+.dchips{display:flex;flex-wrap:wrap;gap:10px}
+.dchip{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dchip i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+a.dchip:hover{border-color:var(--pc)}
+@media (max-width:560px){.dchip{font-size:.82rem;padding:7px 12px}}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:8px}
+/* section heads + cards */
+.dhead{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;max-width:900px}
+.dhead.center{align-items:center;text-align:center;margin-inline:auto}
+.dhead h2{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08}
+.dhead .lede{max-width:66ch}
+.g2,.g3,.g4,.g5{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1080px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.g2,.g3{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g4,.g5{grid-template-columns:1fr}}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 1px 2px rgba(11,11,12,.04),0 10px 26px -16px rgba(11,11,12,.16);min-width:0;color:var(--ink);text-decoration:none}
+.dcard h3{font-size:1.14rem;letter-spacing:-.01em;line-height:1.25}
+.dcard p{color:var(--soft);font-size:.97rem;line-height:1.55;margin-top:6px}
+.goodnews{margin-top:18px;border-radius:18px;padding:22px 28px;background:linear-gradient(110deg,#2563EB,#6366F1 60%,#8B5CF6);box-shadow:0 24px 50px -30px rgba(99,102,241,.8)}
+.goodnews p{color:#fff;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5}
+/* pillar cards */
+.ptop{position:relative;overflow:hidden;padding-top:32px;display:flex;flex-direction:column;gap:6px;transition:transform .2s ease}
+.ptop::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pc)}
+.ptop .kicker{color:var(--pc)}
+.ptop h3{font-size:1.55rem;letter-spacing:-.025em;font-weight:700}
+.ptop .more{margin-top:auto;padding-top:14px;color:var(--pc);font-weight:600;font-size:.95rem}
+a.ptop:hover{transform:translateY(-2px)}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:26px}
+.ticks p{color:var(--soft);font-size:.97rem}.ticks b{color:var(--ink);font-weight:600}
+/* icons */
+.ico{width:40px;height:40px;border-radius:11px;background:var(--pt,#EEF4FF);display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px;stroke:var(--pc,var(--blue));fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ind h3{margin-top:14px}.ind p{font-size:.92rem}
+.notlist{margin-top:16px;display:flex;align-items:center;gap:14px;padding:16px 20px}
+.notlist p{margin:0}.notlist b{color:var(--ink);font-weight:600}
+/* before / after */
+.pillar-sec .kicker{color:var(--pc)}
+.pillar-sec h2 em{color:var(--pc)}
+.ba{padding:26px}
+.ba .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ba .row{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:start;margin-top:12px}
+.ba .row p{margin:0;font-size:1rem}
+.ba .row.after p{color:var(--ink)}
+.tag{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;border-radius:6px;text-align:center;margin-top:3px}
+.tag.b{background:#EEEEEB;color:var(--faint)}
+.tag.a{background:var(--pc);color:#fff}
+/* results */
+.stat .kicker{color:var(--pc);font-size:.72rem}
+.stat b{display:block;font-size:clamp(1.9rem,3.2vw,2.5rem);font-weight:700;letter-spacing:-.035em;margin-top:8px;line-height:1.1}
+.stat p{font-size:.9rem;margin-top:4px}
+.fine{font-size:.8rem;color:var(--faint);margin-top:12px}
+/* steps */
+.dsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.dsteps::before{content:"";position:absolute;left:24px;right:24px;top:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2563EB,#6366F1,#8B5CF6)}
+.dsteps li{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sdot{width:48px;height:48px;border-radius:50%;color:#fff;font-weight:700;font-size:1.1rem;display:grid;place-items:center;position:relative;z-index:1;border:4px solid var(--tint);background:#2563EB}
+.dsteps li:nth-child(2) .sdot{background:#4F6AF0}.dsteps li:nth-child(3) .sdot{background:#6366F1}.dsteps li:nth-child(4) .sdot{background:#8B5CF6}
+.dsteps .dcard{flex:1}
+@media (max-width:860px){.dsteps{grid-template-columns:1fr}.dsteps::before{left:22px;right:auto;top:24px;bottom:24px;width:3px;height:auto;background:linear-gradient(180deg,#2563EB,#6366F1,#8B5CF6)}.dsteps li{flex-direction:row;align-items:flex-start}}
+.faq .dcard h3{font-size:1.02rem}.faq .dcard p{font-size:.93rem}
+/* dark CTA */
+.band.dark{background:#0E1A3D;color:#fff;border:0}
+.dcta{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;position:relative;z-index:1}
+.dark .kicker{color:#7CC4FF}
+.dark h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02;margin-top:14px;color:#fff}
+.dark h2 em{color:#7CC4FF}
+.dark .lede{color:rgba(255,255,255,.75);margin-top:18px}
+.wbtn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:#fff;color:#0E1A3D;font-weight:700;font-size:1.05rem;padding:15px 26px;border-radius:12px;text-decoration:none;transition:transform .2s ease}
+.wbtn:hover{transform:translateY(-2px)}
+.walk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 28px}
+.walk ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.walk li{color:#fff;font-size:1rem;padding-left:26px;position:relative}
+.walk li::before{content:"✓";position:absolute;left:0;color:#7CC4FF}
+.walk .who{border-top:1px solid rgba(255,255,255,.14);margin-top:20px;padding-top:16px;display:flex;flex-direction:column;gap:4px}
+.walk .who b{font-weight:600}.walk .who span{color:rgba(255,255,255,.7);font-size:.95rem}
+.walk a{color:inherit}
+@media (max-width:860px){.dcta{grid-template-columns:1fr}}
+.dark.glow::after{display:none}
+
+/* hero graphic */
+.dhero:not(.sm) h1,.dhero:not(.sm) .lede,.dhero:not(.sm) .kicker{max-width:min(60ch,56%)}
+.dhero:not(.sm) h1{max-width:58%}
+.hero-art{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:390px;display:flex;flex-direction:column;gap:14px}
+.hc{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:16px;padding:14px 16px;box-shadow:0 24px 50px -30px rgba(15,30,61,.45)}
+.hc:nth-child(2){margin-left:-36px;margin-right:36px}
+.hc b{display:block;font-weight:600;font-size:.95rem}.hc span{font-size:.8rem;color:var(--faint)}
+.hc em{font-style:normal}
+.hc-foot{display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--faint);padding-left:6px}
+.hc-foot .live{font-size:.8rem}
+@media (max-width:1100px){.hero-art{display:none}.dhero:not(.sm) h1,.dhero:not(.sm) .lede,.dhero:not(.sm) .kicker{max-width:none}}
+/* founder widgets */
+.fwidgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.fw{position:relative;overflow:hidden;border-radius:16px;padding:18px 18px 16px;background:linear-gradient(160deg,var(--pt),#fff 70%);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.fw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pc)}
+.fw .kicker{color:var(--pc);font-size:.68rem}
+.fw b{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;color:var(--pc);margin-top:4px}
+.fw span:last-child{color:var(--soft);font-size:.88rem;line-height:1.4}
+@media (max-width:560px){.fwidgets{grid-template-columns:1fr}}
+
 </style>
 
 </head>
@@ -407,57 +525,48 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
 <!-- ================= PAGES ================= -->
 
 <template id="t-home">
-  <section class="hero">
+  <section class="dhero">
+    <div class="blob" style="right:-220px;top:-260px;width:820px;height:820px;background:radial-gradient(circle,rgba(124,196,255,.42),rgba(99,102,241,.12) 50%,transparent 70%)"></div>
+    <div class="blob" style="right:18%;bottom:-420px;width:620px;height:620px;background:radial-gradient(circle,rgba(139,92,246,.16),transparent 65%)"></div>
     <div class="wrap">
-      <h1>Your AI growth partner for service businesses.</h1>
-      <p class="lede">We design and build AI systems that win more clients, speed up delivery and take repetitive work off your team, so your business can grow without growing its overheads.</p>
-      <p class="beats" aria-label="More clients. Less admin. No new hires."><span data-p="sales">More clients.</span><span data-p="marketing">Less admin.</span><span data-p="delivery">No new hires.</span></p>
-      <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
+      <span class="kicker">Your AI growth partner for service businesses</span>
+      <h1>More clients.<br>Less admin.<br><em>No new hires.</em></h1>
+      <p class="lede">The everyday jobs that eat your team's week, like replying to enquiries, chasing paperwork and writing reports, can now run themselves. We build the systems that do them for you.</p>
+      <div class="dchips"><span class="dchip" data-p="sales"><i></i>Win more clients</span><span class="dchip" data-p="marketing"><i></i>Get found and referred</span><span class="dchip" data-p="delivery"><i></i>Run smoother</span></div>
+<div class="hero-art" aria-hidden="true"><div class="hc" data-p="sales"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg></span><div><b>New enquiry answered</b><span>42 sec · Saturday, 9:14pm</span></div><em class="pill ok">Call booked</em></div><div class="hc" data-p="marketing"><span class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><div><b>Review requested</b><span>Sent after the job was signed off</span></div><em class="pill">★★★★★</em></div><div class="hc" data-p="delivery"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><b>Weekly report ready</b><span>Monday, 8:00am · in your inbox</span></div><em class="pill">Review</em></div><div class="hc-foot"><span class="live">3 systems running</span><span>while your team gets on with clients</span></div></div>
+      <div class="ctas"><a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Book your free AI audit <span class="ac" aria-hidden="true">→</span></a><a class="ghost" href="#services">See what we do →</a></div>
     </div>
   </section>
 
-  <div data-strip></div>
+  <section class="band t"><div class="wrap">
+    <div class="dhead"><span class="kicker">Sound familiar?</span><h2>Your team is busy. But how much of it is <em>work only a person can do?</em></h2></div>
+    <div class="g3"><div class="dcard"><h3>New enquiries wait hours for a reply</h3><p>By the time someone gets back to them, they've already spoken to a competitor.</p></div><div class="dcard"><h3>Follow-ups slip through the cracks</h3><p>Quotes go quiet and warm leads go cold because nobody had time to chase.</p></div><div class="dcard"><h3>Appointments get missed</h3><p>No-shows cost you time and money, and rebooking them is yet another job.</p></div><div class="dcard"><h3>Hours lost to copy and paste</h3><p>Moving details between emails, spreadsheets and systems, again and again.</p></div><div class="dcard"><h3>Chasing paperwork and reports</h3><p>Documents, signatures and weekly updates that someone has to nag for and pull together.</p></div><div class="dcard"><h3>The same questions, every day</h3><p>From customers and from your own staff, answered by your most experienced people.</p></div></div>
+    <div class="goodnews"><p><b>The good news:</b> AI can now handle this kind of work reliably, day and night, inside the tools you already use. Your people get their time back for the work that grows the business.</p></div>
+  </div></section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head center">
-        <span class="kicker">Recent builds</span>
-        <h2>See it working.</h2>
-        <p class="lede">A few of the systems we've built, shown with sample data.</p>
-      </div>
-      <div class="bgrid" data-bcards></div>
-      <div style="display:flex;justify-content:center;margin-top:40px"><a class="ghost" href="#portfolio">See the full portfolio →</a></div>
-    </div>
-  </section>
+  <section class="band"><div class="wrap">
+    <div class="dhead"><span class="kicker">What we do</span><h2>We find the repetitive jobs in your business, then build <em>systems that do them for you.</em></h2><p class="lede">No new software to learn and no technical team needed. Everything connects to the email, calendar, CRM and spreadsheets you already use, and your team stays in control.</p></div>
+    <div class="g3"><a class="dcard ptop" data-p="sales" href="#services"><span class="kicker">Sales</span><h3>Win more clients</h3><p>Reply to every enquiry in minutes, follow up without fail and fill your diary with booked calls.</p><span class="more">How it works →</span></a><a class="dcard ptop" data-p="marketing" href="#services"><span class="kicker">Marketing</span><h3>Get found and referred</h3><p>Collect more reviews and referrals, win back past customers and stay in front of the right people.</p><span class="more">How it works →</span></a><a class="dcard ptop" data-p="delivery" href="#services"><span class="kicker">Delivery</span><h3>Run smoother</h3><p>Take the chasing, reporting and repeat questions off your team so the day-to-day runs itself.</p><span class="more">How it works →</span></a></div>
+    <div class="ticks"><p><b>✓ Works 24/7</b>, evenings and weekends included</p><p><b>✓ You approve</b> anything important before it goes out</p><p><b>✓ You own it</b>, built on your own accounts</p></div>
+  </div></section>
 
-  <section class="band t">
-    <div class="wrap">
-      <div class="head center">
-        <span class="kicker">How scale works</span>
-        <h2>Same team. More output.</h2>
-        <p class="lede">Once AI systems take on the repetitive work, from email and admin to follow-up and reporting, your business can handle far more without the workload growing with it.</p>
-      </div>
-      <div class="curve">
-        <div class="stack" style="gap:14px">
-          <h3>Output grows. Headcount doesn't have to.</h3>
-          <div class="legend"><span><i style="background:#2563EB"></i>Work handled</span><span><i style="background:#C9C9C4"></i>Team hours</span></div>
-          <span class="illus">Illustration of the principle, not client data.</span>
-        </div>
-        <svg viewBox="0 0 520 190" role="img" aria-label="Line chart: work handled rises steeply after systems go live while team hours stay flat">
-          <g stroke="#E3E3DF" stroke-width="1"><line x1="20" y1="40" x2="500" y2="40"/><line x1="20" y1="95" x2="500" y2="95"/><line x1="20" y1="150" x2="500" y2="150"/></g>
-          <line x1="140" y1="20" x2="140" y2="160" stroke="#2563EB" stroke-opacity=".35" stroke-dasharray="3 4"/>
-          <text x="148" y="30" font-family="DM Sans, sans-serif" font-size="12" fill="#2563EB">Systems go live</text>
-          <path d="M20 135 L140 132 C220 120 300 80 380 52 S470 26 500 22" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
-          <path d="M20 135 L140 132 C220 120 300 80 380 52 S470 26 500 22 L500 160 L20 160Z" fill="#2563EB" fill-opacity=".07"/>
-          <path d="M20 128 L500 124" fill="none" stroke="#C9C9C4" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="500" cy="22" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>
-          <text x="20" y="182" font-family="DM Sans, sans-serif" font-size="12" fill="#8D8D92">Before</text>
-          <text x="500" y="182" text-anchor="end" font-family="DM Sans, sans-serif" font-size="12" fill="#8D8D92">Months after launch</text>
-        </svg>
-      </div>
-    </div>
-  </section>
+  <section class="band t"><div class="wrap">
+    <div class="dhead"><span class="kicker">What it looks like in practice</span><h2>Different businesses, <em>the same hidden admin.</em></h2><p class="lede">A few examples of how this works in real-world settings. Every build is shaped around how your business already runs.</p></div>
+    <div class="g5"><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3>Estate agents</h3><p>Valuation requests answered and booked out of hours. Viewing reminders sent. Past vendors and landlords checked in with each year.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>Clinics</h3><p>Patients book online and get reminders. No-shows are offered a new slot. Aftercare and review requests go out automatically.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>Recruiters</h3><p>Businesses that are hiring are spotted early. CVs are turned into client-ready profiles. Old candidates are re-engaged for new roles.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Trades and training</h3><p>Course and quote enquiries are qualified and booked. Paperwork is chased before start dates. Feedback is collected after every job or course.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zM17 14l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg></span><h3>Professional services</h3><p>New client onboarding runs itself. Documents are requested and filed. Meeting notes become a draft proposal in minutes.</p></div></div>
+    <div class="dcard notlist"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><p><b>Not on the list?</b> If your team repeats a task every week, it can almost certainly be done for them. The free audit is the quickest way to find out.</p></div>
+  </div></section>
 
+  <section class="band"><div class="wrap">
+    <div class="dhead"><span class="kicker">Recent builds</span><h2>See it <em>working.</em></h2><p class="lede">A few of the systems we've built, shown with sample data.</p></div>
+    <div class="bgrid" data-bcards></div>
+    <div style="margin-top:32px"><a class="ghost" href="#portfolio">See the full portfolio →</a></div>
+  </div></section>
+
+  <section class="band t dres"><div class="blob" style="left:-260px;bottom:-320px;width:700px;height:700px;background:radial-gradient(circle,rgba(124,196,255,.3),transparent 65%)"></div><div class="wrap">
+    <div class="dhead"><span class="kicker">The difference it makes</span><h2>What a typical business <em>could expect.</em></h2><p class="lede">Every business is different, so these are illustrative estimates. Your free audit gives you figures based on your own numbers.</p></div>
+    <div class="g4"><div class="dcard stat" data-p="sales"><span class="kicker">Enquiry replies</span><b>Under 1 min</b><p>instead of hours, even at weekends</p></div><div class="dcard stat" data-p="marketing"><span class="kicker">Time back</span><b>10 to 20 hrs</b><p>a week of admin taken off the team</p></div><div class="dcard stat" data-p="delivery"><span class="kicker">Missed appointments</span><b>Up to 30%</b><p>fewer no-shows with reminders and rebooking</p></div><div class="dcard stat" data-p="sales"><span class="kicker">Follow-up</span><b>100%</b><p>of leads followed up, none forgotten</p></div></div>
+    <p class="fine">Illustrative estimates only, not guaranteed results. Actual outcomes depend on your business, volumes and the tasks automated.</p>
+  </div></section>
 
   <section class="band">
     <div class="wrap founder">
@@ -466,63 +575,57 @@ a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
         <span class="kicker">About the founder</span>
         <h2>Commercial experience, built into AI.</h2>
         <p>Nightscale was founded by Tom Collins. Tom spent years in senior roles across B2B sales, B2C sales and recruitment, many of them selling directly to the directors of multimillion-pound organisations, and closed <strong>more than £6m in sales</strong> along the way.</p>
-        <p>He has been <strong>building with AI since 2020</strong>. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
+        <p>He has been <strong>building with AI since 2020</strong>, from AI support systems that took a UK tech company from around 100 support staff to 10, to the systems and outreach that helped a talent agency grow from 20 to more than 50 people. In every business he worked in, he saw the same thing: good people losing their day to admin, follow-up slipping when things got busy, and growth capped by how much a team could physically do.</p>
         <p>Nightscale exists to remove that cap. We start with how your business wins and delivers work, then build the AI systems that let it do more of both.</p>
-        <div class="mini-facts"><div><b>Since 2020</b><span>Building with AI</span></div><div><b>£6m+</b><span>Closed in sales</span></div><div><b>Director-level</b><span>B2B selling</span></div></div>
+        <div class="fwidgets"><div class="fw" data-p="sales"><span class="kicker">Sales</span><b>£6m+</b><span>closed in sales, selling to directors</span></div><div class="fw" data-p="marketing"><span class="kicker">AI support</span><b>100 → 10</b><span>support team, after AI took the load</span></div><div class="fw" data-p="delivery"><span class="kicker">Scaling</span><b>20 → 50+</b><span>staff at a talent agency Tom helped scale</span></div></div>
       </div>
     </div>
   </section>
 
-  <section class="band t">
-    <div class="wrap">
-      <div class="head center">
-        <span class="kicker">How it works</span>
-        <h2>From first call to a running system.</h2>
-      </div>
-      <ol class="timeline" data-steps></ol>
-      <div data-price></div>
-      <div style="display:flex;justify-content:center;margin-top:40px"><a class="ghost" href="#services">Explore our services →</a></div>
-    </div>
-  </section>
+  <section class="band t"><div class="wrap">
+    <div class="dhead"><span class="kicker">How we work together</span><h2>Start small, prove it works, <em>then grow.</em></h2></div>
+    <ol class="dsteps"><li><span class="sdot">1</span><div class="dcard"><h3>Free AI audit</h3><p>A relaxed 30-minute chat about how your business runs. We spot where time and leads are being lost.</p></div></li><li><span class="sdot">2</span><div class="dcard"><h3>Your plan</h3><p>A clear written plan with the quick wins first, the time and money each could save, and fixed costs for each phase.</p></div></li><li><span class="sdot">3</span><div class="dcard"><h3>Phased build</h3><p>We build and test the first phase with you, then switch it on. You see results before deciding on the next step.</p></div></li><li><span class="sdot">4</span><div class="dcard"><h3>Growth partnership</h3><p>We look after your systems, keep improving them and plan what's next with you each quarter.</p></div></li></ol>
+    <span class="kicker" style="display:block;margin-top:48px">Questions people often ask</span>
+    <div class="g3 faq" style="margin-top:14px"><div class="dcard"><h3>Will this replace my staff?</h3><p>It takes the repetitive work off them, so they can spend more time with clients.</p></div><div class="dcard"><h3>Do I need to be technical?</h3><p>Not at all. We handle the set-up and explain everything in plain English.</p></div><div class="dcard"><h3>What if it gets something wrong?</h3><p>Anything important waits for your approval, and tricky cases always go to a person.</p></div><div class="dcard"><h3>Is the audit really free?</h3><p>Yes. It's 30 minutes, and you keep the ideas whether or not we work together.</p></div><div class="dcard"><h3>What tools do you use?</h3><p>Proven platforms such as n8n, with AI models for research and writing. Everything runs on accounts you own.</p></div><div class="dcard"><h3>How long does a build take?</h3><p>Most first phases are live within two to four weeks of the plan being agreed.</p></div></div>
+  </div></section>
 
-  <section class="band">
-    <div class="wrap narrow">
-      <div class="head center"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
-      <div data-faq></div>
-    </div>
-  </section>
-
-  <section class="band t"><div class="wrap" data-cta></div></section>
+  <section class="band"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-services">
-  <section class="intro"><div class="wrap">
-    <span class="kicker">Services</span>
-    <h1>Three pillars. One growth partner.</h1>
-    <p class="lede">We build AI systems across sales, marketing and delivery. Start with the free audit and we'll tell you which to build first.</p>
-    <div class="pchips" data-pchips></div>
+  <section class="dhero sm">
+    <div class="blob" style="right:-240px;top:-300px;width:760px;height:760px;background:radial-gradient(circle,rgba(124,196,255,.36),rgba(99,102,241,.1) 50%,transparent 70%)"></div>
+    <div class="wrap">
+      <span class="kicker">What we do</span>
+      <h1>We find the repetitive jobs, then build <em>systems that do them for you.</em></h1>
+      <p class="lede">Three areas, one partner. Everything connects to the tools you already use, and your team stays in control.</p>
+      <div class="dchips"><a class="dchip" data-p="sales" href="#p-sales"><i></i>Win more clients</a><a class="dchip" data-p="marketing" href="#p-marketing"><i></i>Get found and referred</a><a class="dchip" data-p="delivery" href="#p-delivery"><i></i>Run smoother</a></div>
+    </div>
+  </section>
+  <section class="band t pillar-sec" data-p="sales" id="p-sales"><div class="wrap"><div class="dhead"><span class="kicker">Pillar 1 · Sales</span><h2>Win more clients</h2><p class="lede">Most businesses don't need more leads. They need to stop losing the ones they already get.</p></div><div class="g2"><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg></span><h3>Replying to new enquiries</h3></div><div class="row"><span class="tag b">Before</span><p>Enquiries sit in an inbox until someone's free. Evening and weekend ones wait until Monday.</p></div><div class="row after"><span class="tag a">Now</span><p>Every enquiry gets a helpful, personal reply within a minute, any time of day, with the right questions asked.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><h3>Following up</h3></div><div class="row"><span class="tag b">Before</span><p>A quote goes out, then silence. Chasing depends on someone remembering.</p></div><div class="row after"><span class="tag a">Now</span><p>Friendly follow-ups go out on time, every time, and stop the moment they reply.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h3>Booking and reminders</h3></div><div class="row"><span class="tag b">Before</span><p>Back-and-forth emails to find a time, then no-shows nobody follows up.</p></div><div class="row after"><span class="tag a">Now</span><p>Clients book themselves in, get reminders by email or text, and missed slots are rebooked automatically.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Finding new prospects</h3></div><div class="row"><span class="tag b">Before</span><p>Hours spent searching websites and directories, copying details into a spreadsheet.</p></div><div class="row after"><span class="tag a">Now</span><p>A fresh list of good-fit prospects lands each morning, researched and ready to contact.</p></div></div></div></div></section>
+  <section class="band pillar-sec" data-p="marketing" id="p-marketing"><div class="wrap"><div class="dhead"><span class="kicker">Pillar 2 · Marketing</span><h2>Get found and referred</h2><p class="lede">Your happiest clients and your old contacts are your best source of new work. Most businesses never ask them.</p></div><div class="g2"><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><h3>Reviews and referrals</h3></div><div class="row"><span class="tag b">Before</span><p>You mean to ask happy clients for a review or an introduction, but it rarely happens.</p></div><div class="row after"><span class="tag a">Now</span><p>At the right moment, after a job well done, clients are asked for a review or referral automatically.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Winning back past customers</h3></div><div class="row"><span class="tag b">Before</span><p>Years of old enquiries and past clients sit untouched in a spreadsheet or CRM.</p></div><div class="row after"><span class="tag a">Now</span><p>Personal check-in messages go out in small batches, and anyone interested is passed straight to you.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Personal outreach</h3></div><div class="row"><span class="tag b">Before</span><p>Generic emails that get ignored, or hours writing each one by hand.</p></div><div class="row after"><span class="tag a">Now</span><p>Each message is written for that business, mentioning what matters to them, and sent at a steady pace.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Staying visible</h3></div><div class="row"><span class="tag b">Before</span><p>Newsletters and social posts are always “next week's job”.</p></div><div class="row after"><span class="tag a">Now</span><p>Drafts are prepared from your own news and expertise, ready for a quick check and send.</p></div></div></div></div></section>
+  <section class="band t pillar-sec" data-p="delivery" id="p-delivery"><div class="wrap"><div class="dhead"><span class="kicker">Pillar 3 · Delivery</span><h2>Run smoother</h2><p class="lede">Less chasing and fewer interruptions, so your team can focus on doing great work for clients.</p></div><div class="g2"><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></span><h3>Chasing documents</h3></div><div class="row"><span class="tag b">Before</span><p>Endless “just checking in” emails for forms, IDs and signatures.</p></div><div class="row after"><span class="tag a">Now</span><p>Polite reminders go out until everything's in, then files are checked, named and saved in the right place.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Reports and updates</h3></div><div class="row"><span class="tag b">Before</span><p>Friday afternoons spent pulling numbers together for clients or the board.</p></div><div class="row after"><span class="tag a">Now</span><p>The figures are gathered and a clear, written summary is ready in your inbox each week to review.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><h3>Customer questions</h3></div><div class="row"><span class="tag b">Before</span><p>The same questions about prices, opening times and next steps, answered one by one.</p></div><div class="row after"><span class="tag a">Now</span><p>Common questions are answered instantly and accurately. Anything tricky is handed to a person.</p></div></div><div class="dcard ba"><div class="hd"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Your team's know-how</h3></div><div class="row"><span class="tag b">Before</span><p>Staff interrupt senior people to ask “how do we do this?” or dig through old folders.</p></div><div class="row after"><span class="tag a">Now</span><p>Staff ask a private assistant trained on your own guides and policies, and get answers with the source.</p></div></div></div></div></section>
+  <section class="band"><div class="wrap">
+    <div class="dhead"><span class="kicker">What it looks like in practice</span><h2>Different businesses, <em>the same hidden admin.</em></h2><p class="lede">Every build is shaped around how your business already runs.</p></div>
+    <div class="g5"><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3>Estate agents</h3><p>Valuation requests answered and booked out of hours. Viewing reminders sent. Past vendors and landlords checked in with each year.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>Clinics</h3><p>Patients book online and get reminders. No-shows are offered a new slot. Aftercare and review requests go out automatically.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>Recruiters</h3><p>Businesses that are hiring are spotted early. CVs are turned into client-ready profiles. Old candidates are re-engaged for new roles.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Trades and training</h3><p>Course and quote enquiries are qualified and booked. Paperwork is chased before start dates. Feedback is collected after every job or course.</p></div><div class="dcard ind"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M3 14l2-6 2 6a2.5 2.5 0 0 1-4 0zM17 14l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg></span><h3>Professional services</h3><p>New client onboarding runs itself. Documents are requested and filed. Meeting notes become a draft proposal in minutes.</p></div></div>
+    <div class="dcard notlist"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><p><b>Not on the list?</b> If your team repeats a task every week, it can almost certainly be done for them. The free audit is the quickest way to find out.</p></div>
+    <div style="margin-top:32px"><a class="ghost" href="#portfolio">See builds in our portfolio →</a></div>
   </div></section>
-  <section class="band" style="padding-top:40px"><div class="wrap">
-    <div class="pillars" data-pillars></div>
-  </div></section>
-  <section class="band t"><div class="wrap">
-    <div class="head center"><span class="kicker">Sectors</span><h2>Built for service businesses.</h2><p class="lede">If your business runs on enquiries, clients and a busy team, the same systems apply. Here's how they fit some of the sectors we build for.</p></div>
-    <div class="sectors" data-sectors></div>
-  </div></section>
-  <section class="band"><div class="wrap" data-audit></div></section>
+  <section class="band t"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-portfolio">
-  <section class="intro"><div class="wrap">
+  <section class="dhero sm">
+    <div class="blob" style="right:-240px;top:-300px;width:760px;height:760px;background:radial-gradient(circle,rgba(124,196,255,.36),rgba(99,102,241,.1) 50%,transparent 70%)"></div>
+    <div class="wrap">
     <span class="kicker">Portfolio</span>
-    <h1>Systems we've built.</h1>
+    <h1>Systems we've <em>built.</em></h1>
     <p class="lede">Working builds across sales, marketing and delivery, shown with sample data. Each one can be adapted to your tools, process and sector.</p>
-    <div class="pchips" data-pchips></div>
   </div></section>
-  <section class="band" style="padding-top:40px"><div class="wrap">
+  <section class="band t"><div class="wrap">
     <div class="builds" data-builds></div>
   </div></section>
-  <section class="band t"><div class="wrap" data-cta></div></section>
+  <section class="band"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-ai-audit">
@@ -770,7 +873,10 @@ function fill(root){
   root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=>`<div class="sector"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")});
   root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li${s.opt?' class="opt"':""}><span class="dot">0${i+1}</span><h3>${esc(s.t)}${s.opt?' <span class="tl-opt">Optional</span>':""}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
-  root.querySelectorAll("[data-cta]").forEach(el=>{el.innerHTML = `<div class="cta"><span class="kicker">Free AI audit</span><h2>Let's talk.</h2><p class="lede">Book a free 30-minute call. We'll look at how your business runs today and show you where AI can help it grow.</p>${CAL("Book your free audit")}<p style="color:var(--faint);font-size:.92rem">Or email tom@nightscale.co.uk</p></div>`});
+  root.querySelectorAll("[data-cta]").forEach(el=>{const sec=el.closest("section");sec.className="band dark";
+    el.innerHTML = `<div class="blob" style="right:-200px;top:-260px;width:800px;height:800px;background:radial-gradient(circle,rgba(124,196,255,.32),rgba(99,102,241,.14) 50%,transparent 70%)"></div><div class="blob" style="left:-200px;bottom:-360px;width:700px;height:700px;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 65%)"></div>
+    <div class="dcta"><div><span class="kicker">Next step</span><h2>Book your free<br>30-minute <em>AI audit.</em></h2><p class="lede">No jargon, no hard sell. Just an honest look at where your business could save time and win more work.</p><a class="wbtn" data-cal href="${CONFIG.BOOKING_URL}">Book your free audit <span aria-hidden="true">→</span></a></div>
+    <div class="walk"><span class="kicker">You'll walk away with</span><ul><li>The 3 biggest time-savers in your business</li><li>An estimate of the hours and money you could save</li><li>A simple first step, whether you work with us or not</li></ul><div class="who"><b>Tom Collins, Founder</b><span><a href="mailto:tom@nightscale.co.uk">tom@nightscale.co.uk</a> · nightscale.co.uk</span></div></div></div>`});
   renderPrice(root);
 }
 function renderPrice(root){
@@ -789,8 +895,7 @@ function render(){
   node.className = "page";
   node.appendChild(document.getElementById("t-"+r).content.cloneNode(true));
   fill(node);
-  node.querySelectorAll(".hero,.intro,.page-hero,.pillar,.bcard,.build,.audit-cta").forEach(el=>el.classList.add("glow"));
-  node.querySelectorAll("[data-cta]").forEach(el=>el.closest("section").classList.add("glow"));
+  node.querySelectorAll(".dhero,.page-hero,.dcard,.bcard,.build").forEach(el=>el.classList.add("glow"));
   app.replaceChildren(node);
   wireCal();
   document.title = TITLES[r];
