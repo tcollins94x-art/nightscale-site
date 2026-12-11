@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Inter:wght@700&display=swap">
 <style>
 /* Layout: clean, centred, lots of air. Off-white paper, near-black ink, one blue from the logo used sparingly.
-   Single committed light theme. Hash-routed pages: home, services, 5 service pages, about. Every CTA opens Cal.com directly. */
+   Single committed light theme. Hash-routed pages: home, services, portfolio, 5 service pages. Every CTA opens Cal.com directly. */
 :root{
   --paper:#F6F6F4;
   --card:#FFFFFF;
@@ -103,10 +103,9 @@ header.nav.scrolled{border-bottom-color:var(--line)}
 /* Hero */
 .hero .wrap{padding-block:clamp(64px,10vw,120px) clamp(56px,8vw,88px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
 .hero h1{max-width:15ch}
-.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 56px;margin-top:8px}
-.stat{display:flex;flex-direction:column;align-items:center}
-.stat b{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat span{font-size:.9rem;color:var(--faint);font-weight:300}
+.beats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:4px 0 6px;font-size:clamp(1.45rem,3vw,2.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.beats span{color:var(--pc)}
+@media (max-width:560px){.beats{flex-direction:column;gap:0}}
 
 /* Tool strip */
 .strip{border-block:1px solid var(--line);background:var(--tint);padding-block:26px;overflow:hidden}
@@ -270,22 +269,77 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
 /* Pillar panels (services) */
 .intro .wrap{padding-block:clamp(48px,7vw,80px) 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .intro h1{font-size:clamp(2.2rem,4.8vw,3.6rem);max-width:20ch}
-.pillars{display:flex;flex-direction:column;gap:20px}
-.pillar{border-radius:26px;border:1px solid var(--line);background:linear-gradient(150deg,var(--pt),#fff 62%);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px)}
-.pillar .side{display:flex;flex-direction:column;gap:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0}
+.pillar{border-radius:26px;border:1px solid var(--line);background:linear-gradient(170deg,var(--pt),#fff 46%);padding:clamp(22px,2.4vw,30px);display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:22px;min-width:0}
+@supports not (grid-template-rows:subgrid){.pillar{display:flex;flex-direction:column}}
+.pillar .side{display:flex;flex-direction:column;gap:14px}
 .pillar .num{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);font-weight:500}
-.pillar h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.pillar h2{font-size:clamp(1.6rem,2.4vw,2rem)}
 .pillar .side p{color:var(--soft);font-weight:300}
 .pillar .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
 .pillar .links a{color:var(--pc);font-weight:500;text-decoration:none}
 .pillar .links a:hover{text-decoration:underline}
-.pillar ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pillar li{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.pillar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pillar li{padding:13px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .pillar li b{font-weight:500;display:flex;align-items:center;gap:8px}
 .pillar li b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);flex:none}
-.pillar li span{color:var(--soft);font-weight:300;font-size:.95rem}
-@media (max-width:860px){.pillar{grid-template-columns:1fr}}
-@media (max-width:520px){.pillar ul{grid-template-columns:1fr}}
+.pillar li span{color:var(--soft);font-weight:300;font-size:.92rem;padding-left:15px}
+@media (max-width:980px){.pillars{grid-template-columns:1fr;row-gap:16px}.pillar{display:flex;flex-direction:column}}
+/* Example build mock-ups under each pillar */
+.ex{display:flex;flex-direction:column;gap:10px}
+.ex .demo{flex:1}
+.ex-h{min-height:1.3em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex-h .num{font-size:.72rem}
+.ex-h a{font-size:.85rem;color:var(--pc);font-weight:500;text-decoration:none;white-space:nowrap}
+.ex-h a:hover{text-decoration:underline}
+.ex h3{font-size:1.05rem}
+.demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.82rem;line-height:1.4;box-shadow:0 26px 44px -32px rgba(15,30,61,.4)}
+.demo-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;color:var(--faint)}
+.demo-h b{color:var(--ink);font-weight:500;font-size:.8rem}
+.live{display:inline-flex;align-items:center;gap:6px;color:#15803D;white-space:nowrap}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+.msg{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.msg.in{background:var(--paper);margin-right:22px}
+.msg.out{background:var(--pt);margin-left:22px}
+.msg small,.dsub{font-size:.68rem;color:var(--faint)}
+.pill{font-size:.66rem;font-weight:500;padding:3px 8px;border-radius:999px;background:var(--pt);color:var(--pc);white-space:nowrap}
+.pill.ok{background:#ECFDF3;color:#15803D}
+.pill.wait{background:#FFF7E6;color:#B45309}
+.crm{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.crm div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.crm div:last-child{border-bottom:0;padding-bottom:0}
+.crm b{font-weight:500;display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpis div{background:var(--paper);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.kpis b{font-size:1.05rem;font-weight:600;letter-spacing:-.02em}
+.kpis span{font-size:.66rem;color:var(--faint)}
+.kpis i{font-style:normal;font-size:.66rem;color:#15803D}
+.bars{display:block;width:100%;height:auto;color:var(--pc)}
+.ainote{background:var(--pt);border-radius:10px;padding:8px 10px}
+.ainote b{color:var(--pc);font-weight:600}
+.agents{display:flex;flex-wrap:wrap;gap:6px}
+/* Builds */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.bgrid{grid-template-columns:1fr}.bgrid.two{grid-template-columns:1fr}}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;min-width:0;transition:transform .2s ease,border-color .2s ease}
+a.bcard:hover{transform:translateY(-2px);border-color:#C9C9C4}
+.bcard img,.build img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
+.bcard img{border-bottom:1px solid var(--line)}
+.bcard .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bcard p{color:var(--soft);font-weight:300;font-size:.95rem}
+.bcard .tags{justify-content:flex-start;margin-top:auto;padding-top:6px}
+.bcard .tags span,.build .tags span{background:var(--paper);color:var(--soft)}
+.builds{display:flex;flex-direction:column;gap:24px}
+.build{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.5vw,28px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.build img{border-radius:16px;border:1px solid var(--line)}
+.build .stack p{color:var(--soft);font-weight:300}
+.build ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.build li{display:flex;gap:10px;color:var(--soft);font-weight:300}
+.build li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pg);margin-top:.62em;flex:none}
+.build .tags{justify-content:flex-start}
+.disclose{font-size:.8rem;color:var(--faint)}
+@media (max-width:860px){.build{grid-template-columns:1fr}}
 .audit-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .audit-card p{color:var(--soft);font-weight:300}
 
@@ -299,6 +353,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#home">Home</a>
       <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
     </nav>
     <div class="nav-right">
       <a class="talk sm" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
@@ -313,11 +368,12 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
   <div class="wrap foot">
     <div class="stack" style="gap:10px;max-width:36ch">
       <a class="brand" href="#home" aria-label="Nightscale home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nightscale</a>
-      <small>Your AI growth partner for B2B companies. Based in the UK.</small>
+      <small>Your AI growth partner for B2B companies. UK-based, working with businesses worldwide.</small>
       <small>tom@nightscale.co.uk · © 2026 Nightscale</small>
     </div>
     <nav aria-label="Footer">
       <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="#ai-audit">Free AI audit</a>
       <a href="#ai-automation">AI automation</a>
       <a href="#lead-generation">Lead generation</a>
@@ -336,7 +392,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     <div class="wrap">
       <h1>Your AI growth partner for B2B companies.</h1>
       <p class="lede">We design and build AI systems that win more customers, speed up delivery and take repetitive work off your team, so your business can grow without growing its overheads.</p>
-      <div class="stats" data-stats></div>
+      <p class="beats" aria-label="More clients. Less admin. No new hires."><span data-p="sales">More clients.</span><span data-p="marketing">Less admin.</span><span data-p="delivery">No new hires.</span></p>
       <a class="talk" data-cal href="https://cal.com/nightscale/ai-audit">Let's talk <span class="ac" aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -344,6 +400,18 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
   <div data-strip></div>
 
   <section class="band">
+    <div class="wrap">
+      <div class="head center">
+        <span class="kicker">Recent builds</span>
+        <h2>See it working.</h2>
+        <p class="lede">A few of the systems we've built, shown with sample data.</p>
+      </div>
+      <div class="bgrid" data-bcards></div>
+      <div style="display:flex;justify-content:center;margin-top:40px"><a class="ghost" href="#portfolio">See the full portfolio →</a></div>
+    </div>
+  </section>
+
+  <section class="band t">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">How scale works</span>
@@ -371,7 +439,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     </div>
   </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">Why Nightscale</span>
@@ -385,7 +453,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     </div>
   </section>
 
-  <section class="band">
+  <section class="band t">
     <div class="wrap founder">
       <div class="portrait"><picture><source srcset="/founder.webp?v=3" type="image/webp"><img src="/founder.jpg?v=3" alt="Tom Collins, founder of Nightscale" width="1200" height="1500" loading="lazy"></picture></div>
       <div class="stack">
@@ -399,7 +467,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     </div>
   </section>
 
-  <section class="band t">
+  <section class="band">
     <div class="wrap">
       <div class="head center">
         <span class="kicker">How it works</span>
@@ -411,14 +479,14 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
     </div>
   </section>
 
-  <section class="band">
+  <section class="band t">
     <div class="wrap narrow">
       <div class="head center"><span class="kicker">Questions</span><h2>Good to know.</h2></div>
       <div data-faq></div>
     </div>
   </section>
 
-  <section class="band t"><div class="wrap" data-cta></div></section>
+  <section class="band"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-services">
@@ -438,6 +506,23 @@ footer{border-top:1px solid var(--line);padding-block:48px 110px}
   </div></section>
   <section class="band"><div class="wrap"><div class="head center"><span class="kicker">How it works</span><h2>Four simple steps.</h2></div><ol class="steps" data-steps></ol><div data-price></div></div></section>
   <section class="band t"><div class="wrap" data-cta></div></section>
+</template>
+
+<template id="t-portfolio">
+  <section class="intro"><div class="wrap">
+    <span class="kicker">Portfolio</span>
+    <h1>Systems we've built.</h1>
+    <p class="lede">Working builds across sales, marketing and delivery, shown with sample data. Each one can be adapted to your tools, process and sector.</p>
+    <div class="pchips" data-pchips></div>
+  </div></section>
+  <section class="band" style="padding-top:40px"><div class="wrap">
+    <div class="builds" data-builds></div>
+  </div></section>
+  <section class="band t"><div class="wrap">
+    <div class="head center"><span class="kicker">MVP builds</span><h2>Built to a brief.</h2><p class="lede">First versions scoped and built in response to real business briefs. Each comes with a phased plan, so the first phase pays for the next.</p></div>
+    <div class="bgrid two" data-mvps></div>
+  </div></section>
+  <section class="band"><div class="wrap" data-cta></div></section>
 </template>
 
 <template id="t-ai-audit">
@@ -561,12 +646,6 @@ const CONFIG = {
 };
 /* ====================== */
 
-const STATS = [
-  {b:"£6m+", s:"closed in sales"},
-  {b:"Since 2020", s:"building with AI"},
-  {b:"30 min", s:"free AI audit"},
-  {b:"Fixed", s:"project pricing"}
-];
 
 /* Tools used to build systems. Not partners. Claude/Anthropic left out on purpose. */
 const TOOLS = ["ChatGPT","n8n","Make","Zapier","Apify","Instantly","Apollo","HubSpot","Google Workspace"];
@@ -592,13 +671,64 @@ const PILLARS = [
    links:[["ai-automation","AI automation"],["ai-agents","Custom AI agents"]]}
 ];
 
+/* Example build mock-ups shown under each pillar on the Services page. Sample data only. */
+const EXAMPLES = {
+  sales:{t:"AI reply handling + CRM", link:"portfolio", html:`<div class="demo">
+    <div class="demo-h"><b>Reply handler</b><span class="live">Running</span></div>
+    <div class="msg in"><small>Sarah W. · Brightledger · 09:12</small>Sounds interesting. Could we talk next week?</div>
+    <div class="msg out"><small>AI reply · sent 09:15 · <span class="pill">Interested</span></small>Great to hear, Sarah. Does Tuesday at 10am or Thursday at 2pm suit?</div>
+    <div class="crm">
+      <div><span><b>Sarah Whitfield</b><span class="dsub">Brightledger · Head of Sales</span></span><span class="pill ok">Meeting booked</span></div>
+      <div><span><b>Priya Raman</b><span class="dsub">Clearroute · VP Sales</span></span><span class="pill wait">Awaiting approval</span></div>
+      <div><span><b>Emma Lowther</b><span class="dsub">Quayside Analytics · CEO</span></span><span class="pill">Check-in 1 Mar</span></div>
+    </div>
+    <div class="agents"><span class="pill ok">41 meetings booked</span><span class="pill">70% handled without you</span></div>
+  </div>`},
+  marketing:{t:"Weekly client report", html:`<div class="demo">
+    <div class="demo-h"><b>Weekly report · w/c 7 Dec</b><span class="live">Sent Mon 8am</span></div>
+    <div class="kpis"><div><span>Leads</span><b>48</b><i>▲ 12%</i></div><div><span>Calls booked</span><b>21</b><i>▲ 5%</i></div><div><span>Cost/lead</span><b>£18</b><i>▼ 9%</i></div></div>
+    <svg class="bars" viewBox="0 0 280 64" role="img" aria-label="Leads per week, last 8 weeks, rising"><g fill="currentColor"><rect x="4" y="38" width="26" height="26" rx="4" opacity=".25"/><rect x="39" y="34" width="26" height="30" rx="4" opacity=".25"/><rect x="74" y="40" width="26" height="24" rx="4" opacity=".25"/><rect x="109" y="30" width="26" height="34" rx="4" opacity=".25"/><rect x="144" y="26" width="26" height="38" rx="4" opacity=".25"/><rect x="179" y="22" width="26" height="42" rx="4" opacity=".25"/><rect x="214" y="18" width="26" height="46" rx="4" opacity=".25"/><rect x="249" y="8" width="26" height="56" rx="4"/></g></svg>
+    <div class="ainote"><b>AI summary:</b> Leads up 12% on last week, led by the new landing page. Two actions suggested for next week.</div>
+    <div class="agents"><span class="pill ok">12 client reports sent</span><span class="pill">4 hours saved this week</span></div>
+    <span class="dsub">Approved by you before it goes to each client.</span>
+  </div>`},
+  delivery:{t:"Custom AI agents handling queries", link:"portfolio", html:`<div class="demo">
+    <div class="demo-h"><b>Client queries · today</b><span class="live">3 agents live</span></div>
+    <div class="msg in"><small>Client · 10:02</small>Can you resend our onboarding pack?</div>
+    <div class="msg out"><small>Onboarding agent · 40 sec</small>Sent again just now. Your kick-off call is booked for Tuesday at 10am.</div>
+    <div class="msg in"><small>Client · 10:20</small>Can we change the invoice address?</div>
+    <div class="msg out"><small>Accounts agent · handed to your team</small>I've passed this to Jo in accounts to confirm. You'll hear back today.</div>
+    <div class="agents"><span class="pill ok">142 answered this week</span><span class="pill">9 handed to your team</span></div>
+  </div>`}
+};
+
+/* Portfolio. Images live in /builds. Always sample data: keep the disclosure line. */
+const BUILDS = [
+  {p:"sales", img:"builds/lead-gen.webp", t:"AI outbound that books meetings", s:"Every lead researched, written to and followed up, with replies landing as booked calls.",
+   d:"Prospects are pulled from a sheet or CRM, researched by AI and sent a personal email from warmed inboxes. Follow-ups run on day 3 and day 7 and stop on reply.",
+   pts:["Personal first lines based on real research","Follow-ups that stop the moment someone replies","Booked calls logged in the CRM with a Slack alert"], tools:["n8n","OpenAI","Google Sheets","Instantly","Cal.com","Slack"]},
+  {p:"sales", img:"builds/reply-handler.webp", t:"Every reply answered", s:"AI reads each reply, answers from your approved playbook and follows up until the lead books.",
+   d:"Replies to outreach are picked up within a minute, sorted by type and answered in the lead's tone. You choose what sends on its own and what needs a one-click approval.",
+   pts:["Every reply type, from interested to out of office","Safe replies send themselves, the rest wait for approval in Slack","Daily re-engagement for 'not now' and quiet leads"], tools:["n8n","OpenAI","Gmail / Instantly","Slack","Cal.com"]},
+  {p:"delivery", img:"builds/business-brain.webp", t:"An AI business brain", s:"Your team asks a question and gets an answer from your own documents, with sources.",
+   d:"Policies, SOPs and price guides are turned into an internal assistant that answers in seconds, shows where each answer came from and can log simple requests.",
+   pts:["Answers from your own documents in seconds","Cites every source and says when it doesn't know","Logs requests and alerts the right person"], tools:["n8n","OpenAI","Supabase","Slack"]}
+];
+const MVPS = [
+  {p:"sales", img:"builds/no-show-recovery.webp", t:"No-shows rebooked and held", s:"Every no-show and reschedule in the CRM is caught, followed up by SMS or email and rebooked on a rep's calendar.", tools:["n8n","HubSpot","Twilio","Slack"]},
+  {p:"sales", img:"builds/odoo-instant-lead-follow-up.webp", t:"Every new lead contacted in under a minute", s:"New leads get a welcome email and WhatsApp within a minute, worded for the campaign they came from.", tools:["n8n","Odoo","WhatsApp","Gmail"]},
+  {p:"sales", img:"builds/exa-prospect-discovery.webp", t:"Fresh prospects every morning", s:"New companies that match your criteria are found, scored for fit and paired with verified decision-makers and drafts to review.", tools:["n8n","Exa","Apollo","Google Sheets"]},
+  {p:"delivery", img:"builds/real-estate-ai-assistants.webp", t:"A daily briefing for every advisor", s:"Each advisor starts the day with their priorities, new property matches and the buyers who need a follow-up.", tools:["n8n","CRM","WhatsApp","Email"]}
+];
+/* Shown on the home page under "Recent builds" */
+const RECENT = [BUILDS[1], BUILDS[2], MVPS[0]];
+
 const SECTORS = [
   {n:"Professional services", d:"Law firms, accountants and consultancies winning work and handling client admin faster.", t:["Lead generation","Client onboarding"]},
   {n:"Marketing & creative agencies", d:"More new-business conversations and less time lost to reporting and hand-offs.", t:["Outbound","Reporting"]},
   {n:"Software & SaaS", d:"Faster responses to trial sign-ups and demos, and reactivation of lost deals.", t:["Lead response","Reactivation"]},
   {n:"IT & managed services", d:"Meetings with local businesses that need better IT, and quicker ticket triage.", t:["Outbound","Inbox triage"]},
   {n:"Recruitment & HR", d:"Candidate and client outreach at volume, with follow-up that never slips.", t:["Outreach","CRM automation"]},
-  {n:"Financial services & brokers", d:"Enquiries qualified in minutes and past clients re-engaged at renewal time.", t:["Lead response","Reactivation"]},
   {n:"Property & real estate", d:"Every enquiry answered fast and routed to the right person.", t:["Lead response","CRM automation"]},
   {n:"Manufacturing & engineering", d:"New trade accounts found and quotes followed up without chasing by hand.", t:["Lead generation","Quote follow-up"]},
   {n:"Logistics & wholesale", d:"Order admin, account updates and customer emails handled automatically.", t:["Workflows","Inbox triage"]},
@@ -622,8 +752,8 @@ const FAQ = [
   {q:"How long does a build take?", a:"Most systems are live within two to four weeks of the proposal being signed."}
 ];
 
-const ROUTES = ["home","services","ai-audit","ai-automation","lead-generation","crm-automation","ai-agents"];
-const TITLES = {home:"Nightscale · Your AI growth partner",services:"Services · Nightscale","ai-audit":"Free AI audit · Nightscale","ai-automation":"AI automation · Nightscale","lead-generation":"AI lead generation · Nightscale","crm-automation":"CRM & sales automation · Nightscale","ai-agents":"Custom AI agents · Nightscale"};
+const ROUTES = ["home","services","portfolio","ai-audit","ai-automation","lead-generation","crm-automation","ai-agents"];
+const TITLES = {home:"Nightscale · Your AI growth partner",services:"Services · Nightscale",portfolio:"Portfolio · Nightscale","ai-audit":"Free AI audit · Nightscale","ai-automation":"AI automation · Nightscale","lead-generation":"AI lead generation · Nightscale","crm-automation":"CRM & sales automation · Nightscale","ai-agents":"Custom AI agents · Nightscale"};
 
 const app = document.getElementById("app");
 const showPricing = CONFIG.SHOW_PRICING;
@@ -631,14 +761,18 @@ const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':
 const CAL = (label) => `<a class="talk" data-cal href="${CONFIG.BOOKING_URL}">${label} <span class="ac" aria-hidden="true">→</span></a>`;
 
 function fill(root){
-  root.querySelectorAll("[data-stats]").forEach(el=>{el.innerHTML = STATS.map(s=>`<div class="stat"><b>${esc(s.b)}</b><span>${esc(s.s)}</span></div>`).join("")});
   root.querySelectorAll("[data-strip]").forEach(el=>{
     const items = TOOLS.map(t=>`<span>${esc(t)}</span>`).join("");
     el.innerHTML = `<div class="strip"><div class="wrap strip-in"><span class="kicker" style="color:var(--faint)">Tools we build with</span><div class="marquee"><div class="track">${items}<span class="dup" style="display:contents" aria-hidden="true">${items}</span></div></div></div></div>`;
   });
   root.querySelectorAll("[data-cards]").forEach(el=>{el.innerHTML = SERVICES.map(s=>`<a class="card" href="#${s.id}"><span class="tag">${esc(s.tag)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><span class="go">Learn more <span aria-hidden="true">→</span></span></a>`).join("")});
   root.querySelectorAll("[data-pchips]").forEach(el=>{el.innerHTML = PILLARS.map(p=>`<span class="pchip" data-p="${p.id}"><i></i><span class="pl">${esc(p.n)}</span></span>`).join("")});
-  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>`<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul></article>`).join("")});
+  root.querySelectorAll("[data-pillars]").forEach(el=>{el.innerHTML = PILLARS.map((p,i)=>{const ex=EXAMPLES[p.id];return `<article class="pillar" data-p="${p.id}"><div class="side"><span class="num">0${i+1} · ${esc(p.n)}</span><h2>${esc(p.h)}</h2><p>${esc(p.d)}</p></div><ul>${p.items.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join("")}</ul><div class="links">${p.links.map(l=>`<a href="#${l[0]}">${esc(l[1])} →</a>`).join("")}</div><div class="ex"><div class="ex-h"><span class="num">Example build</span>${ex.link?`<a href="#${ex.link}">See more →</a>`:""}</div><h3>${esc(ex.t)}</h3>${ex.html}</div></article>`}).join("")});
+  const pname = id => esc(PILLARS.find(p=>p.id===id).n);
+  const tags = b => `<div class="tags">${b.tools.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+  root.querySelectorAll("[data-bcards]").forEach(el=>{el.innerHTML = RECENT.map(b=>`<a class="bcard" data-p="${b.p}" href="#portfolio"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p></div></a>`).join("")});
+  root.querySelectorAll("[data-builds]").forEach(el=>{el.innerHTML = BUILDS.map(b=>`<article class="build" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="stack" style="gap:14px"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">${esc(b.t)}</h2><p>${esc(b.d)}</p><ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${tags(b)}<span class="disclose">Demo build shown with sample data.</span></div></article>`).join("")});
+  root.querySelectorAll("[data-mvps]").forEach(el=>{el.innerHTML = MVPS.map(b=>`<article class="bcard" data-p="${b.p}"><img src="${b.img}" alt="${esc(b.t)}" width="1200" height="900" loading="lazy"><div class="in"><span class="pchip" data-p="${b.p}" style="align-self:flex-start"><i></i><span class="pl">${pname(b.p)}</span></span><h3>${esc(b.t)}</h3><p>${esc(b.s)}</p>${tags(b)}</div></article>`).join("")});
   root.querySelectorAll("[data-sectors]").forEach(el=>{el.innerHTML = SECTORS.map(s=>`<div class="sector"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="tags">${s.t.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")});
   root.querySelectorAll("[data-steps]").forEach(el=>{el.innerHTML = STEPS.map((s,i)=>`<li><span class="n">0${i+1}</span>${s.opt?'<span class="opt">Optional</span>':""}<h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join("")});
   root.querySelectorAll("[data-faq]").forEach(el=>{el.innerHTML = FAQ.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")});
