@@ -256,6 +256,15 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
 .lgrid b{display:block;font-size:15.5px;margin-bottom:4px}
 .lgrid span{font-size:14px;color:var(--mute)}
 @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(3){border-left:0}.lgrid{grid-template-columns:1fr}}
+.inv{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:1fr 1.6fr;gap:26px;align-items:center}
+.inv h3{margin:6px 0 6px;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.inv h3 em{font-style:normal;color:var(--blue)}
+.inv p{margin:0;color:var(--mute);font-size:14.5px}
+.isteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:i}
+.isteps li{background:#FBFBFA;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:13px;color:var(--mute);position:relative}
+.isteps li b{display:block;color:var(--ink);font-size:14px;margin:6px 0 3px}
+.isteps li:before{counter-increment:i;content:counter(i);width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+@media (max-width:900px){.inv{grid-template-columns:1fr}.isteps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -390,7 +399,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
 <section class="panel" id="p3">
   <div class="ph"><div><span class="kicker">Step 3 · The Monday email</span><h2>Every Monday at 7am, <em>the whole week on one page.</em></h2><p>Sent to the managing director's inbox. Nothing to log into and no reports to build. It's all pulled together from what happened during the week.</p></div></div>
   <div class="card mdmail">
-    <div class="mailhead"><div><b>Climavent weekly summary</b> <span>to the Managing Director</span></div><div><span>Subject:</span> Your week: 23 enquiries, 7 quotes out, 3 jobs won</div></div>
+    <div class="mailhead"><div><b>Climavent weekly summary</b> <span>to the Managing Director</span></div><div><span>Subject:</span> Your week: 23 enquiries, 7 quotes out, 3 jobs won, £71k paid</div></div>
     <div class="mdbody">
       <p>Good morning. Here's last week (7 to 11 December) at a glance.</p>
       <div class="kpis">
@@ -412,6 +421,12 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
         <li><span>Phone (logged by the office)</span><b>7</b></li>
         <li><span>Existing customers</span><b>2</b></li>
       </ul>
+      <div class="mdh">Invoices</div>
+      <ul class="mdlist">
+        <li><span>Invoices raised this week</span><b>12 · £84,300</b></li>
+        <li><span>Paid this week</span><b>£71,650</b></li>
+        <li><span>Overdue, being chased automatically</span><b>3 · £9,240</b></li>
+      </ul>
       <div class="mdh">Worth a look</div>
       <div class="act">Hollins Bakery, £38,970 quote: opened 5 times, no reply for 9 days. James is calling them today.</div>
       <p style="margin-top:12px;font-size:14px;color:var(--mute)">14 customers are due an LEV test in January. Reminders went out on Friday, and 6 have already booked.</p>
@@ -432,6 +447,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
         <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><div>Your calendars<span>Real availability, no double bookings</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><div>Your price list<span>e.g. an Excel sheet</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><div>Your quote template<span>e.g. Word or PDF</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div>Your accounts software<span>e.g. Sage or Xero</span></div></li>
       </ul></div>
     <div class="col core"><h3>What we add</h3><p class="s">A small, behind-the-scenes layer that does the admin</p>
       <ul class="tools">
@@ -439,6 +455,7 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
         <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18m-9 4h.01"/></svg></span><div>Self-booked visits<span>Into the right person's diary</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/></svg></span><div>Proposal drafts<span>From notes or a voice note, ready to review</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div>Quote chasers and alerts<span>So no quote goes quiet</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div>Invoices and payment reminders<span>Raised from the approved quote</span></div></li>
       </ul></div>
     <div class="col"><h3>What your team sees</h3><p class="s">In the places they already work</p>
       <ul class="tools">
@@ -446,7 +463,18 @@ footer{padding:26px 0 40px;font-size:12.5px;color:#8A8D93}
         <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><div>A visit in their calendar<span>With a short brief attached</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><div>A draft to approve<span>Edit, then send</span></div></li>
         <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div>The Monday email<span>Enquiries, visits, quotes, wins</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div>An invoice to check<span>One click, then it's sent</span></div></li>
       </ul></div>
+  </div>
+
+  <div class="inv">
+    <div><span class="kicker">Before you hire for invoicing</span><h3>Invoices that <em>raise and chase themselves.</em></h3><p>The same setup can take care of the paperwork after the job, so your team doesn't need another pair of hands to keep up.</p></div>
+    <ol class="isteps">
+      <li><b>Job signed off</b>The engineer or project manager marks it complete.</li>
+      <li><b>Invoice drafted</b>From the approved quote, including deposits and stage payments, in your accounts software.</li>
+      <li><b>One-click check</b>Someone in the office checks it and sends it. Nothing goes out unchecked.</li>
+      <li><b>Paid on time</b>Polite reminders at 7, 14 and 30 days, and overdue invoices show up in the Monday email.</li>
+    </ol>
   </div>
 
   <div class="faq">
