@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Your proposal · Nightscale</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/proposals/proposal.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,246,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:900px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 Inter,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.for{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:12px}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600}
+main{padding:28px 16px 70px}
+.banner{max-width:860px;margin:0 auto 16px;border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
+.banner.ok{background:#E7F6EE;color:#0B5E36}
+.banner.navy{background:var(--navy);color:#fff}
+.banner.warn{background:#FFF6DB;color:#6B4A0E}
+.banner b{display:block;font-size:16px}
+.cta{background:var(--blue);color:#fff;border:0;border-radius:99px;padding:13px 22px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
+.cta:disabled{opacity:.55;cursor:default}
+.banner.navy .cta{background:#fff;color:var(--navy);box-shadow:none}
+.sign{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:20px;background:#FBFBFA}
+.sign h3{margin:0 0 12px;font-size:17px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#3A3E45}
+label.f input{font:inherit;font-size:15px;padding:11px 13px;border:1px solid #D6D6D1;border-radius:11px;background:#fff}
+label.f input:focus{outline:2px solid var(--blue);border-color:transparent}
+.sigline{margin:14px 0 10px;border-bottom:1.5px solid var(--ink);min-height:56px;display:flex;align-items:flex-end;padding:0 4px 4px;font:600 38px/1 Caveat,cursive;color:#1B2B6B}
+.sigline:empty:before{content:"Your signature appears here";font:400 14px "DM Sans",sans-serif;color:#A0A4AA}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0 16px}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex:none}
+.legal{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+.err{color:#B42318;font-size:14px;margin:10px 0 0}
+.record{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.record .sig{font:600 34px/1 Caveat,cursive;color:#1B2B6B}
+.record small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
+.state{max-width:560px;margin:80px auto;text-align:center;color:var(--mute)}
+.spin{width:28px;height:28px;border:3px solid #DDE3F0;border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 14px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:700px){.row,.record{grid-template-columns:1fr}.record{gap:6px}.for span{display:none}}
+@media print{.top,.banner,.sign{display:none !important}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="top no-print"><div class="in">
+  <a class="brand" href="https://nightscale.co.uk"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nightscale</a>
+  <div class="for"><span id="forTxt">Private proposal</span><button class="ghost" id="pdfBtn" type="button" hidden>Save as PDF</button></div>
+</div></header>
+<main>
+  <div id="banner"></div>
+  <div id="doc"><div class="state"><div class="spin"></div>Loading your proposal…</div></div>
+</main>
+
+<script src="/proposals/config.js"></script>
+<script src="/proposals/demo-api.js"></script>
+<script src="/proposals/render.js"></script>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('id');
+  const preview = q.get('preview') === '1';
+  const $ = s => document.querySelector(s);
+  const docEl = $('#doc'), bannerEl = $('#banner');
+  const fail = msg => { docEl.innerHTML = `<div class="state"><h2 style="color:var(--ink)">This link isn't working</h2><p>${NSP.esc(msg)}</p><p>Please reply to the email it came in, or contact <a href="mailto:hello@nightscale.co.uk">Nightscale</a>.</p></div>`; };
+  if (!id) return fail('The proposal link looks incomplete.');
+
+  // Demo mode: simulate Stripe returning after payment.
+  if (NS_PROPOSALS.demo && q.get('demo_pay')) { await NSP.api('demo_paid', { id, stage: q.get('paid') }); }
+
+  let P;
+  async function load() { P = (await NSP.api('get', { id })).proposal; }
+  try { await load(); } catch (e) { return fail(e.message); }
+
+  // After Stripe, the payment webhook may land a few seconds after the redirect. Re-check briefly.
+  const justPaid = q.get('paid');
+  if (justPaid && !(justPaid === 'final' ? P.final_paid : P.deposit_paid)) {
+    for (let i = 0; i < 4; i++) { await new Promise(r => setTimeout(r, 2500)); try { await load(); } catch (e) { break; } if (justPaid === 'final' ? P.final_paid : P.deposit_paid) break; }
+  }
+  draw();
+
+  function draw() {
+    const d = P.doc, T = NSP.totals(d);
+    document.title = (d.title || 'Proposal') + ' · ' + (d.company || '') + ' · Nightscale';
+    $('#forTxt').innerHTML = 'Private proposal for <b>' + NSP.esc(d.company || '') + '</b>';
+    $('#pdfBtn').hidden = false;
+    docEl.innerHTML = NSP.render(d, { openTerms: !!P.signed });
+    let b = '';
+    if (preview) b = `<div class="banner warn no-print"><div><b>Preview</b>This is how ${NSP.esc(d.contact || 'the client')} sees it. Your visits here aren't tracked.</div></div>`;
+    if (P.final_paid) b += `<div class="banner ok"><div><b>All paid, thank you.</b>Your Direct Debit is set up for ${NSP.money(T.retainer)} a month.</div></div>`;
+    else if (P.final_ready) b += `<div class="banner navy"><div><b>Your build is complete.</b>Pay the remaining ${NSP.money(T.balance)}${T.retainer ? ` and set up your ${NSP.money(T.retainer)}/month Direct Debit` : ''} in one step.</div><button class="cta" data-pay="final">Pay balance${T.retainer ? ' and set up Direct Debit' : ''} →</button></div>`;
+    else if (P.deposit_paid) b += `<div class="banner ok"><div><b>Signed and deposit received. Thank you!</b>We'll be in touch today to kick off. Your signed copy is below.</div></div>`;
+    else if (justPaid && P.signed) b += `<div class="banner ok"><div><b>Thank you, your payment is processing.</b>You'll get a confirmation email shortly.</div></div>`;
+    bannerEl.innerHTML = b;
+    const slot = $('#signSlot');
+    if (P.signed) {
+      slot.innerHTML = `<div class="record"><div class="sig">${NSP.esc(P.signed.name)}</div><div><b>Signed by ${NSP.esc(P.signed.name)}${P.signed.role ? ', ' + NSP.esc(P.signed.role) : ''}</b> for ${NSP.esc(d.company)}<small>${NSP.fmtDateTime(P.signed.at)} · IP ${NSP.esc(P.signed.ip || '')}<br>Electronic signature, recorded by Nightscale against this version of the proposal.</small></div></div>`
+        + (!P.deposit_paid && !justPaid ? `<p style="margin-top:16px" class="no-print"><button class="cta" data-pay="deposit">Pay ${NSP.money(T.deposit)} deposit →</button></p>` : '');
+    } else {
+      slot.innerHTML = `<form class="sign no-print" id="signForm" autocomplete="on">
+        <h3>Sign to accept</h3>
+        <div class="row">
+          <label class="f">Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label class="f">Job title<input name="role" autocomplete="organization-title" maxlength="80" placeholder="e.g. Managing Director"></label>
+        </div>
+        <div class="sigline" id="sigPrev"></div>
+        <label class="chk"><input type="checkbox" name="agree" required><span>I'm authorised to sign for <b>${NSP.esc(d.company)}</b> and I agree to this proposal and its terms.</span></label>
+        <button class="cta" type="submit" id="signBtn">Sign and pay ${NSP.money(T.deposit)} deposit →</button>
+        <p class="legal">Typing your name and pressing the button is your electronic signature. We record your name, the date and time, and your IP address. Payment is taken securely by Stripe.</p>
+        <p class="err" id="signErr" hidden></p>
+      </form>`;
+      const f = $('#signForm');
+      f.name.addEventListener('input', () => { $('#sigPrev').textContent = f.name.value; });
+      f.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const err = $('#signErr'); err.hidden = true;
+        if (preview) { err.textContent = 'Signing is turned off in preview.'; err.hidden = false; return; }
+        if (f.name.value.trim().split(/\s+/).length < 2) { err.textContent = 'Please type your full name (first and last).'; err.hidden = false; return; }
+        const btn = $('#signBtn'); btn.disabled = true; btn.textContent = 'Signing…';
+        try {
+          const r = await NSP.api('sign', { id, name: f.name.value.trim(), role: f.role.value.trim(), version: P.version, device: dev });
+          btn.textContent = 'Taking you to secure payment…';
+          location.href = r.url;
+        } catch (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; btn.textContent = `Sign and pay ${NSP.money(T.deposit)} deposit →`; }
+      });
+    }
+    document.querySelectorAll('[data-pay]').forEach(btn => btn.addEventListener('click', async () => {
+      if (preview) return;
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening secure payment…';
+      try { const r = await NSP.api('pay', { id, stage: btn.dataset.pay }); location.href = r.url; }
+      catch (e) { btn.disabled = false; btn.textContent = label; alert(e.message); }
+    }));
+  }
+  $('#pdfBtn').addEventListener('click', () => { const t = document.querySelector('.pd-terms'); if (t) t.open = true; window.print(); });
+
+  // ---- View tracking: one ping per visit, plus time on page when they leave or switch tab. ----
+  let dev = localStorage.getItem('nsp_dev');
+  if (!dev) { dev = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem('nsp_dev', dev); }
+  const track = !preview && !localStorage.getItem('nsp_admin');
+  if (track) {
+    NSP.api('view', { id, device: dev, ref: justPaid ? 'stripe' : '' }).catch(() => {});
+    let since = Date.now(), active = 0;
+    const flush = () => {
+      if (since) { active += (Date.now() - since) / 1000; since = 0; }
+      if (active >= 3) { NSP.beacon('leave', { id, device: dev, seconds: Math.round(active) }); active = 0; }
+    };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else since = Date.now(); });
+    window.addEventListener('pagehide', flush);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Proposals · Nightscale admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/proposals/proposal.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none !important}
+.top{position:sticky;top:0;z-index:30;background:rgba(246,246,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 Inter,sans-serif;letter-spacing:-.02em}
+.brand small{font:500 13px "DM Sans";color:var(--mute);margin-left:4px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#C9CDD6}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 22px 80px}
+h1.pg{font-size:28px;letter-spacing:-.02em;margin:0}
+h1.pg em{font-style:normal;color:var(--blue)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+/* login */
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.login h2{margin:0 0 4px;font-size:22px}
+.login p{margin:0 0 16px;color:var(--mute);font-size:14px}
+/* fields */
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#3A3E45;margin-bottom:12px}
+label.f span.h{font-weight:400;color:var(--mute)}
+input,textarea,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #D6D6D1;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+/* list */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat span{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+table.list{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+table.list th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:11px 14px;background:#FBFBFA;border-bottom:1px solid var(--line)}
+table.list td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.list tr:last-child td{border-bottom:0}
+table.list td small{display:block;color:var(--mute);font-size:12.5px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#EEF0F3;color:#4A4F57;white-space:nowrap}
+.chip.sent{background:#EEF2FF;color:var(--blue)}.chip.viewed{background:#F1EEFF;color:#6D4AE0}
+.chip.signed{background:#FFF6DB;color:var(--warn)}.chip.paid{background:#E7F6EE;color:var(--ok)}
+.chip.live{background:var(--navy);color:#fff}
+.flag{color:#B42318;font-weight:600}
+.empty{background:#fff;border:1px dashed #CFD3DA;border-radius:16px;padding:40px;text-align:center;color:var(--mute)}
+/* editor */
+.ed{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+.form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.form h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:14px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.form h3:first-child{margin-top:0;padding-top:0;border:0}
+.hint{font-size:12px;color:var(--mute);margin:-6px 0 12px}
+.ai{background:#F5F7FF;border:1px solid #DCE4FB;border-radius:14px;padding:12px;margin-bottom:12px}
+.ai .btn{margin-top:4px}
+.edbar{position:sticky;top:58px;z-index:20;background:var(--paper);padding:10px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.saved{font-size:12.5px;color:var(--mute)}
+.lock{background:#FFF6DB;color:#6B4A0E;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(11,11,12,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.mbox h2{margin:0 0 6px;font-size:20px}
+.mbox p.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast.bad{background:#B42318}
+@media (max-width:1000px){.ed{grid-template-columns:1fr}.form{position:static;max-height:none}.stats{grid-template-columns:1fr 1fr}table.list .hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nightscale<small>Proposals</small></div>
+  <div class="acts" id="topActs" hidden><button class="btn" id="toList">All proposals</button><button class="btn" id="logout">Log out</button></div>
+</div></header>
+
+<!-- Login -->
+<section id="vLogin" hidden>
+  <form class="login" id="loginForm">
+    <h2>Admin</h2><p>Enter your proposals password.</p>
+    <label class="f">Password<input type="password" name="key" autocomplete="current-password" required></label>
+    <button class="btn pri" style="width:100%">Log in</button>
+    <p class="flag" id="loginErr" hidden style="margin-top:12px"></p>
+  </form>
+</section>
+
+<!-- List -->
+<section id="vList" class="wrap" hidden>
+  <div class="bar"><h1 class="pg">Your <em>proposals</em></h1><div class="acts"><button class="btn" id="refresh">Refresh</button><button class="btn pri" id="newBtn">+ New proposal</button></div></div>
+  <div class="stats" id="stats"></div>
+  <div id="listBox"></div>
+</section>
+
+<!-- Editor -->
+<section id="vEdit" class="wrap" hidden style="padding-top:0">
+  <div class="edbar">
+    <div><h1 class="pg" id="edTitle">New proposal</h1><span class="saved" id="savedTxt"></span></div>
+    <div class="acts">
+      <button class="btn" id="saveBtn">Save draft</button>
+      <button class="btn" id="previewBtn">Preview as client</button>
+      <button class="btn pri" id="sendBtn">Send…</button>
+    </div>
+  </div>
+  <div class="ed">
+    <form class="form" id="f" onsubmit="return false">
+      <div class="lock" id="lockNote" hidden>Signed, so it's locked. This is the version they agreed to.</div>
+      <h3>Client</h3>
+      <label class="f">Company<input name="company" placeholder="e.g. Northline Rates Ltd"></label>
+      <div class="g2">
+        <label class="f">Contact name<input name="contact" placeholder="Full name"></label>
+        <label class="f">Contact email<input name="email" type="email"></label>
+      </div>
+
+      <h3>Draft from your call</h3>
+      <div class="ai">
+        <label class="f" style="margin-bottom:8px">Call notes or transcript<textarea name="notes" rows="5" placeholder="Paste your notes. Pains, numbers, tools, what they want, budget hints…"></textarea></label>
+        <button class="btn dark sm" type="button" id="aiBtn">✦ Draft the proposal from my notes</button>
+        <div class="hint" style="margin:8px 0 0" id="aiHint">Fills the sections below. Prices stay yours. Check every line before sending.</div>
+      </div>
+
+      <h3>Proposal</h3>
+      <label class="f">Title<input name="title" placeholder="e.g. Automated Lead Engine"></label>
+      <label class="f">Opening line<textarea name="intro" rows="3"></textarea></label>
+      <label class="f">Problems <span class="h">one per line: Headline | detail</span><textarea name="problems" rows="5"></textarea></label>
+      <label class="f">Solution name<input name="solutionName"></label>
+      <label class="f">What we'll build <span class="h">one per line: Name | what it does</span><textarea name="solution" rows="5"></textarea></label>
+      <label class="f">Included <span class="h">one per line</span><textarea name="scope" rows="5"></textarea></label>
+      <label class="f">Not included<input name="excluded"></label>
+      <label class="f">Timeline <span class="h">Phase | what happens | working days</span><textarea name="timeline" rows="4"></textarea></label>
+      <label class="f">Timeline note <span class="h">optional</span><input name="startNote" placeholder="e.g. We can start Monday 21 December."></label>
+
+      <h3>Price</h3>
+      <label class="f">Build items <span class="h">Item | £ amount</span><textarea name="items" rows="3"></textarea></label>
+      <div class="g3">
+        <label class="f">Due today %<input name="depositPct" type="number" min="0" max="100" value="50"></label>
+        <label class="f">Retainer £/mo<input name="retainer" type="number" min="0" step="50" list="ladder"></label>
+        <label class="f">Min months<input name="minMonths" type="number" min="0" value="6"></label>
+      </div>
+      <datalist id="ladder"><option value="750"><option value="1500"><option value="2250"><option value="3000"></datalist>
+      <label class="f">Retainer name<input name="retainerName" value="Growth partnership"></label>
+      <label class="f">Retainer covers<textarea name="retainerIncludes" rows="2"></textarea></label>
+      <label class="f">Valid for (days)<input name="validDays" type="number" min="1" value="30"></label>
+
+      <h3>Terms</h3>
+      <label class="f">One per line. "Heading. Text" makes the heading bold.<textarea name="terms" rows="8"></textarea></label>
+    </form>
+    <div id="pv"></div>
+  </div>
+</section>
+
+<!-- Send modal -->
+<div class="modal" id="mSend" hidden><div class="mbox">
+  <h2 id="mTitle">Send proposal</h2><p class="sub" id="mSub">Goes from your Gmail. {link} becomes a "View your proposal" button.</p>
+  <label class="f">To<input id="mTo" type="email"></label>
+  <label class="f" id="mSubjWrap">Subject<input id="mSubj"></label>
+  <label class="f">Message<textarea id="mMsg" rows="10"></textarea></label>
+  <p class="hint" id="mHint"></p>
+  <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="mGo">Send now</button></div>
+</div></div>
+
+<script src="/proposals/config.js"></script>
+<script src="/proposals/demo-api.js"></script>
+<script src="/proposals/render.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = NSP.esc, money = NSP.money;
+  let KEY = sessionStorage.getItem('nsp_key') || '';
+  let doc = null, cur = { id: null, version: null, locked: false, status: 'draft' };
+  const A = (action, data) => NSP.api(action, Object.assign({ key: KEY }, data || {}));
+  const toast = (m, bad) => { const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 5000 : 2600); };
+  const linkFor = id => location.origin + '/p/?id=' + id;
+  function show(v) { ['vLogin', 'vList', 'vEdit'].forEach(x => $('#' + x).hidden = x !== v); $('#topActs').hidden = v === 'vLogin'; window.scrollTo(0, 0); }
+
+  // ---------- login ----------
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); const k = e.target.key.value;
+    try { KEY = k; await A('login'); sessionStorage.setItem('nsp_key', k); localStorage.setItem('nsp_admin', '1'); route(); }
+    catch (er) { KEY = ''; $('#loginErr').textContent = er.message; $('#loginErr').hidden = false; }
+  });
+  $('#logout').onclick = () => { sessionStorage.removeItem('nsp_key'); KEY = ''; show('vLogin'); };
+  $('#toList').onclick = () => { location.hash = ''; };
+  $('#newBtn').onclick = () => { location.hash = 'new'; };
+  $('#refresh').onclick = () => loadList();
+
+  // ---------- list ----------
+  const STATUS = { draft: ['Draft', ''], sent: ['Sent', 'sent'], viewed: ['Opened', 'viewed'], signed: ['Signed, unpaid', 'signed'], deposit_paid: ['Deposit paid', 'paid'], build_complete: ['Balance due', 'signed'], final_paid: ['Live client', 'live'] };
+  const ago = d => { if (!d) return ''; const s = (Date.now() - new Date(d)) / 1000; if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago'; if (s < 86400) return Math.round(s / 3600) + 'h ago'; return Math.round(s / 86400) + 'd ago'; };
+  const dur = s => { s = +s || 0; return s < 60 ? s + 's' : Math.round(s / 60) + ' min'; };
+  async function loadList() {
+    $('#listBox').innerHTML = '<div class="empty">Loading…</div>';
+    let rows;
+    try { rows = (await A('list')).proposals || []; } catch (e) { $('#listBox').innerHTML = `<div class="empty flag">${esc(e.message)}</div>`; return; }
+    const won = rows.filter(r => r.signed_at), open = rows.filter(r => ['sent', 'viewed'].includes(r.status));
+    $('#stats').innerHTML = [
+      ['Out for signature', open.length], ['Pipeline value', money(open.reduce((a, r) => a + (+r.total || 0), 0))],
+      ['Signed', won.length], ['Monthly retainers', money(rows.filter(r => r.final_paid_at).reduce((a, r) => a + (+r.retainer || 0), 0))]
+    ].map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+    if (!rows.length) { $('#listBox').innerHTML = '<div class="empty">No proposals yet. Press <b>+ New proposal</b> after your next call.</div>'; return; }
+    $('#listBox').innerHTML = `<table class="list"><thead><tr><th>Client</th><th>Value</th><th>Status</th><th class="hide-s">Activity</th><th></th></tr></thead><tbody>${rows.map(r => {
+      const st = STATUS[r.status] || [r.status, ''];
+      const act = r.first_view_at ? `${r.views} view${r.views == 1 ? '' : 's'} · ${dur(r.seconds)} reading<small>last ${ago(r.last_view_at)}${r.devices > 1 ? ` · <span class="flag">${r.devices} devices, possibly shared</span>` : ''}</small>` : (r.sent_at ? `Not opened yet<small>sent ${ago(r.sent_at)}${r.followups ? ` · ${r.followups} chaser${r.followups > 1 ? 's' : ''} sent` : ''}</small>` : '<small>Not sent</small>');
+      return `<tr><td><b>${esc(r.company)}</b><small>${esc(r.title)}</small></td><td>${money(r.total)}${+r.retainer ? `<small>+ ${money(r.retainer)}/mo</small>` : ''}</td>
+        <td><span class="chip ${st[1]}">${st[0]}</span>${r.signed_at ? `<small>signed ${ago(r.signed_at)}</small>` : ''}</td><td class="hide-s">${act}</td>
+        <td><div class="acts"><button class="btn sm" data-open="${r.id}">${r.signed_at ? 'View' : 'Edit'}</button>
+        ${r.sent_at ? `<button class="btn sm" data-copy="${r.id}">Copy link</button>` : ''}
+        ${r.deposit_paid_at && !r.completed_at ? `<button class="btn sm dark" data-done="${r.id}">Build complete</button>` : ''}</div></td></tr>`;
+    }).join('')}</tbody></table>`;
+    $$('[data-open]').forEach(b => b.onclick = () => { location.hash = 'edit/' + b.dataset.open; });
+    $$('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard.writeText(linkFor(b.dataset.copy)); toast('Link copied'); });
+    $$('[data-done]').forEach(b => b.onclick = () => openComplete(rows.find(r => r.id === b.dataset.done)));
+  }
+
+  // ---------- editor: doc <-> form ----------
+  const LISTS = {
+    problems: { keys: ['h', 'p'] }, solution: { keys: ['h', 'p'] }, timeline: { keys: ['phase', 'what', 'days'] }, items: { keys: ['name', 'amount'] }
+  };
+  const parseLines = (txt, keys) => txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const parts = l.split('|').map(s => s.trim()); const o = {}; keys.forEach((k, i) => o[k] = i === keys.length - 1 ? parts.slice(i).join(' | ') : (parts[i] || '')); return o; });
+  const toLines = (arr, keys) => (arr || []).map(o => keys.map(k => o[k] == null ? '' : o[k]).join(' | ')).join('\n');
+  function blank() {
+    return {
+      company: '', contact: '', email: '', date: new Date().toISOString(), title: '', intro: '',
+      problems: [], solutionName: '', solution: [], scope: [], excluded: 'Software subscriptions and usage fees, and work outside the scope above.',
+      timeline: [{ phase: 'Kick-off', what: 'Tool access and confirm the details', days: 2 }, { phase: 'Build', what: 'Build and connect the system', days: 8 }, { phase: 'Test and handover', what: 'Live testing, walkthrough and handover guide', days: 3 }],
+      startNote: '', items: [], depositPct: 50, retainer: '', minMonths: 6, retainerName: 'Growth partnership',
+      retainerIncludes: 'Your growth partnership covers support and fixes, ongoing improvements, a monthly report and a quarterly review. New builds are quoted separately.',
+      validDays: 30, terms: NSP.DEFAULT_TERMS
+    };
+  }
+  function fillForm() {
+    const f = $('#f');
+    ['company', 'contact', 'email', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
+    f.scope.value = (doc.scope || []).join('\n');
+    Object.entries(LISTS).forEach(([k, o]) => f[k].value = toLines(doc[k], o.keys));
+    $$('#f input, #f textarea').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
+    $('#lockNote').hidden = !cur.locked; $('#aiBtn').disabled = cur.locked; $('#saveBtn').hidden = cur.locked;
+  }
+  function readForm(changed) {
+    const f = $('#f'), k = changed && changed.name;
+    if (!k || k === 'notes') return;
+    if (LISTS[k]) doc[k] = parseLines(f[k].value, LISTS[k].keys);
+    else if (k === 'scope') doc.scope = f.scope.value.split('\n').map(s => s.trim()).filter(Boolean);
+    else doc[k] = f[k].value;
+  }
+  let dirty = false;
+  function preview(keepFocus) {
+    if (keepFocus) return;
+    $('#pv').innerHTML = NSP.render(doc, { editable: !cur.locked, openTerms: false });
+    $('#signSlot').innerHTML = `<div class="sign" style="border:1px dashed #CFD3DA;border-radius:16px;padding:16px;color:var(--mute);font-size:14px;margin-top:14px">The client's signature box and "Sign and pay ${money(NSP.totals(doc).deposit)} deposit" button go here.</div>`;
+    $$('#pv [data-k]').forEach(el => el.addEventListener('input', () => {
+      NSP.setPath(doc, el.dataset.k, el.innerText.replace(/\n+/g, ' ').trim());
+      const top = el.dataset.k.split('.')[0], f = $('#f');
+      if (LISTS[top]) f[top].value = toLines(doc[top], LISTS[top].keys); else if (top === 'scope') f.scope.value = doc.scope.join('\n'); else if (f[top]) f[top].value = doc[top];
+      dirty = true; $('#savedTxt').textContent = 'Unsaved changes';
+    }));
+  }
+  $('#f').addEventListener('input', e => { readForm(e.target); if (e.target.name !== 'notes') { dirty = true; $('#savedTxt').textContent = 'Unsaved changes'; preview(); } });
+
+  async function openEditor(id) {
+    show('vEdit');
+    if (!id) { doc = blank(); cur = { id: null, version: null, locked: false, status: 'draft' }; $('#edTitle').textContent = 'New proposal'; $('#savedTxt').textContent = ''; fillForm(); preview(); return; }
+    $('#pv').innerHTML = '<div class="empty">Loading…</div>';
+    try {
+      const p = (await A('get_admin', { id })).proposal;
+      doc = Object.assign(blank(), p.doc); cur = { id, version: p.version, locked: !!p.signed_at, status: p.status, sent_at: p.sent_at };
+      $('#edTitle').textContent = doc.company || 'Proposal';
+      $('#savedTxt').textContent = p.sent_at ? 'Sent ' + ago(p.sent_at) : 'Draft saved';
+      fillForm(); preview(); dirty = false;
+    } catch (e) { toast(e.message, true); location.hash = ''; }
+  }
+  function validate(forSend) {
+    const miss = [];
+    if (!doc.company) miss.push('company'); if (!doc.contact) miss.push('contact name');
+    if (forSend && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(doc.email || '')) miss.push('a valid contact email');
+    if (!NSP.totals(doc).total) miss.push('build items with prices');
+    if (miss.length) { toast('Add ' + miss.join(', ') + ' first', true); return false; }
+    return true;
+  }
+  async function save(quiet) {
+    if (cur.locked) return true;
+    if (!validate(false)) return false;
+    $('#saveBtn').disabled = true;
+    try {
+      const r = await A('save', { id: cur.id, doc });
+      const isNew = !cur.id; cur.id = r.id; cur.version = r.version; dirty = false;
+      $('#savedTxt').textContent = 'Saved'; $('#edTitle').textContent = doc.company;
+      if (isNew) history.replaceState(null, '', '#edit/' + r.id);
+      if (!quiet) toast('Draft saved');
+      return true;
+    } catch (e) { toast(e.message, true); return false; } finally { $('#saveBtn').disabled = false; }
+  }
+  $('#saveBtn').onclick = () => save();
+  $('#previewBtn').onclick = async () => { if (dirty || !cur.id) { if (!(await save(true))) return; } window.open('/p/?id=' + cur.id + '&preview=1', '_blank'); };
+
+  // ---------- AI draft ----------
+  $('#aiBtn').onclick = async () => {
+    const notes = $('#f').notes.value.trim();
+    if (notes.length < 40) return toast('Paste your call notes first', true);
+    const b = $('#aiBtn'); b.disabled = true; b.textContent = 'Drafting… (about 20 seconds)';
+    try {
+      const d = (await A('ai_draft', { notes, company: doc.company, contact: doc.contact })).draft || {};
+      ['title', 'intro', 'problems', 'solutionName', 'solution', 'scope', 'excluded', 'timeline'].forEach(k => { if (d[k] && (!Array.isArray(d[k]) || d[k].length)) doc[k] = d[k]; });
+      fillForm(); preview(); dirty = true; $('#savedTxt').textContent = 'Drafted. Check it, then save'; toast('Draft ready. Check every line.');
+      $('#aiHint').innerHTML = (d.questions || []).length ? '<b>Worth confirming with them:</b><br>' + d.questions.map(x => '• ' + esc(x)).join('<br>') : 'Fills the sections below. Prices stay yours. Check every line before sending.';
+    } catch (e) { toast(e.message, true); }
+    finally { b.disabled = false; b.textContent = '✦ Draft the proposal from my notes'; }
+  };
+
+  // ---------- send / complete modal ----------
+  let modalAction = null;
+  const first = n => (n || '').trim().split(/\s+/)[0] || 'there';
+  $$('[data-close]').forEach(b => b.onclick = () => $('#mSend').hidden = true);
+  $('#sendBtn').onclick = async () => {
+    if (!validate(true)) return;
+    if (!(await save(true))) return;
+    const resend = !!cur.sent_at;
+    $('#mTitle').textContent = resend ? 'Send it again' : 'Send proposal';
+    $('#mSub').textContent = 'Goes from your Gmail. {link} becomes a "View your proposal" button.';
+    $('#mSubjWrap').hidden = false;
+    $('#mTo').value = doc.email; $('#mSubj').value = `Your proposal: ${doc.title || 'next steps'}`;
+    $('#mMsg').value = `Hi ${first(doc.contact)},\n\nThanks again for your time today. As promised, here's your proposal for ${doc.title || 'the build we discussed'}. It covers what we heard, what we'll build, the timeline and the investment, and you can sign and get started from the same page.\n\n{link}\n\nAny questions at all, just reply to this email.\n\nTom`;
+    $('#mHint').textContent = cur.locked ? '' : 'Automatic chasers go on day 3, 7 and 14 if it isn’t signed, and stop as soon as it is.';
+    $('#mGo').textContent = 'Send now';
+    modalAction = async () => {
+      await A('send', { id: cur.id, to: $('#mTo').value.trim(), subject: $('#mSubj').value.trim(), message: $('#mMsg').value });
+      cur.sent_at = cur.sent_at || new Date().toISOString(); toast('Sent to ' + $('#mTo').value.trim()); $('#savedTxt').textContent = 'Sent just now';
+    };
+    $('#mSend').hidden = false;
+  };
+  function openComplete(r) {
+    $('#mTitle').textContent = 'Build complete: ' + r.company;
+    $('#mSub').textContent = `Emails ${r.contact} a link to pay the balance${+r.retainer ? ` and set up the ${money(r.retainer)}/month Direct Debit` : ''}. {link} becomes the payment button.`;
+    $('#mSubjWrap').hidden = true; $('#mTo').value = r.email;
+    $('#mMsg').value = `Hi ${first(r.contact)},\n\nGreat news: your ${r.title || 'build'} is complete and live.\n\nThe last step is the remaining balance${+r.retainer ? ` and setting up your monthly growth partnership by Direct Debit, so everything after this is automatic` : ''}. It takes about a minute here:\n\n{link}\n\nThanks for trusting us with this. I'm looking forward to the next stage.\n\nTom`;
+    $('#mHint').textContent = 'The link opens their proposal page with one button for the balance' + (+r.retainer ? ' plus Direct Debit (Bacs). The first monthly payment is taken with the balance.' : '.');
+    $('#mGo').textContent = 'Send payment link';
+    modalAction = async () => { await A('complete', { id: r.id, to: $('#mTo').value.trim(), message: $('#mMsg').value }); toast('Payment link sent'); loadList(); };
+    $('#mSend').hidden = false;
+  }
+  $('#mGo').onclick = async () => {
+    if (!$('#mMsg').value.includes('{link}')) return toast('Keep {link} in the message', true);
+    const b = $('#mGo'), l = b.textContent; b.disabled = true; b.textContent = 'Sending…';
+    try { await modalAction(); $('#mSend').hidden = true; } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.textContent = l; }
+  };
+
+  // ---------- routing ----------
+  window.addEventListener('beforeunload', e => { if (dirty && !$('#vEdit').hidden) { e.preventDefault(); e.returnValue = ''; } });
+  function route() {
+    if (!KEY) return show('vLogin');
+    const h = location.hash.slice(1);
+    if (h === 'new') return openEditor(null);
+    if (h.startsWith('edit/')) return openEditor(h.slice(5));
+    show('vList'); loadList();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
