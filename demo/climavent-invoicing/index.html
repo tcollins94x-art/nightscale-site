@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoicing walkthrough · Climavent</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#E6E9EE;font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#1B1F24;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:18px;padding:12px 22px;background:#fff;border-bottom:1px solid #DDE1E7}
+.top .t{font-weight:700;font-size:15px;white-space:nowrap}
+.top .t small{font-weight:400;color:#6B7380;margin-left:8px}
+.dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.dots button{border:1px solid #DDE1E7;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;color:#4A525E;cursor:pointer;white-space:nowrap}
+.dots button.on{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
+.viewport{flex:1;position:relative;overflow:hidden;min-height:0}
+.holder{position:absolute;left:50%;top:50%}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 12px;font-size:13px;color:#6B7380}
+.nav button{border:0;background:#1B2A4A;color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.nav button.g{background:#fff;color:#1B2A4A;border:1px solid #C9CFD8}
+.nav button:disabled{opacity:.35;cursor:default}
+.legal{font-size:11.5px;color:#9AA1AB;text-align:center;padding-bottom:10px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flash{0%{background:#fff}100%{}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(244,196,48,.0)}40%{box-shadow:0 0 0 6px rgba(244,196,48,.55)}100%{box-shadow:0 0 0 2px #F4C430 inset}}
+.a-up{opacity:0;animation:up .5s ease forwards}
+.a-fl td{animation:flash .9s ease both}
+.mob{display:none}@media (max-width:900px){.dots{display:none}.mob{display:inline}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+.frame{width:1600px;height:1000px;background:#EEF0F3;font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#1B1F24;overflow:hidden;position:absolute;left:0;top:0;transform-origin:0 0}
+.cap{position:absolute;left:56px;top:34px;right:56px;display:flex;align-items:baseline;gap:18px}
+.cap .n{font-size:15px;font-weight:700;color:#2F6FED;letter-spacing:.08em}
+.cap h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.cap p{font-size:17px;color:#5B6470;margin-left:auto}
+.foot{position:absolute;right:56px;bottom:18px;font-size:12px;color:#9AA1AB;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.foot b{display:inline-block;width:10px;height:10px;border-radius:2px;background:#1B2A4A}
+.foot2{position:absolute;left:56px;bottom:18px;font-size:12px;color:#9AA1AB}
+.stage{position:absolute;left:56px;right:56px;top:96px;bottom:48px;display:flex;gap:22px}
+.win{background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(20,30,50,.13),0 1px 3px rgba(20,30,50,.08);overflow:hidden;display:flex;flex-direction:column;position:relative}
+/* Excel */
+.xt{height:34px;background:#F3F3F3;display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:#333;gap:10px;border-bottom:1px solid #E2E2E2}
+.xt .ic{width:18px;height:18px;border-radius:3px;background:#1D6F42;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.xt .dim{color:#777}
+.xr{height:30px;display:flex;align-items:center;gap:20px;padding:0 14px;font-size:12.5px;color:#444;border-bottom:1px solid #E2E2E2}
+.xr span:nth-child(2){color:#1D6F42;font-weight:600;border-bottom:2px solid #1D6F42;padding-bottom:4px}
+.xf{height:28px;display:flex;align-items:center;font-size:12px;border-bottom:1px solid #DADADA;font-family:Arial}
+.xf .nb{width:80px;padding-left:8px;border-right:1px solid #DADADA;height:100%;display:flex;align-items:center;color:#444}
+.xf .fx{padding-left:10px;color:#888;font-style:italic;width:34px}
+.xf .fv{color:#222}
+table.g{border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;width:100%;table-layout:fixed}
+table.g td,table.g th{border:1px solid #D9D9D9;height:23px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.g th.cl{background:#F2F2F2;color:#555;font-weight:400;font-size:11px;text-align:center}
+table.g td.rn{background:#F2F2F2;color:#555;font-size:11px;text-align:center;width:44px}
+table.g .hd td{font-weight:700;font-style:italic;color:#1F3F99;text-align:center;background:#FFFDE7}
+table.g .ttl td{font-weight:700;font-style:italic;text-align:center;color:#1F3F99;font-size:14px}
+.up{text-transform:uppercase;font-style:italic}
+.lk{color:#1F4FB5;text-decoration:underline}
+.new td:not(.rn){background:#E7F6EC !important}
+.new td.sel{outline:2px solid #1D6F42;outline-offset:-2px}
+.tag{display:inline-block;width:100%;text-align:center;font-style:italic;font-size:11px}
+.sp{background:#FFE34D}.un{background:#5BB8F5}.sy{background:#2F55D4;color:#fff}.sv{background:#F08A3C}
+.xs{height:30px;border-top:1px solid #D9D9D9;display:flex;align-items:flex-end;gap:2px;padding:0 10px;font-size:12px;background:#F3F3F3}
+.xs span{padding:6px 14px;color:#444}
+.xs span.on{background:#fff;color:#1D6F42;font-weight:600;border-bottom:2px solid #1D6F42}
+/* side card */
+.card{background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(20,30,50,.13);padding:22px 24px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#EAF1FF;color:#2F6FED}
+.pill.g{background:#E7F6EC;color:#1E7B45}.pill.a{background:#FFF3DC;color:#9A5B00}.pill.r{background:#FDECEC;color:#B42318}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.k{font-size:12px;color:#6B7380;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.big{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.row{display:flex;align-items:center;gap:12px}
+.hl{background:#FFF6C2;box-shadow:0 0 0 2px #F4C430 inset}
+/* Outlook */
+.ot{height:44px;background:#0F6CBD;color:#fff;display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600;gap:14px}
+.ot .s{margin-left:60px;background:#fff;opacity:.92;border-radius:4px;height:28px;width:420px;color:#666;font-weight:400;font-size:13px;display:flex;align-items:center;padding-left:12px}
+.ob{flex:1;display:flex;min-height:0}
+.of{width:200px;background:#F5F6F8;border-right:1px solid #E3E5E8;padding:14px 0;font-size:13.5px}
+.of div{padding:7px 20px;color:#333;display:flex;justify-content:space-between}
+.of .on{background:#DCE8F7;font-weight:600;border-left:3px solid #0F6CBD;padding-left:17px}
+.of .c{color:#0F6CBD;font-weight:600}
+.ol{width:390px;border-right:1px solid #E3E5E8;overflow:hidden}
+.ol .h{padding:14px 18px 10px;font-size:16px;font-weight:600;border-bottom:1px solid #EEE}
+.mi{padding:11px 18px;border-bottom:1px solid #F0F0F0;font-size:13px;position:relative}
+.mi .f{font-weight:600;display:flex;justify-content:space-between}
+.mi .f i{font-style:normal;font-weight:400;color:#777;font-size:12px}
+.mi .s{color:#0F6CBD;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .p{color:#777;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi.on{background:#DCE8F7;border-left:3px solid #0F6CBD}
+.mi .dr{color:#C4314B;font-weight:600}
+.or{flex:1;padding:24px 34px;overflow:hidden;font-size:14px;line-height:1.55}
+.or h2{font-size:21px;font-weight:600;margin-bottom:12px}
+.fr{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #EEE}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.fr .w{font-size:13px;color:#555}.fr .w b{color:#222;font-size:14px}
+.btn{display:inline-block;padding:7px 14px;border-radius:4px;font-size:13px;font-weight:600}
+.btn.p{background:#0F6CBD;color:#fff}.btn.o{border:1px solid #C8C8C8;color:#333}
+.mt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}
+.mt td{padding:7px 10px;border-bottom:1px solid #EEF0F2}
+.mt tr:first-child td{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7A828E;font-weight:600}
+.sec{font-weight:700;font-size:14px;margin-top:6px;display:flex;align-items:center;gap:8px}
+.n2{font-variant-numeric:tabular-nums}
+.ok{color:#1E7B45;font-weight:600}
+.warn{color:#9A5B00;font-weight:600}
+
+.grid-bg{background-color:#fff;background-image:linear-gradient(#E6E6E6 1px,transparent 1px),linear-gradient(90deg,#E6E6E6 1px,transparent 1px);background-size:72px 22px}
+.doc{background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#222;padding:18px 22px;position:relative}
+.bx{border:1.3px solid #333;border-radius:6px;padding:7px 10px;line-height:1.45}
+.kv{border:1.3px solid #333;border-radius:6px;overflow:hidden}
+.kv div{display:flex;border-top:1px solid #333}.kv div:first-child{border-top:0}
+.kv span{padding:4px 8px}.kv span:first-child{width:46%;border-right:1px solid #333;font-weight:700}
+.lg{font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#20409A;font-size:26px;letter-spacing:.02em;line-height:1}
+.lg small{display:block;font-family:Arial;font-weight:400;font-size:10px;letter-spacing:.12em;color:#20409A;margin-top:2px}
+.dl{display:grid;grid-template-columns:44px 1fr 70px 76px 44px 62px;gap:0 6px}
+.xs span.t-oa{background:#FFF59A}.xs span.t-dn{background:#CFF3FF}.xs span.t-cm{background:#FFCF99}.xs span.t-inv{background:#C9F2C9}
+.xs span.nw{outline:2px solid #1D6F42;outline-offset:-2px}
+.ex{font-size:13px}
+.ex .bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #E5E5E5;color:#333;font-size:13px}
+.ex .row2{display:grid;grid-template-columns:28px 1fr 150px 170px 50px;align-items:center;padding:0 14px;height:27px;color:#333}
+.ex .row2.h{color:#666;font-size:12px;border-bottom:1px solid #EEE}
+.fi{width:18px;height:14px;background:#F5C451;border-radius:2px;display:inline-block}
+.xi{width:16px;height:16px;background:#1D6F42;border-radius:2px;display:inline-block}
+.pi{width:14px;height:17px;background:#D93F3F;border-radius:2px;display:inline-block}
+.ex .sel{background:#E7F6EC}
+
+</style></head><body>
+<div class="top"><div class="t">Invoicing &amp; credit control<small>A walkthrough for Climavent</small></div><div class="dots" id="dots"></div></div>
+<div class="viewport" id="vp"><div class="holder" id="holder"><div class="frame" id="frame"><div id="root"></div><div class="foot"><b></b>nightscale</div></div></div></div>
+<div class="nav"><button class="g" id="prev">← Back</button><span id="count">1 / 8</span><button id="next">Next →</button></div>
+<div class="legal">Sample data for illustration. Nothing is ever sent automatically.<span class="mob"> Best viewed on a laptop.</span></div>
+<script>
+
+const R=document.getElementById('root');
+function render(S){
+const cap=(n,h,p)=>`<div class="cap"><span class="n">0${n}</span><h1>${h}</h1><p>${p||''}</p></div>`;
+const xl=(file,tabs,on,cell,val,body)=>`<div class="xt"><span class="ic">X</span><b>${file}</b><span class="dim">·  Compatibility Mode  ·  Saved to Z:\\</span></div>
+<div class="xr"><span>File</span><span>Home</span><span>Insert</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div>
+<div class="xf"><div class="nb">${cell}</div><div class="fx">fx</div><div class="fv">${val}</div></div>
+<div style="flex:1;overflow:hidden">${body}</div>
+<div class="xs">${tabs.map(t=>{const [n,c]=Array.isArray(t)?t:[t,''];return `<span class="${c} ${n==on?'on':''}">${n}</span>`}).join('')}</div>`;
+
+const contracts=[
+['16201','HARTWELL PRECISION LTD','PA SERIES MOBILE DUST EXTRACTION UNIT','£8,450.00','PO-55120','un','UNIT','02/12/2026','TR'],
+['16202','NORTHGATE FOODS','SERVICE &amp; LEV TESTING','£1,240.00','NG/8812','sv','SERVICE','02/12/2026','MH'],
+['16203','KESTREL COMPOSITES','FUME EXTRACTION SYSTEM - BOOTH 2','£42,600.00','KC-30417','sy','SYSTEM','03/12/2026','TR'],
+['16204','BRAMLEY CASTINGS','PA16 FILTER BAGS','£684.00','4471','sp','SPARES','03/12/2026','TR'],
+['16205','ORWELL PLASTICS','12 MONTH HIRE OF 2 NO. PA9 UNITS','£14,160.00','OP-2290','un','UNIT','04/12/2026','MH'],
+['16206','DALTON &amp; REEVE','DOWN DRAUGHT BENCHES','£6,980.00','DR11873','un','UNIT','07/12/2026','TR'],
+['16207','ASHCROFT AEROSPACE','REPLACEMENT FILTERS','£1,912.00','AA/0091','sp','SPARES','08/12/2026','TR'],
+['16208','MILLBROOK ENGINEERING','DUST EXTRACTION SYSTEM UPGRADE','£23,750.00','ME-7764','sy','SYSTEM','09/12/2026','MH'],
+['16209','FENWICK COATINGS','SERVICE VISIT','£495.00','FC-1102','sv','SERVICE','10/12/2026','TR'],
+['16210','HOLLINS TIMBER','CP SERIES MOBILE FUME UNITS','£11,240.00','HT/5520','un','UNIT','11/12/2026','TR'],
+['16211','REDGATE ELECTRONICS','EXTRACTION ARMS AND BENCHES','£9,315.00','RE-40021','un','UNIT','14/12/2026','MH'],
+];
+
+if(S===1){
+ const rows=contracts.map((c,i)=>`<tr><td class="rn">${14402+i}</td><td class="lk" style="text-align:center">${c[0]}</td><td class="up">${c[1]}</td><td class="up">${c[2]}</td><td style="text-align:right">${c[3]}</td><td>${c[4]}</td><td><span class="tag ${c[5]}">${c[6]}</span></td><td style="text-align:center">${c[7]}</td><td style="text-align:center">${c[8]}</td></tr>`).join('');
+ const empty=[...Array(9)].map((_,i)=>`<tr><td class="rn">${14414+i}</td>${'<td></td>'.repeat(8)}</tr>`).join('');
+ R.innerHTML=cap(1,'Quote won. New contract row. That’s the trigger.','Nothing new to log into.')+`<div class="stage">
+ <div class="win" style="flex:1">${xl('CONTRACT FILE.xls',['2015 - 2016','2017 - 2025','2026'],'2026','B14413','16212',
+ `<table class="g"><colgroup><col style="width:44px"><col style="width:74px"><col style="width:220px"><col style="width:300px"><col style="width:100px"><col style="width:96px"><col style="width:86px"><col style="width:96px"><col style="width:48px"></colgroup>
+ <tr><th class="cl"></th>${'ABCDEFGH'.split('').map(l=>`<th class="cl">${l}</th>`).join('')}</tr>
+ <tr class="ttl"><td class="rn">1</td><td colspan="8">CONTRACT FILE</td></tr>
+ <tr class="hd"><td class="rn">2</td><td>CON No</td><td>COMPANY</td><td>DESCRIPTION</td><td>VALUE</td><td>ORDER No</td><td>TYPE</td><td>ORDER DATE</td><td>CM</td></tr>
+ ${rows}
+ <tr class="new"><td class="rn">14413</td><td class="lk sel" style="text-align:center">16212</td><td class="up">WESTFIELD MOULDINGS LTD</td><td class="up">DUST EXTRACTION SYSTEM - SUPPLY &amp; INSTALL</td><td style="text-align:right">£36,400.00</td><td>WM-60314</td><td><span class="tag sy">SYSTEM</span></td><td style="text-align:center">15/12/2026</td><td style="text-align:center">TR</td></tr>
+ ${empty}</table>`)}</div>
+ <div style="width:360px;display:flex;flex-direction:column;gap:16px">
+  <div class="card" style="padding:16px 18px"><div class="k">Quote Index</div>
+   <table class="g" style="margin-top:10px;font-size:11.5px"><colgroup><col style="width:74px"><col><col style="width:66px"></colgroup>
+   <tr class="hd"><td>QUOTE N</td><td>CUSTOMER</td><td>STATUS</td></tr>
+   <tr><td class="lk">23116</td><td class="up">ORWELL PLASTICS</td><td></td></tr>
+   <tr class="new"><td class="lk">23117</td><td class="up">WESTFIELD MOULDINGS</td><td style="color:#1E7B45;font-weight:700">WON</td></tr>
+   <tr><td class="lk">23118</td><td class="up">HOLLINS TIMBER</td><td></td></tr></table>
+   <div style="font-size:12.5px;color:#6B7380;margin-top:8px">Order won → added to the Contract File as 16212</div></div>
+  <div class="card"><span class="pill"><span class="dot"></span>Picked up · 09:02</span>
+   <div class="big" style="margin-top:14px">Contract 16212</div>
+   <div style="color:#5B6470;font-size:14px;margin-top:4px">Westfield Mouldings · £36,400.00</div>
+   <div style="margin-top:18px;font-size:14px;line-height:2">
+    <div class="row"><span class="ok">✓</span> Contract workbook found</div>
+    <div class="row"><span class="ok">✓</span> Order Acknowledgement opened</div>
+    <div class="row"><span style="color:#2F6FED">●</span> Reading payment terms…</div>
+   </div></div>
+ </div></div>`;
+}
+
+const FROM=`<div class="bx" style="width:290px"><b>From:</b><br>CLIMAVENT SYSTEMS LTD<br>UNIT R YEW TREE TRADING ESTATE<br>KILBUCK LANE<br>HAYDOCK<br>MERSEYSIDE<br>WA11 9UX</div>`;
+const LOGO=`<div class="lg">CLIMAVENT<small>CLEANING AIR FOR INDUSTRY</small></div>`;
+const CUST=`<div class="bx" style="width:290px;height:96px"><b>Customer:</b><br>WESTFIELD MOULDINGS LTD<br>UNIT 4 FERRY ROAD<br>WARRINGTON<br>WA2 0XX</div>`;
+const DELIV=`<div class="bx" style="width:290px;height:92px"><b>Deliver To :</b><br>WESTFIELD MOULDINGS LTD<br>UNIT 4 FERRY ROAD<br>WARRINGTON WA2 0XX<br>FAO PLANT MANAGER</div>`;
+const tot=(rows)=>`<div class="kv" style="width:260px">${rows.map(r=>`<div><span>${r[0]}</span><span style="flex:1;display:flex;justify-content:space-between"><i style="font-style:normal">£</i>${r[1]}</span></div>`).join('')}</div>`;
+const BASE_TABS=[['Order Acknowledgement','t-oa'],['Purchase Order',''],['Delivery Note','t-dn'],['Signed Delivery Note',''],['Contract Management','t-cm'],['Contract Component Sheet','']];
+const sheetWrap=(doc)=>`<div class="grid-bg" style="height:100%;padding:10px 0 0 10px"><div class="doc" style="width:660px;box-shadow:0 0 0 1px #D0D0D0">${doc}</div></div>`;
+
+if(S===2){
+ const doc=`<div style="display:flex;justify-content:space-between">${FROM}<div style="padding-top:8px">${LOGO}</div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:10px;align-items:flex-start">${CUST}
+  <div><div style="font-size:17px;font-weight:700;text-align:center;margin:-34px 0 8px">Order Acknowledgement</div>
+  <div class="kv" style="width:300px"><div><span>Contract No</span><span>16212</span></div><div><span>Sales Order Date</span><span>15/12/2026</span></div><div><span>Purchase Order No</span><span>WM-60314</span></div><div><span>Contract Manager</span><span>T. Reid</span></div><div><span>Quote Ref</span><span>23117/TR</span></div><div><span>T Card Code</span><span>SYSTEM</span></div></div></div></div>
+ <div class="bx" style="margin-top:10px;padding:5px 10px"><div class="dl" style="font-weight:700"><span>Qty</span><span>Description</span><span></span><span style="text-align:right">Unit Price</span><span></span><span style="text-align:right">Net Amt</span></div></div>
+ <div style="padding:8px 10px;line-height:1.55;height:196px">
+  <div class="dl"><span>1.00</span><span>SUPPLY AND INSTALLATION OF A DUST EXTRACTION SYSTEM C/W 4 NO. EXTRACTION ARMS, DUCTWORK AND COMMISSIONING</span><span></span><span style="text-align:right">36,400.00</span><span></span><span style="text-align:right">36,400.00</span></div>
+  <div style="margin-top:8px">ALL AS QUOTE REF 23117/TR</div>
+  <div style="margin-top:8px;font-weight:700">PAYMENT TERMS:</div>
+  <div class="hl" style="display:inline-block;padding:2px 6px;margin-top:2px;line-height:1.6">30% WITH ORDER<br>60% ON DELIVERY ADVICE<br>10% NETT 30 DAYS</div>
+ </div>
+ <div style="border-top:1px solid #555;margin:0 0 10px"></div>
+ <div style="display:flex;justify-content:space-between">${DELIV}${tot([['Total Net Amount','36,400.00'],['Carriage Net','0.00'],['Total VAT Amount','7,280.00'],['Order Total','43,680.00']])}</div>
+ <div style="display:flex;justify-content:space-between;margin-top:10px"><div class="bx" style="width:290px;height:62px"><b>Notes:</b></div>
+ <div class="bx hl" style="width:260px;height:62px;box-shadow:0 0 0 2px #F4C430"><b>Payment Terms:</b> SEE ABOVE</div></div>`;
+ R.innerHTML=cap(2,'Terms read straight from the Order Acknowledgement.','However they’re written.')+`<div class="stage">
+ <div class="win" style="flex:1">${xl('16212 WESTFIELD MOULDINGS.xls',BASE_TABS,'Order Acknowledgement','B30','30% WITH ORDER',sheetWrap(doc))}</div>
+ <div style="width:410px;display:flex;flex-direction:column;gap:14px">
+  <div class="card"><div class="k">Terms found</div><div class="big" style="margin-top:6px">30 / 60 / 10</div>
+   <div style="color:#5B6470;font-size:13.5px;margin-top:4px">In the description · Payment Terms box says “see above”</div></div>
+  ${[['30%','With order','£10,920.00','Invoice now','g','Ready to check'],['60%','On delivery advice','£21,840.00','When delivery is advised','a','On hold'],['10%','Nett 30 days','£3,640.00','After delivery','a','On hold']].map(s=>`
+  <div class="card" style="padding:16px 20px"><div class="row" style="justify-content:space-between"><div class="row"><span style="font-size:24px;font-weight:700;width:58px">${s[0]}</span><div><div style="font-weight:600">${s[1]}</div><div style="font-size:12.5px;color:#6B7380">${s[3]}</div></div></div><div style="text-align:right"><div style="font-weight:700" class="n2">${s[2]}</div><span class="pill ${s[4]}" style="margin-top:4px"><span class="dot"></span>${s[5]}</span></div></div></div>`).join('')}
+ </div></div>`;
+}
+
+if(S===3){
+ const doc=`<div style="display:flex;justify-content:space-between">${FROM}<div style="padding-top:8px">${LOGO}</div></div>
+ <div style="display:flex;justify-content:space-between;margin-top:10px;align-items:flex-start">${CUST}
+  <div><div style="font-size:19px;font-weight:700;margin:-36px 0 8px 6px;letter-spacing:.03em">INVOICE</div>
+  <div class="kv" style="width:300px"><div><span>Contract No</span><span>16212</span></div><div><span>Invoice No</span><span>40152</span></div><div><span>Invoice Date</span><span>15/12/2026</span></div><div><span>Order No</span><span>WM-60314</span></div><div><span>Account Ref</span><span>WESTF01</span></div></div></div></div>
+ <div class="bx" style="margin-top:12px;padding:5px 10px"><div class="dl" style="font-weight:700"><span>Qty</span><span>Description</span><span style="text-align:right">Unit Price</span><span style="text-align:right">Net Amt</span><span style="text-align:right">VAT %</span><span style="text-align:right">VAT</span></div></div>
+ <div style="padding:8px 10px;line-height:1.55;height:232px">
+  <div class="dl"><span></span><span>SUPPLY AND INSTALLATION OF A DUST EXTRACTION SYSTEM C/W 4 NO. EXTRACTION ARMS, DUCTWORK AND COMMISSIONING</span></div>
+  <div class="dl" style="margin-top:6px"><span></span><span>ALL AS QUOTE REF 23117/TR</span></div>
+  <div class="dl" style="margin-top:6px"><span></span><span>TOTAL CONTRACT VALUE £36,400.00 + VAT</span></div>
+  <div class="dl" style="margin-top:6px"><span></span><span>PAYMENT TERMS: 30% WITH ORDER, 60% ON DELIVERY ADVICE, 10% NETT 30 DAYS</span></div>
+  <div class="dl hl" style="margin-top:12px;padding:3px 0"><span style="padding-left:4px">1.00</span><span>30% PAYMENT WITH ORDER</span><span style="text-align:right">10,920.00</span><span style="text-align:right">10,920.00</span><span style="text-align:right">20.00</span><span style="text-align:right;padding-right:4px">2,184.00</span></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;font-weight:700;padding:0 6px 6px;border-bottom:1px solid #555;margin-bottom:10px"><span>Bank Details: Your Bank PLC</span><span>Sort Code: 00-00-00</span><span>Account No: 00000000</span></div>
+ <div style="display:flex;justify-content:space-between">${DELIV}${tot([['Total Net Amount','10,920.00'],['Carriage Net','0.00'],['Total Tax Amount','2,184.00'],['Invoice Total','13,104.00']])}</div>
+ <div style="text-align:right;margin-top:8px;padding-right:20px"><b>Payment Terms:</b> NETT 30 DAYS</div>`;
+ const tabs=[['Order Acknowledgement','t-oa'],['Purchase Order',''],['30% With Order Invoice','t-inv nw'],['60% Delivery Advice Invoice','t-inv nw'],['10% 30 Days Invoice','t-inv nw'],['Delivery Note','t-dn'],['Contract Management','t-cm']];
+ R.innerHTML=cap(3,'Stage invoices drafted in your own template.','Added to the contract workbook, like today.')+`<div class="stage">
+ <div class="win" style="flex:1">${xl('16212 WESTFIELD MOULDINGS.xls',tabs,'30% With Order Invoice','B37','30% PAYMENT WITH ORDER',sheetWrap(doc))}</div>
+ <div style="width:340px;display:flex;flex-direction:column;gap:14px">
+  <div class="card"><span class="pill g"><span class="dot"></span>3 invoice tabs added</span>
+   <div style="margin-top:14px;font-size:14px;line-height:2.1">
+   ${[['40152','30% with order','£10,920.00'],['40153','60% delivery advice','£21,840.00'],['40154','10% 30 days','£3,640.00']].map(r=>`<div class="row" style="justify-content:space-between"><span><b>${r[0]}</b> · ${r[1]}</span><span class="n2">${r[2]}</span></div>`).join('')}
+   </div>
+   <div style="margin-top:12px;font-size:13px;color:#5B6470;line-height:1.5">Next numbers taken from the Invoice Index. Held for the office to check before anything goes out.</div></div>
+ </div></div>`;
+}
+
+if(S===4){
+ const items=[['f','39901 - 40000','03/11/2026 10:12','File folder',''],['f','40001 - 40100','27/11/2026 15:40','File folder',''],['f','40101 - 40200','15/12/2026 09:06','File folder','sel'],['f','PROFORMAS','11/12/2026 13:45','File folder',''],['f','Various Invoices','13/03/2026 11:10','File folder',''],['x','INVOICE INDEX.xls','15/12/2026 09:06','Microsoft Excel 97-2003','sel'],['x','Template Credit Note.xls','02/12/2024 11:43','Microsoft Excel 97-2003',''],['x','Template Invoice.xls','31/05/2024 10:22','Microsoft Excel 97-2003','']];
+ const inner=[['40150.pdf','14/12/2026 16:02',''],['40151.pdf','14/12/2026 16:20',''],['40152.pdf','15/12/2026 09:06','sel'],['40153.pdf','15/12/2026 09:06','sel'],['40154.pdf','15/12/2026 09:06','sel']];
+ const idx=[['CVS40149','INVOICE','SERVICE &amp; LEV ON VARIOUS','£760.00','12/12/2026','NORTHGATE FOODS','16202'],['CVS40150','INVOICE','PA16 FILTER BAGS','£684.00','14/12/2026','BRAMLEY CASTINGS','16204'],['CVS40151','INVOICE','REPLACEMENT FILTERS','£1,912.00','14/12/2026','ASHCROFT AEROSPACE','16207']];
+ const nw=[['CVS40152','DUST EXT SYSTEM ~ ***30% WITH ORDER***','£10,920.00'],['CVS40153','DUST EXT SYSTEM ~ ***60% DELIVERY ADVICE***','£21,840.00'],['CVS40154','DUST EXT SYSTEM ~ ***10% NETT 30 DAYS***','£3,640.00']];
+ R.innerHTML=cap(4,'Saved where you already keep them.','Z:\\ Invoices, next number, indexed.')+`<div class="stage">
+ <div style="width:640px;display:flex;flex-direction:column;gap:16px">
+ <div class="win ex" style="flex:1">
+  <div class="bar" style="background:#F3F3F3">‹ › ↑ &nbsp;<span style="color:#555">This PC › Company Folders (\\\\SERVER\\Company Data) (Z:) › <b style="color:#222">Invoices</b></span></div>
+  <div class="row2 h" style="margin-top:6px"><span></span><span>Name</span><span>Date modified</span><span>Type</span><span></span></div>
+  <div class="row2" style="color:#999"><span class="fi"></span><span>…</span><span></span><span></span><span></span></div>
+  ${items.map(i=>`<div class="row2 ${i[4]}"><span class="${i[0]=='f'?'fi':'xi'}"></span><span>${i[1]}</span><span>${i[2]}</span><span>${i[3]}</span><span>${i[4]&&i[0]=='f'?'<span class="pill g" style="padding:2px 8px">+3</span>':''}</span></div>`).join('')}
+  <div class="bar" style="border-top:1px solid #E5E5E5;border-bottom:0;margin-top:14px;background:#F3F3F3"><span style="color:#555">› Invoices › <b style="color:#222">40101 - 40200</b></span></div>
+  ${inner.map(i=>`<div class="row2 ${i[2]}"><span class="pi"></span><span>${i[0]}</span><span>${i[1]}</span><span>PDF Document</span><span></span></div>`).join('')}
+ </div></div>
+ <div class="win" style="flex:1">${xl('INVOICE INDEX.xls',['Sheet1','Sheet2','Sheet3'],'Sheet1','B17322','CVS40154',
+ `<table class="g" style="font-size:11px"><colgroup><col style="width:44px"><col style="width:74px"><col style="width:72px"><col><col style="width:88px"><col style="width:76px"><col style="width:168px"><col style="width:46px"></colgroup>
+ <tr><th class="cl"></th>${'BCDEFGH'.split('').map(l=>`<th class="cl">${l}</th>`).join('')}</tr>
+ <tr class="ttl"><td class="rn">1</td><td colspan="7">INVOICE INDEX</td></tr>
+ <tr class="hd"><td class="rn">2</td><td>DOC NO</td><td>DOC TYPE</td><td>DESCRIPTION</td><td>NETT VALUE</td><td>DATE</td><td>COMPANY</td><td>CONT</td></tr>
+ ${idx.map((r,i)=>`<tr><td class="rn">${17316+i}</td><td class="lk">${r[0]}</td><td class="up">${r[1]}</td><td class="up" style="text-align:center">${r[2]}</td><td style="text-align:right">${r[3]}</td><td>${r[4]}</td><td class="up" style="text-align:center">${r[5]}</td><td>${r[6]}</td></tr>`).join('')}
+ ${nw.map((r,i)=>`<tr class="new"><td class="rn">${17319+i}</td><td class="lk ${i==2?'sel':''}">${r[0]}</td><td class="up">INVOICE</td><td class="up" style="text-align:center;font-size:11px">${r[1]}</td><td style="text-align:right">${r[2]}</td><td>15/12/2026</td><td class="up" style="text-align:center">WESTFIELD MOULDINGS</td><td>16212</td></tr>`).join('')}
+ ${[...Array(24)].map((_,i)=>`<tr><td class="rn">${17322+i}</td>${'<td></td>'.repeat(7)}</tr>`).join('')}
+ </table>`)}
+ <div style="position:absolute;right:18px;bottom:44px" class="card" style="padding:12px 16px"><span class="pill g"><span class="dot"></span>3 rows added · 09:06</span></div>
+ </div></div>`;
+}
+
+if(S===5){
+ const step=(n,t)=>`<div class="row" style="font-size:15px;margin-top:12px"><span style="width:26px;height:26px;border-radius:50%;background:#EAF1FF;color:#2F6FED;display:grid;place-items:center;font-weight:700;font-size:13px">${n}</span>${t}</div>`;
+ R.innerHTML=cap(5,'Raised in Excel or in Sage. Works either way.','Same checks downstream.')+`<div class="stage" style="flex-direction:column">
+ <div style="display:flex;gap:22px;flex:1">
+  <div class="card" style="flex:1;padding:26px 30px"><span class="pill">Route A</span><div class="big" style="margin-top:12px">Your Excel invoice template</div>
+   <div style="margin-top:16px;border:1px solid #E3E5E8;border-radius:8px;overflow:hidden;height:440px;position:relative"><div style="transform:scale(.97);transform-origin:top left"><div class="doc" style="width:660px;padding:14px 18px"><div style="display:flex;justify-content:space-between">${FROM}<div style="padding-top:8px">${LOGO}</div></div><div style="display:flex;justify-content:space-between;margin-top:10px">${CUST}<div class="kv" style="width:300px;margin-top:20px"><div><span>Contract No</span><span>16212</span></div><div><span>Invoice No</span><span>40152</span></div><div><span>Invoice Date</span><span>15/12/2026</span></div><div><span>Order No</span><span>WM-60314</span></div><div><span>Account Ref</span><span>WESTF01</span></div></div></div><div class="bx" style="margin-top:12px;padding:5px 10px"><div class="dl" style="font-weight:700"><span>Qty</span><span>Description</span><span style="text-align:right">Unit Price</span><span style="text-align:right">Net Amt</span><span style="text-align:right">VAT %</span><span style="text-align:right">VAT</span></div></div><div style="padding:8px 10px;line-height:1.6"><div class="dl"><span></span><span>SUPPLY AND INSTALLATION OF A DUST EXTRACTION SYSTEM, ALL AS QUOTE REF 23117/TR</span></div><div class="dl hl" style="margin-top:10px;padding:3px 0"><span style="padding-left:4px">1.00</span><span>30% PAYMENT WITH ORDER</span><span style="text-align:right">10,920.00</span><span style="text-align:right">10,920.00</span><span style="text-align:right">20.00</span><span style="text-align:right;padding-right:4px">2,184.00</span></div></div></div></div></div>
+   ${step(1,'Invoice tab added to the contract workbook')}${step(2,'PDF saved to Z:\\ Invoices')}${step(3,'Row added to the Invoice Index')}</div>
+  <div class="card" style="flex:1;padding:26px 30px"><span class="pill">Route B</span><div class="big" style="margin-top:12px">Straight into Sage 50</div>
+   <div style="margin-top:16px;border:1px solid #E3E5E8;border-radius:8px;overflow:hidden;height:440px;font-size:13px">
+    <div style="background:#00815A;color:#fff;padding:8px 12px;font-weight:600">Sage 50 Accounts · Invoicing</div>
+    <table class="mt" style="margin:0"><tr><td>No.</td><td>Date</td><td>A/C</td><td>Name</td><td style="text-align:right">Amount</td><td>Status</td></tr>
+    <tr><td>40144</td><td>11/12/2026</td><td>HOLLI01</td><td>Hollins Timber</td><td style="text-align:right">1,416.00</td><td>Posted</td></tr><tr><td>40145</td><td>11/12/2026</td><td>ORWEL01</td><td>Orwell Plastics</td><td style="text-align:right">1,416.00</td><td>Posted</td></tr><tr><td>40146</td><td>11/12/2026</td><td>PRYCE01</td><td>Pryce Packaging</td><td style="text-align:right">2,568.00</td><td>Posted</td></tr><tr><td>40147</td><td>12/12/2026</td><td>DALTO01</td><td>Dalton &amp; Reeve</td><td style="text-align:right">8,376.00</td><td>Posted</td></tr><tr><td>40148</td><td>12/12/2026</td><td>HOLLI01</td><td>Hollins Timber</td><td style="text-align:right">1,416.00</td><td>Posted</td></tr><tr><td>40149</td><td>12/12/2026</td><td>NORTH01</td><td>Northgate Foods</td><td style="text-align:right">912.00</td><td>Posted</td></tr><tr><td>40150</td><td>14/12/2026</td><td>BRAML01</td><td>Bramley Castings</td><td style="text-align:right">820.80</td><td>Posted</td></tr>
+    <tr><td>40151</td><td>14/12/2026</td><td>ASHCR01</td><td>Ashcroft Aerospace</td><td style="text-align:right">2,294.40</td><td>Posted</td></tr>
+    ${[['40152','10,920.00'],['40153','21,840.00'],['40154','3,640.00']].map(r=>`<tr style="background:#FFF8EA"><td>${r[0]}</td><td>15/12/2026</td><td>WESTF01</td><td>Westfield Mouldings</td><td style="text-align:right">${r[1]}</td><td class="warn">Not posted</td></tr>`).join('')}
+    </table></div>
+   ${step(1,'Invoice created in Sage, not posted')}${step(2,'The office checks it and posts it, as now')}${step(3,'PDF and Invoice Index updated as today')}</div>
+ </div>
+ <div class="card" style="padding:16px 26px;display:flex;align-items:center;gap:26px;font-size:15px"><b>Either way:</b><span>✓ Nothing sent automatically</span><span>✓ Same morning email</span><span>✓ Same chasers</span><span>✓ Same Friday summary</span></div>
+ </div>`;
+}
+
+const outlook=(folders,list,read)=>`<div class="ot">Outlook<div class="s">Search</div></div><div class="ob">
+<div class="of">${folders}</div><div class="ol">${list}</div><div class="or">${read}</div></div>`;
+const F=(on,dc)=>`<div class="${on=='in'?'on':''}">Inbox<span class="c">3</span></div><div class="${on=='dr'?'on':''}">Drafts<span class="c">${dc}</span></div><div>Sent Items</div><div>Deleted Items</div><div>Archive</div>`;
+
+if(S===6){
+ R.innerHTML=cap(6,'Terms unclear? Built as far as possible, then flagged.','One reply finishes it.')+`<div class="stage">
+ <div class="win" style="flex:1">${outlook(F('in',9),
+ `<div class="h">Inbox</div>
+  <div class="mi"><div class="f">Invoicing assistant<i>09:14</i></div><div class="s">✓ 16214 complete · 3 drafts ready</div><div class="p">Terms 30/60/10 applied. Drafts filed and indexed.</div></div>
+  <div class="mi on"><div class="f">Invoicing assistant<i>07:30</i></div><div class="s">Good morning · 3 to check, 1 needs terms</div><div class="p">Contract 16214 has no clear payment terms…</div></div>
+  <div class="mi"><div class="f">Contracts<i>Mon</i></div><div class="s">RE: Kestrel delivery date</div><div class="p">Booth 2 now w/c 18th, I'll update the OA.</div></div>
+  <div class="mi"><div class="f">Bramley Castings<i>Mon</i></div><div class="s">Remittance advice</div><div class="p">Please find attached remittance for…</div></div>`,
+ `<h2>Good morning, Accounts</h2>
+ <div class="fr"><div class="av" style="background:#1B2A4A">IA</div><div class="w"><b>Invoicing assistant</b><br>To: Accounts · Tue 16/12/2026 07:30</div></div>
+ <div class="sec"><span class="pill g"><span class="dot"></span>3</span> Ready to check</div>
+ <table class="mt"><tr><td>Draft</td><td>Contract</td><td>Customer</td><td>Stage</td><td style="text-align:right">Nett</td></tr>
+ <tr><td>CVS40152</td><td>16212</td><td>Westfield Mouldings</td><td>30% with order</td><td style="text-align:right">£10,920.00</td></tr>
+ <tr><td>CVS40155</td><td>16213</td><td>Pryce Packaging</td><td>100% on order</td><td style="text-align:right">£2,140.00</td></tr>
+ <tr><td>CVS40156</td><td>16209</td><td>Fenwick Coatings</td><td>Service visit</td><td style="text-align:right">£495.00</td></tr></table>
+ <div class="sec"><span class="pill a"><span class="dot"></span>1</span> Needs terms</div>
+ <div style="background:#FFF8EA;border:1px solid #F5DDA8;border-radius:8px;padding:12px 16px;margin:8px 0 14px;font-size:13.5px">
+  <b>16214 · Calder Glass · £18,600.00</b><br>No terms on the Order Acknowledgement or quote 23124/MH. Drafts built with customer, value and contract details. Just need the split.<br>
+  <span style="color:#7A5A12">Reply with e.g. <b>16214 30/60/10</b></span></div>
+ <div class="sec"><span class="pill r"><span class="dot"></span>4</span> Overdue · chasers in your Drafts</div>
+ <div style="margin-top:16px"><span class="btn p">Reply</span></div>
+ <div style="margin-top:18px;border:1px solid #DADDE2;border-radius:8px;padding:12px 16px;background:#FAFBFC">
+  <div style="font-size:12px;color:#777">Accounts replied · 09:12</div><div style="font-size:16px;font-weight:600;margin-top:2px">16214 30/60/10</div></div>`)}
+ </div></div>`;
+}
+
+if(S===7){
+ const ch=[['Ashcroft Aerospace','Chaser · CVS40087 · 14 days overdue','£2,294.40'],['Hollins Timber','Chaser · CVS40071 · 21 days overdue','£1,416.00'],['Millbrook Engineering','Chaser · CVS40063 · 7 days overdue','£17,100.00'],['Redgate Electronics','Chaser · CVS40090 · 4 days overdue','£890.40']];
+ R.innerHTML=cap(7,'Chasers and hire invoices wait in Drafts.','Nothing is ever sent automatically.')+`<div class="stage">
+ <div class="win" style="flex:1">${outlook(F('dr',9),
+ `<div class="h">Drafts</div>
+ ${ch.map((c,i)=>`<div class="mi ${i==0?'on':''}"><div class="f">${c[0]}<i>07:30</i></div><div class="s"><span class="dr">[Draft]</span> ${c[1]}</div><div class="p">${c[2]} incl. VAT</div></div>`).join('')}
+ <div class="mi"><div class="f">Orwell Plastics<i>07:30</i></div><div class="s"><span class="dr">[Draft]</span> Hire invoice · month 3 of 12</div><div class="p">CVS40157 · 2 no. PA9 units · £1,180.00 + VAT</div></div>
+ <div class="mi"><div class="f">Hollins Timber<i>07:30</i></div><div class="s"><span class="dr">[Draft]</span> Hire invoice · month 7 of 12</div><div class="p">CVS40158 · 1 no. PA9 unit · £590.00 + VAT</div></div>`,
+ `<div style="display:flex;gap:8px;margin-bottom:16px"><span class="btn p">Send</span><span class="btn o">Discard</span></div>
+ <div style="font-size:13.5px;line-height:2;border-bottom:1px solid #EEE;padding-bottom:10px;margin-bottom:16px">
+  <div><span style="color:#777;display:inline-block;width:70px">To</span>accounts@ashcroft-aero.co.uk</div>
+  <div><span style="color:#777;display:inline-block;width:70px">Subject</span><b>Invoice CVS40087 · Contract 16188 · now 14 days overdue</b></div>
+  <div><span style="color:#777;display:inline-block;width:70px">Attached</span><span style="background:#F1F3F5;padding:2px 8px;border-radius:4px">📄 40087.pdf</span></div></div>
+ <p>Dear Accounts Team,</p><br>
+ <p>I hope you're well. Our records show the invoice below is now 14 days past its due date:</p>
+ <table class="mt" style="width:70%"><tr><td>Invoice</td><td>Contract</td><td>Due</td><td style="text-align:right">Amount</td></tr><tr><td>CVS40087</td><td>16188</td><td>01/12/2026</td><td style="text-align:right">£2,294.40</td></tr></table>
+ <p>If payment is already on its way, please ignore this. Otherwise, could you let us know when we can expect it?</p><br>
+ <p>Kind regards,<br><b>Accounts Team</b><br>Climavent Systems Ltd</p>
+ <div style="position:absolute;right:26px;bottom:24px" class="card"><div class="k">This morning</div><div style="margin-top:8px;font-size:14px;line-height:1.9"><div>4 chasers · <b>£21,701</b></div><div>2 hire invoices · <b>£1,770</b></div><div style="color:#6B7380;font-size:12.5px">2 accounts skipped (exclusion list)</div></div></div>`)}
+ </div></div>`;
+}
+
+if(S===8){
+ R.innerHTML=cap(8,'Friday: the cash picture, in Jeff’s inbox.','Read-only. His own sheets untouched.')+`<div class="stage">
+ <div class="win" style="flex:1">${outlook(`<div class="on">Inbox<span class="c">1</span></div><div>Drafts</div><div>Sent Items</div><div>Archive</div>`,
+ `<div class="h">Inbox</div><div class="mi on"><div class="f">Invoicing assistant<i>Fri 16:00</i></div><div class="s">Week ending 18 Dec · cash summary</div><div class="p">£48,210 in · £61,380 overdue · 0 stages missed</div></div>
+ <div class="mi"><div class="f">Invoicing assistant<i>Fri 11 Dec</i></div><div class="s">Week ending 11 Dec · cash summary</div><div class="p">£39,870 in · £66,040 overdue</div></div>`,
+ `<h2>Week ending 18 Dec</h2>
+ <div class="fr"><div class="av" style="background:#1B2A4A">IA</div><div class="w"><b>Invoicing assistant</b><br>To: Jeff · Fri 18/12/2026 16:00</div></div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px">
+ ${[['Invoiced','£96,540','31 invoices'],['Received','£48,210','22 payments'],['Overdue','£61,380','↓ £4,660 on last week'],['Stages missed','0','12 raised on time']].map((k,i)=>`<div style="border:1px solid #E6E8EC;border-radius:10px;padding:14px 16px"><div class="k">${k[0]}</div><div style="font-size:26px;font-weight:700;margin-top:4px;${i==2?'color:#B42318':''}${i==3?'color:#1E7B45':''}">${k[1]}</div><div style="font-size:12.5px;color:#6B7380">${k[2]}</div></div>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:28px">
+ <div><div class="sec">Overdue by age</div>
+  ${[['1–30 days','£28,940',47],['31–60 days','£22,610',37],['60+ days','£9,830',16]].map(a=>`<div style="margin-top:12px"><div class="row" style="justify-content:space-between;font-size:13.5px"><span>${a[0]}</span><b>${a[1]}</b></div><div style="height:8px;background:#F0F2F5;border-radius:4px;margin-top:5px"><div style="height:8px;width:${a[2]}%;background:${a[2]>40?'#F2A63B':a[2]>20?'#E8743B':'#C4314B'};border-radius:4px"></div></div></div>`).join('')}
+ </div>
+ <div><div class="sec">Biggest overdue</div>
+ <table class="mt"><tr><td>Customer</td><td>Days</td><td style="text-align:right">Amount</td></tr>
+ <tr><td>Millbrook Engineering</td><td>7</td><td style="text-align:right">£17,100</td></tr>
+ <tr><td>Kestrel Composites</td><td>38</td><td style="text-align:right">£12,780</td></tr>
+ <tr><td>Dalton &amp; Reeve</td><td>64</td><td style="text-align:right">£8,376</td></tr></table>
+ <div class="sec">Team this week</div>
+ <div style="font-size:13.5px;line-height:1.9;margin-top:6px"><div><span class="ok">✓</span> 31 invoices checked and sent</div><div><span class="ok">✓</span> 18 chasers sent · 9 replies</div><div><span class="warn">●</span> 1 contract waiting on terms</div></div>
+ </div></div>`)}
+ </div></div>`;
+}
+
+}
+
+const LABELS=['Trigger','Terms','Invoice','Filed','Excel or Sage','Morning email','Drafts','Friday'];
+let cur=1;const N=8;
+const frame=document.getElementById('frame'),holder=document.getElementById('holder'),vp=document.getElementById('vp');
+function fit(){const w=vp.clientWidth-24,h=vp.clientHeight-12;const k=Math.min(w/1600,h/1000);frame.style.transform='scale('+k+')';holder.style.width=1600*k+'px';holder.style.height=1000*k+'px';holder.style.marginLeft=-(1600*k)/2+'px';holder.style.marginTop=-(1000*k)/2+'px';}
+function animate(){let d=.25;
+ R.querySelectorAll('.stage > .win, .stage > .card').forEach(el=>{el.classList.add('a-up');el.style.animationDelay='0s';el.style.animationDuration='.35s'});
+ R.querySelectorAll('.new, .hl').forEach(el=>{el.style.opacity=0;el.style.transition='opacity .4s';setTimeout(()=>el.style.opacity=1,500)});
+ R.querySelectorAll('.stage .card').forEach(el=>{if(el.parentElement.classList.contains('stage'))return;el.classList.add('a-up');el.style.animationDelay=(d+=.3)+'s'});
+ R.querySelectorAll('.or [style*="FAFBFC"]').forEach(el=>{el.classList.add('a-up');el.style.animationDelay='1.4s'});
+}
+function go(n){cur=Math.max(1,Math.min(N,n));render(cur);animate();
+ document.getElementById('count').textContent=cur+' / '+N;
+ document.getElementById('prev').disabled=cur===1;const nx=document.getElementById('next');nx.disabled=cur===N;
+ document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i+1===cur));
+ history.replaceState(null,'','#'+cur);}
+document.getElementById('dots').innerHTML=LABELS.map((l,i)=>'<button>'+(i+1)+' · '+l+'</button>').join('');
+document.querySelectorAll('#dots button').forEach((b,i)=>b.onclick=()=>go(i+1));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+window.addEventListener('resize',fit);fit();go(+location.hash.slice(1)||1);
+</script></body></html>
