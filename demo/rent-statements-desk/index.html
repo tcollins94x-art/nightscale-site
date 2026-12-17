@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rent &amp; landlord statements desk · a walkthrough for letting agents</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#E9ECF1;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#0B1220;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:18px;padding:12px 22px;background:#fff;border-bottom:1px solid #DDE1E7}
+.top .t{font-weight:700;font-size:15px;white-space:nowrap}
+.top .t small{font-weight:400;color:#6B7380;margin-left:8px}
+.dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.dots button{border:1px solid #DDE1E7;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;color:#4A525E;cursor:pointer;white-space:nowrap}
+.dots button.on{background:#0E1A3D;color:#fff;border-color:#0E1A3D}
+.viewport{flex:1;position:relative;overflow:hidden;min-height:0}
+.holder{position:absolute;left:50%;top:50%}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 12px;font-size:13px;color:#6B7380}
+.nav button{border:0;background:#0E1A3D;color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.nav button.g{background:#fff;color:#0E1A3D;border:1px solid #C9CFD8}
+.nav button:disabled{opacity:.35;cursor:default}
+.legal{font-size:11.5px;color:#9AA1AB;text-align:center;padding-bottom:10px}
+.mob{display:none}@media (max-width:900px){.dots{display:none}.mob{display:inline}}
+
+/* ---------- frame ---------- */
+.frame{width:1600px;height:1000px;overflow:hidden;position:absolute;left:0;top:0;transform-origin:0 0;color:#0B1220;
+ background:radial-gradient(900px 500px at 92% -10%,rgba(99,102,241,.10),transparent 60%),radial-gradient(800px 600px at -5% 110%,rgba(37,99,235,.08),transparent 60%),#F6F7FA}
+.hd{position:absolute;left:64px;top:38px;right:64px}
+.eb{font-size:13px;font-weight:700;letter-spacing:.14em;color:#2563EB;text-transform:uppercase}
+.hd h1{font-size:38px;font-weight:700;letter-spacing:-.025em;margin-top:8px;line-height:1.1}
+.hd h1 em{font-style:normal;color:#2563EB}
+.hd .sub{font-size:18px;color:#5F6672;margin-top:10px;max-width:1120px;line-height:1.45}
+.stage{position:absolute;left:64px;right:64px;top:182px;bottom:96px;display:flex;gap:24px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.win{background:#fff;border-radius:14px;border:1px solid #E4E7EC;box-shadow:0 24px 60px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.05);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card{background:#fff;border-radius:16px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);padding:22px 24px;position:relative}
+.k{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#7A8291;text-transform:uppercase}
+.ok{color:#16A34A;font-weight:700}
+.row{display:flex;align-items:center;gap:12px}
+/* guide panel */
+.guide{width:384px;flex:none;background:#fff;border-radius:18px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);padding:26px 26px 22px;display:flex;flex-direction:column}
+.guide ol{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:26px}
+.guide li{display:flex;gap:14px}
+.guide li b{display:block;font-size:18px;line-height:1.3;margin-bottom:3px}
+.guide li p{font-size:15.5px;color:#5F6672;line-height:1.5}
+.num,.mk{width:26px;height:26px;border-radius:50%;background:#2563EB;color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center;flex:none;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.mk{width:24px;height:24px;font-size:12px;vertical-align:middle;margin-right:8px}
+.why{margin-top:auto;background:linear-gradient(135deg,#EEF4FF,#F3F0FF);border-radius:14px;padding:16px 18px}
+.why p{font-size:16px;line-height:1.5;color:#1E2A44;margin-top:6px}
+.why p b{color:#2563EB}
+/* journey */
+.journey{position:absolute;left:64px;right:200px;bottom:34px;display:flex;align-items:center}
+.journey .st{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#9AA1AB;font-weight:500;white-space:nowrap}
+.journey .st i{width:10px;height:10px;border-radius:50%;background:#CBD2DC;display:block}
+.journey .st.done{color:#5F6672}.journey .st.done i{background:#2563EB}
+.journey .st.now{color:#fff;background:#0E1A3D;padding:6px 12px 6px 9px;border-radius:99px;font-weight:600}.journey .st.now i{background:#60A5FA;box-shadow:0 0 0 3px rgba(96,165,250,.35)}
+.journey .ln{flex:1;height:2px;background:#DCE1E8;margin:0 10px;min-width:12px}.journey .ln.done{background:#2563EB}
+.brand{position:absolute;right:64px;bottom:36px;font-size:13px;color:#9AA1AB;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:7px}
+.brand b{width:11px;height:11px;border-radius:3px;background:#0E1A3D;display:block}
+/* outlook */
+.ot{height:46px;background:#0F6CBD;color:#fff;display:flex;align-items:center;padding:0 18px;font-size:14px;font-weight:600;gap:14px;font-family:"Segoe UI",Arial,sans-serif}
+.ot .s{margin-left:50px;background:#fff;opacity:.92;border-radius:4px;height:28px;width:380px;color:#666;font-weight:400;font-size:13px;display:flex;align-items:center;padding-left:12px}
+.ob{flex:1;display:flex;min-height:0;font-family:"Segoe UI",Arial,sans-serif}
+.ol{width:330px;border-right:1px solid #E6E8EB;overflow:hidden;flex:none}
+.ol .h{padding:14px 18px 10px;font-size:15px;font-weight:600;border-bottom:1px solid #EEE}
+.mi{padding:14px 18px;border-bottom:1px solid #F0F0F0;font-size:13px}
+.mi .f{font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.mi .f i{font-style:normal;font-weight:400;color:#777;font-size:12px}
+.mi .s{color:#0F6CBD;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .p{color:#777;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi.on{background:#DCE8F7;box-shadow:inset 3px 0 0 #0F6CBD}
+.or{flex:1;padding:26px 32px;overflow:hidden;font-size:16px;line-height:1.6;min-width:0}
+.or h2{font-size:22px;font-weight:600;margin-bottom:12px;line-height:1.3}
+.fr{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #EEE}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.fr .w{font-size:13px;color:#555}.fr .w b{color:#222;font-size:14px}
+/* logos (wordmarks, not official artwork) */
+.logos{display:flex;gap:12px;align-items:stretch}
+.lgo{flex:1;height:64px;border-radius:12px;background:#fff;border:1px solid #E4E7EC;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.lgo.rm{background:#262637;color:#00DEB6;font-size:22px;letter-spacing:-.03em}
+.lgo.zp{color:#8046F1;font-size:23px}
+.lgo.otm{color:#0B2A4A;font-size:19px}.lgo.otm span{color:#E4006D}
+.lgo.web{font-size:15px;color:#0B1220;font-weight:600}
+.lgo.any{border:1.5px dashed #9DB4E8;background:#F5F8FF;color:#2563EB;font-size:14.5px;font-weight:600;text-align:center;line-height:1.25;padding:0 10px}
+/* chips, misc */
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#EEF4FF;color:#2563EB;white-space:nowrap}
+.chip.g{background:#E8F7EE;color:#15803D}.chip.a{background:#FFF4E0;color:#B45309}.chip.r{background:#FDECEC;color:#B42318}.chip.n{background:#F1F3F6;color:#4A525E}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+mark{padding:1px 3px;border-radius:4px}
+.h1c{background:#DBEAFE}.h2c{background:#DCFCE7}.h3c{background:#FEF3C7}.h4c{background:#EDE9FE}.h5c{background:#FFE4E6}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#16A34A calc(var(--p)*1%),#E7EAEE 0);flex:none}
+.ring>div{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:42px;line-height:1;letter-spacing:-.03em}.ring small{display:block;font-size:12px;color:#6B7380;margin-top:4px}
+table.ct{width:100%;border-collapse:collapse;font-size:16px}
+table.ct th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7A828E;text-align:left;padding:11px 14px;border-bottom:1px solid #E5E7EB;background:#FAFBFC;font-weight:700}
+table.ct td{padding:15px 14px;border-bottom:1px solid #F0F1F3;vertical-align:middle;white-space:nowrap}
+table.ct tr.dim td{color:#A3A9B2}
+table.ct tr.best td{background:#EEF4FF}
+.sbar{height:8px;border-radius:9px;background:#EEF0F3;width:110px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:10px}
+.sbar i{display:block;height:100%;background:#2563EB;border-radius:9px}
+.thumb{width:64px;height:44px;border-radius:7px;display:inline-block;vertical-align:middle;background:linear-gradient(160deg,#BFD3EE 0%,#8FA9CF 55%,#6E8AB5 100%);position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;left:18px;bottom:0;width:28px;height:22px;background:#F4F6FA;clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);opacity:.9}
+.crm .bar{height:48px;background:#0E1A3D;color:#fff;display:flex;align-items:center;padding:0 18px;gap:20px;font-size:13.5px}
+.crm .bar b{font-size:15px}.crm .bar span{opacity:.7}.crm .bar span.on{opacity:1;box-shadow:inset 0 -2px 0 #60A5FA;padding:14px 0}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.flow .fx{white-space:nowrap;background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.flow .ar{color:#9DB4E8;font-size:22px;font-weight:700}
+/* phone + calendar */
+.phone{width:290px;height:590px;border-radius:44px;background:#0B0B0F;padding:11px;box-shadow:0 30px 60px rgba(15,23,42,.25);flex:none}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#EFE7DD;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wa-h{background:#F7F7F7;padding:34px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E3E3E3}
+.wa-h .av{width:34px;height:34px;font-size:12px;background:#0E1A3D}
+.wa-h b{font-size:14px}.wa-h small{display:block;font-size:11px;color:#6B7380;font-weight:400}
+.wa-b{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.42}
+.bub{max-width:88%;padding:8px 10px 17px;border-radius:9px;background:#fff;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub i{position:absolute;right:8px;bottom:3px;font-style:normal;font-size:10px;color:#8A8F95}
+.wa-day{align-self:center;background:#fff;border-radius:6px;font-size:11px;color:#555;padding:3px 9px}
+.cal .ch{height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #E5E7EB;font-size:14px;font-weight:600}
+.cal .ch .gl{width:22px;height:22px;border-radius:5px;background:#1A73E8;color:#fff;font-size:11px;display:grid;place-items:center}
+.dh{font-size:12px;color:#5B6470;text-align:center;padding:8px 0}.dh b{display:block;font-size:22px;color:#0B1220}
+.ev{position:absolute;border-radius:7px;padding:5px 9px;font-size:12px;line-height:1.3;overflow:hidden}
+.ev.busy{background:#E8EBF0;color:#5B6470}
+.ev.tent{background:#EEF4FF;border:2px dashed #2563EB;color:#1D4ED8;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-size:52px;font-weight:700;letter-spacing:-.03em;color:#16A34A;line-height:1}
+/* route cards */
+.rc{background:#fff;border-radius:16px;border:1px solid #E4E7EC;box-shadow:0 14px 34px rgba(15,23,42,.07);padding:20px 22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.rc .who{font-size:21px;font-weight:700}
+.rc .q{font-size:16px;background:#F6F7F9;border-radius:10px;padding:10px 12px;color:#3A4250;line-height:1.45;font-style:italic}
+.rc ul{list-style:none;font-size:16px;color:#3A4250;line-height:1.75}
+.rc ul li::before{content:"✓  ";color:#16A34A;font-weight:700}
+/* toggles */
+.tog{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #E4E7EC;border-radius:12px;background:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 16px rgba(15,23,42,.04)}
+.tog .sw{width:42px;height:24px;border-radius:99px;background:#CBD1D9;position:relative;flex:none;transition:.2s}
+.tog .sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.on .sw{background:#16A34A}.tog.on .sw::after{left:21px}
+.tog b{font-size:16px;display:block}.tog small{font-size:14px;color:#6B7380}
+.tog.core{cursor:default;background:#F6FBF8;border-color:#CDEBD8}
+/* email card */
+.em{background:#fff;border-radius:14px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);overflow:hidden;display:flex;flex-direction:column}
+.em .eh{padding:18px 24px;border-bottom:1px solid #EEF0F3;font-size:14px;color:#5F6672;line-height:1.6}
+.em .eh b{color:#0B1220}
+.em .eb2{padding:20px 24px;font-size:16px;line-height:1.6;color:#1E2533}
+.mt{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+.mt td{padding:10px 0;border-bottom:1px solid #F0F1F3;vertical-align:top}
+.mt td:first-child{color:#7A8291;width:120px}
+/* rent desk extras */
+.flow.tight{gap:8px}.flow.tight .fx{padding:11px 12px;font-size:14px}.flow.tight .ar{font-size:18px}
+.tall table.ct td{padding:21px 14px}
+.tog{padding:18px 18px}
+.bank .bar{height:50px;background:#00395D;color:#fff;display:flex;align-items:center;padding:0 18px;gap:18px;font-size:13.5px}
+.bank .bar b{font-size:15px}.bank .bar span{opacity:.75}
+.lgo.bc{color:#00AEEF;font-size:21px}.lgo.nw{color:#5A287D;font-size:21px}.lgo.ll{color:#006A4D;font-size:21px}.lgo.st{color:#7433FF;font-size:21px}.lgo.xr{color:#13B5EA;font-size:22px}.lgo.qb{color:#2CA01C;font-size:18px}
+.inv{background:#fff;border-radius:6px;box-shadow:0 24px 50px rgba(15,23,42,.14),0 1px 3px rgba(15,23,42,.08);padding:30px 34px;font-size:14.5px;color:#273041;position:relative}
+.inv h3{font-size:24px;letter-spacing:-.01em}
+.inv table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+.inv td,.inv th{padding:9px 0;border-bottom:1px solid #EEF0F3;text-align:left}
+.inv th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7A8291}
+.inv td:last-child,.inv th:last-child{text-align:right}
+.kpi{background:#fff;border-radius:16px;border:1px solid #E4E7EC;box-shadow:0 14px 34px rgba(15,23,42,.07);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.kpi b{font-size:34px;letter-spacing:-.03em;line-height:1.05}.kpi small{font-size:14px;color:#5F6672}
+.tl{display:flex;flex-direction:column;gap:0}
+.tl .ti{display:grid;grid-template-columns:96px 22px 1fr;gap:14px;align-items:start;padding:17px 0}
+.tl .ti .d{font-size:14px;color:#5F6672;font-weight:600;padding-top:2px}
+.tl .ti .c{width:14px;height:14px;border-radius:50%;background:#2563EB;margin-top:4px;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.tl .ti.fut .c{background:#fff;border:2px solid #C9CFD8;box-shadow:none}
+.tl .ti b{font-size:20px;display:block}.tl .ti p{font-size:16.5px;color:#5F6672;line-height:1.45;margin-top:2px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.a-up{opacity:0;animation:up .45s ease forwards}
+.a-pop{opacity:0;animation:pop .4s ease forwards}
+</style></head><body>
+<div class="top"><div class="t">Rent &amp; landlord statements desk<small>A walkthrough for letting agents</small></div><div class="dots" id="dots"></div></div>
+<div class="viewport" id="vp"><div class="holder" id="holder"><div class="frame" id="frame"><div id="root"></div><div class="brand"><b></b>nightscale</div></div></div></div>
+<div class="nav"><button class="g" id="prev">← Back</button><span id="count">1 / 9</span><button id="next">Next →</button></div>
+<div class="legal">Sample agency and data: Fernbrook &amp; Co and everyone named are fictional. Bank and software names belong to their owners; not affiliated with any bank, accounts package or CRM shown.<span class="mob"> Best viewed on a laptop.</span></div>
+<script>
+const R=document.getElementById('root');
+const LABELS=['The problem','Rent in','Matched','Arrears','Invoices','Statements','Every case','Team view','Your desk'];
+const N=LABELS.length;
+const hd=(eb,h,sub)=>`<div class="hd"><div class="eb">${eb}</div><h1>${h}</h1><div class="sub">${sub}</div></div>`;
+const guide=(items,why,title)=>`<div class="guide"><div class="k">${title||'What’s happening'}</div><ol>${items.map((it,i)=>`<li><span class="num">${i+1}</span><div><b>${it[0]}</b><p>${it[1]}</p></div></li>`).join('')}</ol><div class="why">${why}</div></div>`;
+const journey=(n)=>`<div class="journey">${LABELS.map((l,i)=>`${i?`<span class="ln ${i<=n-1?'done':''}"></span>`:''}<span class="st ${i===n-1?'now':i<n-1?'done':''}"><i></i>${l}</span>`).join('')}</div>`;
+const mk=(n)=>`<span class="mk">${n}</span>`;
+const pain=(t)=>`<div class="k" style="color:#2563EB">The problem it solves</div><p>${t}</p>`;
+const outlook=(list,read)=>`<div class="ot">Outlook<div class="s">Search</div></div><div class="ob"><div class="ol">${list}</div><div class="or">${read}</div></div>`;
+const mi=(on,from,t,s,p,pre)=>`<div class="mi ${on?'on':''}"><div class="f"><span>${pre||''}${from}</span><i>${t}</i></div><div class="s">${s}</div><div class="p">${p}</div></div>`;
+const wa=(name,msgs)=>`<div class="phone"><div class="scr"><div class="wa-h"><div class="av">FC</div><div><b>${name}</b><small>Business account</small></div></div><div class="wa-b">${msgs}</div></div></div>`;
+const banks=()=>`<div class="logos"><div class="lgo bc">BARCLAYS</div><div class="lgo nw">NatWest</div><div class="lgo ll">Lloyds</div><div class="lgo st">Starling</div><div class="lgo xr">xero</div><div class="lgo any">+ Any bank or<br>accounts package</div></div>`;
+const chipS=(t)=>t==='paid'?'<span class="chip g"><span class="dot"></span>Paid in full</span>':t==='short'?'<span class="chip a"><span class="dot"></span>Paid short</span>':t==='unk'?'<span class="chip r"><span class="dot"></span>Needs a look</span>':'<span class="chip n"><span class="dot"></span>Due</span>';
+
+function render(S){
+let h='';
+// 1 · THE PROBLEM
+if(S===1){
+ const pc=(ic,t,p,c,eg)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:26px 28px"><div style="width:56px;height:56px;border-radius:14px;background:#EEF4FF;display:grid;place-items:center;font-size:28px">${ic}</div><div style="font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.25">${t}</div><div style="font-size:19px;color:#5F6672;line-height:1.55">${p}</div><div style="font-size:17px;background:#F6F7F9;border-radius:10px;padding:10px 12px;color:#3A4250">${eg}</div><div style="margin-top:auto"><span class="chip r" style="font-size:14px"><span class="dot"></span>${c}</span></div></div>`;
+ h=hd('Why this matters','Lettings admin eats <em>the first week of every month.</em>','Rent to tick off, arrears to chase, invoices to type in and statements to send. All by hand, all at once, while the phones keep ringing.')+`<div class="stage">
+ <div class="main" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px">
+  ${pc('🏦','Rent matched by hand','The bank statement on one screen, the rent ledger on the other, ticking off payments one by one.','Days lost every month','“PRIYA S RENT ALDER” → which tenancy is that?')}
+  ${pc('⏰','Arrears spotted late','Short payments are only noticed when someone gets to them, by which point the tenant is weeks behind.','Bigger debts, harder chats','£500 short on the 1st → first call on the 21st')}
+  ${pc('🧾','Contractor invoices retyped or lost','PDFs land in the inbox, get typed into the system, and sometimes get paid twice.','Errors and awkward refunds','Boiler repair paid twice → the landlord spots it')}
+  ${pc('📄','Statements take days','Every landlord statement is built and checked by hand, then the queries start when it’s late.','Unhappy landlords','Statements due on the 3rd → sent on the 8th')}
+ </div>
+ ${guide([['Matches every payment','Rent from the bank feed is matched to the right tenancy automatically.'],['Chases arrears kindly, on day 1','Polite reminders go out early, and your team is told before it grows.'],['Builds the statements for you','Invoices read, fees deducted, statements sent. You approve the payouts.']],
+ `<div class="k" style="color:#2563EB">What month-end costs in time</div><p style="margin-top:8px"><b style="font-size:30px;letter-spacing:-.02em">4 days</b> a month</p><p style="font-size:13px;color:#5F6672;margin-top:4px">Example: 240 managed homes. About £5,800 a year of admin time at £16 an hour. Illustrative figures.</p><p style="margin-top:10px;font-size:14.5px">Let’s follow one rent payment through, step by step. →</p>`,'What this desk does')}
+ </div>`;
+}
+// 2 · RENT IN
+if(S===2){
+ const rows=[[1,'07:02','FPS CREDIT P SHAH RENT 14 ALDER','£1,250.00'],[0,'07:02','SO J+M OKONKWO FLAT3 ASHFIELD','£950.00'],[0,'07:03','FPS CREDIT D KOWALSKI','£600.00'],[0,'07:04','TFR 7APPLETONRD DEC','£1,450.00'],[0,'07:05','MANCHESTER CC HB 77120394','£725.00'],[0,'07:06','R PATEL','£1,000.00'],[0,'07:06','BGC GREENWAY HOMES LTD','£2,100.00']];
+ h=hd('Step 1 · The rent arrives','Tuesday 1 December, 7am. <em>186 rent payments land.</em>','Normally someone spends the next two days matching these to tenancies. Here’s what happens instead.')+`<div class="stage">
+ <div class="main">
+  <div class="win bank" style="flex:1"><div class="bar"><b>Client account</b><span>Fernbrook &amp; Co Lettings · 20-45-77 ····3318</span><span style="margin-left:auto;opacity:1">${mk(1)}186 payments in today · £204,310.00</span></div>
+   <table class="ct"><tr><th>Time</th><th>Description, as the bank shows it</th><th style="text-align:right">Amount in</th><th></th></tr>
+   ${rows.map(r=>`<tr class="${r[0]?'best':''}"><td>${r[1]}</td><td style="font-family:ui-monospace,Menlo,monospace;font-size:15px">${r[0]?mk(2):''}${r[2]}</td><td style="text-align:right"><b>${r[3]}</b></td><td style="width:170px">${r[0]?'<span class="chip">'+mk(3).replace('margin-right:8px','')+' Picked up 07:02</span>':'<span class="chip n">Picked up</span>'}</td></tr>`).join('')}
+   <tr class="dim"><td colspan="4">… and 179 more</td></tr></table></div>
+  <div class="card" style="padding:16px 18px"><div class="k" style="margin-bottom:12px">Works with the bank feed or accounts package you already use</div>${banks()}</div>
+ </div>
+ ${guide([['Rent lands in your client account','Exactly as it does today. Nothing changes for tenants or your bank.'],['References are messy','“P SHAH RENT 14 ALDER”. Tenants type what they like, and councils use their own codes.'],['Every payment is picked up','Read from your bank feed or accounts package within minutes of landing.']],pain('<b>Rent matched by hand</b>, line by line, for two days every month.'))}
+ </div>`;
+}
+// 3 · MATCHED
+if(S===3){
+ const rows=[['best','LT-0214','14 Alder Grove, Didsbury','Priya Shah','£1,250.00','£1,250.00','paid'],['','LT-0187','Flat 3, 9 Ashfield Road, Fallowfield','J & M Okonkwo','£950.00','£950.00','paid'],['','LT-0231','7 Appleton Road, Chorlton','Ben &amp; Lucy Hart','£1,450.00','£1,450.00','paid'],['','LT-0199','Flat 2, 41 Wilmslow Road, Withington','Daniel Kowalski','£1,100.00','£600.00','short'],['','LT-0176','22 Moss Lane, Levenshulme','Grace Adeyemi','£1,450.00','HB £725 + £725','paid'],['','?','R PATEL · £1,000.00','2 possible tenancies','','','unk']];
+ h=hd('Step 2 · Matching to tenancies','Matched to the right tenancy <em>in seconds, not days.</em>','Reference, amount and name are checked against every tenancy, the way your best administrator would.')+`<div class="stage">
+ <div class="main">
+  <div class="win crm tall" style="flex:1"><div class="bar"><b>Fernbrook &amp; Co</b><span>Properties</span><span>Tenancies</span><span class="on">Rent ledger</span><span>Landlords</span><span style="margin-left:auto">${mk(2)}December · 240 tenancies</span></div>
+   <table class="ct"><tr><th>Tenancy</th><th>Property</th><th>Tenant</th><th>Due</th><th>Received</th><th>Status</th></tr>
+   ${rows.map(r=>`<tr class="${r[0]}"><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${chipS(r[6])}</td></tr>`).join('')}</table></div>
+  <div style="display:flex;gap:18px;flex:none">
+   <div class="card" style="flex:1;min-width:0;padding:16px 20px"><div class="k" style="margin-bottom:12px">${mk(1)}How Priya’s payment was matched</div><div class="flow tight"><div class="fx">Ref “14 ALDER” <span class="chip g">✓</span></div><span class="ar">→</span><div class="fx">£1,250 due <span class="chip g">✓</span></div><span class="ar">→</span><div class="fx">“P SHAH” <span class="chip g">✓</span></div><span class="ar">→</span><div class="fx" style="background:#0E1A3D;color:#fff;border-color:#0E1A3D">Marked paid</div></div></div>
+   <div class="card" style="width:290px;flex:none;padding:16px 18px;display:flex;align-items:center;gap:14px"><div class="ring" style="--p:98;width:96px;height:96px"><div style="width:74px;height:74px"><span><b style="font-size:26px">98%</b></span></div></div><div><div class="k">${mk(3)}Today</div><div style="font-size:15px;margin-top:6px;line-height:1.45"><b>182 of 186</b> matched on their own. 4 for a quick look.</div></div></div>
+  </div>
+ </div>
+ ${guide([['Checks three things','Reference, amount and name. Council and Universal Credit payments are matched too.'],['Updates the rent ledger','In your CRM (Alto, Reapit, Arthur) or a simple spreadsheet. Receipts go to tenants if you want them.'],['Only asks about the odd ones','Short payments and unknown payers are flagged, with the likely match suggested.']],pain('<b>Rent matched by hand</b>. Your team now checks 4 payments, not 186.'))}
+ </div>`;
+}
+// 4 · ARREARS
+if(S===4){
+ const ti=(d,t,p,fut)=>`<div class="ti ${fut?'fut':''}"><div class="d">${d}</div><span class="c"></span><div><b>${t}</b><p>${p}</p></div></div>`;
+ h=hd('Step 3 · Arrears, chased early','£500 short? <em>A kind reminder the next morning.</em>','Not three weeks later. Polite, consistent and logged, so your team only steps in when it matters.')+`<div class="stage">
+ <div class="main" style="flex-direction:row;gap:20px">
+  <div class="card" style="flex:1;display:flex;flex-direction:column"><div class="k">${mk(1)}Daniel Kowalski · Flat 2, 41 Wilmslow Road · LT-0199</div>
+   <div class="row" style="gap:14px;margin:14px 0 6px;flex-wrap:wrap"><span class="chip n" style="font-size:14px">Rent £1,100.00</span><span class="chip n" style="font-size:14px">Paid £600.00</span><span class="chip a" style="font-size:14px"><span class="dot"></span>Short £500.00</span></div>
+   <div class="k" style="margin-top:14px">${mk(2)}The reminder plan</div>
+   <div class="tl" style="margin-top:4px">
+    ${ti('Wed 2 Dec','Friendly reminder','By WhatsApp and email. Asks if anything has changed and offers to talk.')}
+    ${ti('Tue 8 Dec','Second reminder','Only if still unpaid. Includes a simple statement of what’s owed.',1)}
+    ${ti('Tue 15 Dec','Property manager steps in','Megan gets a call task with the history. The landlord is updated if you’ve agreed to.',1)}
+    ${ti('Any time','Stops the moment it’s paid','Payment lands, the ledger updates, the reminders stop. No awkward chasers after the fact.',1)}
+   </div>
+   <div style="margin-top:auto;font-size:14.5px;color:#3A4250;background:#F6F7F9;border-radius:10px;padding:10px 14px">Legal steps are never automatic. Your team decides what happens next.</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="k">${mk(3)}On Daniel’s phone</div>${wa('Fernbrook & Co',`<div class="wa-day">Wednesday</div><div class="bub">Hi Daniel, it’s Fernbrook &amp; Co. We’ve received <b>£600</b> of December’s £1,100 rent for Flat 2, 41 Wilmslow Road, so <b>£500</b> is still to come.<br><br>If something’s changed, just reply here and we’ll talk it through. No problem at all.<i>09:00</i></div><div class="bub me">Sorry, got paid late this month. Will send the rest Friday<i>09:14</i></div><div class="bub">Thanks Daniel, that’s noted. We’ll look out for it on Friday.<i>09:14</i></div>`)}</div>
+ </div>
+ ${guide([['Spots the shortfall','The moment the payment is matched, it knows £500 is missing.'],['Follows your reminder plan','Your wording, your timings. Fair and respectful, never threatening, and every message logged.'],['Talks to the tenant','Replies are read and logged. “Paying Friday” becomes a note and a check on Friday.']],pain('<b>Arrears spotted late</b>, when the debt is bigger and the conversation is harder.'))}
+ </div>`;
+}
+// 5 · INVOICES
+if(S===5){
+ h=hd('Step 4 · Contractor invoices','A plumber’s invoice arrives. <em>Nobody types it in.</em>','It’s read, matched to the job and the property, checked against the landlord’s limit, and lined up for their statement.')+`<div class="stage">
+ <div class="main" style="flex-direction:row;gap:20px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-width:0">
+   <div class="card" style="padding:14px 18px;font-size:15px"><div class="k" style="margin-bottom:6px">Inbox · accounts@fernbrook · Mon 30 Nov 16:12</div><b>Northway Plumbing &amp; Heating</b> · Invoice INV-2291 · 📎 INV-2291.pdf</div>
+   <div class="inv" style="flex:1"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h3>${mk(1)}Northway Plumbing &amp; Heating</h3><div style="color:#7A8291;margin-top:4px">Unit 4, Hulme Hall Lane, Manchester M40 · VAT reg 412 7733 09</div></div><div style="text-align:right"><b style="font-size:20px">INVOICE</b><div style="color:#7A8291">INV-2291 · 30 Nov 2026</div></div></div>
+    <div style="margin-top:16px;display:flex;gap:40px"><div><div class="k">Bill to</div>Fernbrook &amp; Co Lettings</div><div><div class="k">Site</div><mark class="h1c">14 Alder Grove, Didsbury M20</mark></div><div><div class="k">Your ref</div><mark class="h4c">JOB-318</mark></div></div>
+    <table style="font-size:16px"><tr><th>Description</th><th>Amount</th></tr><tr><td>Boiler not firing. Replaced faulty diverter valve, tested and safe.</td><td>£125.00</td></tr><tr><td>Labour, 1 hour</td><td>£30.00</td></tr><tr><td>VAT at 20%</td><td>£31.00</td></tr><tr><td><b>Total due by 14 Dec</b></td><td><b><mark class="h2c">£186.00</mark></b></td></tr></table>
+    <div style="margin-top:22px;color:#7A8291;font-size:14px">Payment by BACS to Northway Plumbing Ltd · Sort 30-91-12 · Acc ····4471 · Thank you for your business</div>
+    <div style="margin-top:20px;background:#F5F8FF;border:1.5px dashed #9DB4E8;border-radius:12px;padding:14px 16px"><div class="k" style="color:#2563EB;margin-bottom:10px">Picked out automatically</div><div style="display:flex;gap:8px;flex-wrap:wrap">${['Supplier','Invoice no.','Date','Site address','Job ref','VAT','Total','Due date'].map(x=>`<span class="chip g">✓ ${x}</span>`).join('')}</div></div></div>
+  </div>
+  <div style="width:420px;display:flex;flex-direction:column;gap:16px">
+   <div class="card"><div class="k">${mk(2)}Matched to</div>
+    <table class="mt" style="font-size:16px"><tr><td>Property</td><td><b>14 Alder Grove</b> · LT-0214</td></tr><tr><td>Job</td><td><b>JOB-318</b> · boiler, reported 24 Nov</td></tr><tr><td>Landlord</td><td><b>Mr &amp; Mrs Hargreaves</b></td></tr><tr><td>Amount</td><td><b>£186.00</b> incl. VAT</td></tr></table></div>
+   <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="k">${mk(3)}Checks</div>
+    ${[['Matches an open job','JOB-318 ✓'],['Approved contractor','On your list ✓'],['VAT and total add up','£155 + £31 ✓'],['Not a duplicate','First time seen ✓'],['Within landlord’s limit','£186 of £250 ✓']].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:6px 0;border-bottom:1px solid #F0F1F3"><span>${r[0]}</span><span class="chip g">${r[1]}</span></div>`).join('')}
+    <div style="margin-top:auto;background:#0E1A3D;color:#fff;border-radius:12px;padding:14px 16px;font-weight:600;font-size:16px">Approved · added to the December statement · job closed</div></div>
+  </div>
+ </div>
+ ${guide([['Reads the PDF','Supplier, invoice number, property, job reference, VAT and total. Any layout, any contractor.'],['Matches it to the job','Finds the property, the open job and the landlord it belongs to.'],['Checks before it’s paid','Duplicates caught, and anything over the landlord’s spend limit goes to them first.']],pain('<b>Contractor invoices retyped or lost</b>, and sometimes paid twice.'))}
+ </div>`;
+}
+// 6 · STATEMENTS
+if(S===6){
+ h=hd('Step 5 · Landlord statements','Every landlord’s statement, <em>built and sent on time.</em>','Rent in, fees and invoices out, the payout worked out. You check the payment run, and the statements go out themselves.')+`<div class="stage">
+ <div class="main" style="flex-direction:row;gap:20px">
+  <div class="inv" style="flex:1.35;padding:30px 36px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="k">Fernbrook &amp; Co Lettings</div><h3 style="margin-top:6px">Landlord statement · December 2026</h3><div style="color:#7A8291;margin-top:4px">Mr &amp; Mrs Hargreaves · 14 Alder Grove, Didsbury M20 · Fully managed</div></div><div style="text-align:right;color:#7A8291;white-space:nowrap">Statement LS-1214-12<br>Issued 4 Dec 2026</div></div>
+   <table style="font-size:16px;margin-top:20px"><tr><th>${mk(1)}Item</th><th>Date</th><th>Amount</th></tr>
+    <tr><td>Rent received · Priya Shah</td><td>1 Dec</td><td>£1,250.00</td></tr>
+    <tr><td>${mk(2)}Management fee (12%)</td><td>1 Dec</td><td>−£150.00</td></tr>
+    <tr><td>VAT on fee</td><td>1 Dec</td><td>−£30.00</td></tr>
+    <tr><td>Northway Plumbing · boiler repair · INV-2291</td><td style="white-space:nowrap">30 Nov</td><td>−£186.00</td></tr>
+    <tr><td style="font-size:18px"><b>Paid to you</b></td><td>4 Dec</td><td style="font-size:22px"><b class="ok">£884.00</b></td></tr></table>
+   <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><span class="chip n">Invoice copy attached</span><span class="chip n">Year-to-date totals for tax return</span><span class="chip n">Next rent due 1 Jan</span></div>
+   <div style="margin-top:auto;background:#F6F7F9;border-radius:12px;padding:14px 18px"><div class="k" style="margin-bottom:8px">Year to date · April to December</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:14px;color:#5F6672">${[['Rent received','£11,250'],['Fees + VAT','£1,620'],['Repairs','£612'],['Paid to you','£9,018']].map(r=>`<div>${r[0]}<b style="display:block;font-size:20px;color:#0B1220;margin-top:2px">${r[1]}</b></div>`).join('')}</div></div></div>
+  <div style="width:400px;flex:none;display:flex;flex-direction:column;gap:16px">
+   <div class="em"><div class="eh">${mk(3)}<b>Sent Friday 4 Dec, 10:00</b><br>To: Mr &amp; Mrs Hargreaves · Subject: <b>Your December statement for 14 Alder Grove</b></div>
+    <div class="eb2" style="font-size:15px">Hi both,<br><br>Your December statement is attached. Rent was received in full and £884.00 has been paid to your account today. This month included a boiler repair (£186.00), invoice attached.<br><br>Best wishes,<br>Fernbrook &amp; Co Lettings<div style="margin-top:12px"><span class="chip">📎 Statement-LS-1214-12.pdf</span></div></div></div>
+   <div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px"><div class="k">Payment run · ready for your approval</div>${[['Landlord payouts · 218','£176,940.00'],['Contractor invoices · 41','£8,410.00'],['Fees to office account','£37,860.00'],['Held: rent not yet in','4 landlords']].map(r=>`<div style="font-size:15.5px;display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F0F1F3"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div style="margin-top:auto;display:flex;gap:10px"><span class="chip g" style="font-size:14px">✓ Approved by Megan · 09:40</span></div></div>
+  </div>
+ </div>
+ ${guide([['Pulls every figure','Rent received, your fee and VAT, and approved invoices, straight from the ledger.'],['Works out the payout','Your fee terms per landlord: fully managed, rent collect, or let only.'],['Sends it, once you approve','You approve the payment run in one click. Statements and a short summary then go to every landlord.']],pain('<b>Statements taking days</b>, then landlords chasing when they’re late.'))}
+ </div>`;
+}
+// 7 · EVERY CASE
+if(S===7){
+ const rc=(c,chip,cc,who,q,items,end)=>`<div class="rc" style="--c:${c}"><div><span class="chip ${cc}"><span class="dot"></span>${chip}</span></div><div class="who" style="font-size:23px">${who}</div><div class="q" style="font-size:17px">${q}</div><ul style="font-size:17.5px">${items.map(i=>`<li>${i}</li>`).join('')}</ul><div style="margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${end.map((x,i)=>`${i?'<span style="color:#9DB4E8;font-weight:700">→</span>':''}<span class="chip ${i==end.length-1?'g':'n'}">${x}</span>`).join('')}</div></div>`;
+ h=hd('Step 6 · Every case handled','The awkward ones <em>don’t slip through.</em>','Real lettings money is messy. Anything unusual is flagged with a suggested answer, so your team decides in seconds.')+`<div class="stage">
+ <div class="main" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px">
+  ${rc('#B45309','Unknown payer','a','£1,000 from “R PATEL”','No reference. Two tenants called Patel, one rent is £1,000.',['Best match suggested: Ravi Patel, LT-0242','One click to confirm, then it learns his payer name','Never guessed silently'],['Flagged','Megan confirms','Ledger updated'])}
+  ${rc('#2563EB','Joint tenants','','Sam and Jo pay half each','£575 from S WHITFIELD, £575 from J WHITFIELD, on different days.',['Both halves added to the same tenancy','Only marked paid when the full £1,150 is in','No reminder sent while it’s on its way'],['Half in','Waiting','Paid in full'])}
+  ${rc('#DC2626','Duplicate invoice','r','Northway sends INV-2291 again','Same number, same amount, a week later.',['Caught: already approved on 30 Nov','Not added to the statement twice','Accounts told, with the original attached'],['Caught','Not paid twice'])}
+  ${rc('#7C3AED','Over the spend limit','','£640 roof repair, 9 Ashfield Road','The landlord’s limit is £250.',['Landlord emailed to approve first','Approve or query in one click','Only added to the statement once approved'],['Landlord asked','Approved','On statement'])}
+ </div>
+ ${guide([['Unsure? It asks','Unknown payers get a suggested match for your team to confirm.'],['Split and partial rent','Joint tenants, council payments and part payments all add up to the right tenancy.'],['Protects the landlord’s money','Duplicates are caught and big invoices wait for the landlord’s OK.']],pain('<b>Invoices paid twice</b> and payments nobody can place, found weeks later.'),'Four awkward cases')}
+ </div>`;
+}
+// 8 · TEAM VIEW
+if(S===8){
+ const li=(i,t)=>`<div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F0F1F3"><span style="width:22px">${i}</span><span>${t}</span></div>`;
+ const kpi=(k,v,s,c)=>`<div class="kpi"><div class="k">${k}</div><b style="color:${c||'#0B1220'}">${v}</b><small>${s}</small></div>`;
+ h=hd('Step 7 · Your team’s view','One screen for the month. <em>And a morning list.</em>','Your lettings team and directors see exactly where the money is, without opening the bank or a spreadsheet.')+`<div class="stage">
+ <div class="main">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+   ${kpi(mk(1)+'Rent collected','98.0%','£262,950 of £268,400','#16A34A')}
+   ${kpi('Arrears','£5,450','6 tenancies · 2 new','#B45309')}
+   ${kpi('Statements ready','218','Go out Friday 4 Dec')}
+   ${kpi('Invoices waiting','3','1 over a landlord’s limit','#2563EB')}
+  </div>
+  <div style="flex:1;display:flex;gap:18px;min-height:0">
+   <div class="card" style="flex:1.2"><div class="k">${mk(2)}Arrears by tenancy</div>
+    <table class="ct" style="margin-top:8px;font-size:15px"><tr><th>Tenant</th><th>Owed</th><th>Stage</th><th>Next</th></tr>
+     <tr><td>Daniel Kowalski</td><td>£500</td><td><span class="chip g">Promised Fri</span></td><td>Check Fri 4 Dec</td></tr>
+     <tr><td>Aisha Rahman</td><td>£1,300</td><td><span class="chip a">2nd reminder</span></td><td>Megan to call 15 Dec</td></tr>
+     <tr><td>Chris Doyle</td><td>£2,150</td><td><span class="chip r">Manager</span></td><td>Landlord updated</td></tr>
+     <tr><td>Sophie Turner</td><td>£600</td><td><span class="chip">1st reminder</span></td><td>Automatic</td></tr>
+     <tr><td>Kieran Walsh</td><td>£450</td><td><span class="chip">1st reminder</span></td><td>Automatic</td></tr>
+     <tr><td>Emma Lloyd</td><td>£450</td><td><span class="chip">1st reminder</span></td><td>Automatic</td></tr></table>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;background:#F6F7F9;border-radius:10px;padding:12px 14px;font-size:15.5px"><span>Total arrears · 6 tenancies</span><b>£5,450</b></div></div>
+   <div class="em" style="flex:1"><div class="eh">${mk(3)}<b>To:</b> Lettings team · Thursday 08:00<br><b style="font-size:17px">☀️ Lettings list: Thursday 3 December</b></div>
+    <div class="eb2" style="font-size:16px;padding-top:12px"><div class="k" style="margin:0 0 2px">Needs you</div>${li('❓','1 unknown payment · suggested match ready')}${li('🧾','£640 roof repair · waiting on landlord')}
+    <div class="k" style="margin:12px 0 2px">Arrears this week</div>${li('📞','Aisha Rahman · call due 15 Dec')}${li('🤝','Daniel Kowalski · promised Friday, check set')}
+    <div class="k" style="margin:12px 0 2px">Done for you</div>${li('📄','218 statements built · payment run ready')}${li('🧾','38 invoices matched to jobs')}</div></div>
+  </div>
+ </div>
+ ${guide([['The month at a glance','Rent collected, arrears, statements and invoices, updated as money moves.'],['Arrears in one list','Who owes what, which stage they’re at and what happens next.'],['A morning list at 8am','Only the things that need a person. By email or Teams.']],pain('<b>Nobody knowing the real position</b> until someone builds a spreadsheet.'))}
+ </div>`;
+}
+// 9 · YOUR DESK
+if(S===9){
+ const core=[['Matches every payment','Bank feed to tenancies, including council and UC'],['Chases arrears kindly','Your wording and timings, every message logged'],['Reads contractor invoices','Matched to jobs, checked against limits'],['Builds landlord statements','Fees, VAT, invoices and payouts, sent on time']];
+ const add=[['Compliance reminders','Gas safety, EICR, EPC and alarms before they lapse'],['Renewals and rent reviews','Reminders, letters and landlord sign-off'],['Deposit tracking','Registered, certificate sent, returned on time'],['Accounts sync','Xero or QuickBooks, kept up to date for you'],['CRM sync','Alto, Reapit or Arthur instead of a spreadsheet'],['Year-end landlord pack','Annual summary for their tax return']];
+ const fx=(t)=>`<div class="fx" style="flex:1;justify-content:center;font-size:14px">${t}</div>`;
+ h=hd('Your rent &amp; landlord statements desk','Start with the core. <em>Add what you need.</em>','Set up around your fee terms, reminder wording and payment run. Nothing is paid out without your approval.')+`<div class="stage">
+ <div class="main">
+  <div class="card" style="padding:18px 20px"><div class="k" style="margin-bottom:12px">How it fits together</div><div class="flow">${fx('🏦 Bank feed')}${fx('📥 Invoice inbox')}<span class="ar">→</span><div class="fx" style="flex:1.3;justify-content:center;background:#0E1A3D;color:#fff;border-color:#0E1A3D">Rent &amp; statements desk</div><span class="ar">→</span>${fx('🗂️ Your CRM')}${fx('💬 Tenants')}${fx('📄 Landlords')}</div></div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+   <div class="k" style="grid-column:1/3">Core · included</div>
+   ${core.map(c=>`<div class="tog core on"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
+   <div class="k" style="grid-column:1/3;margin-top:8px">Add-ons · click to add</div>
+   ${add.map(c=>`<div class="tog" onclick="this.classList.toggle('on')"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
+  </div>
+ </div>
+ <div class="guide"><div class="k">Before and after</div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">${[['Rent ticked off by hand','Matched in seconds'],['Arrears found on the 21st','Kind reminder on the 2nd'],['Invoices typed in','Read, checked, approved'],['Statements on the 8th','Sent on the 4th']].map(r=>`<div style="display:grid;grid-template-columns:1fr 20px 1.1fr;gap:10px;align-items:center;font-size:15.5px"><span style="color:#9AA1AB;text-decoration:line-through">${r[0]}</span><span style="color:#2563EB;font-weight:700">→</span><b>${r[1]}</b></div>`).join('')}</div>
+  <div class="k" style="margin-top:28px">What doesn’t change</div><div style="font-size:15.5px;line-height:1.5;margin-top:10px;color:#3A4250;display:flex;flex-direction:column;gap:10px"><div><span class="ok">✓</span>&nbsp; Your bank, client account and CRM</div><div><span class="ok">✓</span>&nbsp; You approve every payment run</div><div><span class="ok">✓</span>&nbsp; Your accounts and your data. You own it</div></div>
+  <div class="why" style="background:#0E1A3D"><div class="k" style="color:#93C5FD">See it with your own month-end</div><p style="color:#fff;margin-top:8px">A 20-minute call to map it to your bank, CRM and fee terms.</p><a href="https://cal.com/nightscale/ai-audit" target="_blank" style="display:inline-block;margin-top:12px;background:#2563EB;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:10px">Book a call →</a></div>
+ </div>
+ </div>`;
+}
+R.innerHTML=h+journey(S);
+}
+let cur=1;
+const frame=document.getElementById('frame'),holder=document.getElementById('holder'),vp=document.getElementById('vp');
+function fit(){const w=vp.clientWidth-24,h=vp.clientHeight-12;const k=Math.min(w/1600,h/1000);frame.style.transform='scale('+k+')';holder.style.width=1600*k+'px';holder.style.height=1000*k+'px';holder.style.marginLeft=-(1600*k)/2+'px';holder.style.marginTop=-(1000*k)/2+'px';}
+function animate(){let d=.05;
+ R.querySelectorAll('.stage > *, .main > *').forEach(el=>{el.classList.add('a-up');el.style.animationDelay=(d+=.08)+'s'});
+ let m=.5;R.querySelectorAll('.mk').forEach(el=>{el.classList.add('a-pop');el.style.animationDelay=(m+=.25)+'s'});
+}
+function go(n){cur=Math.max(1,Math.min(N,n));render(cur);animate();
+ document.getElementById('count').textContent=cur+' / '+N;
+ document.getElementById('prev').disabled=cur===1;document.getElementById('next').disabled=cur===N;
+ document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i+1===cur));
+ history.replaceState(null,'','#'+cur);}
+document.getElementById('dots').innerHTML=LABELS.map((l,i)=>'<button>'+(i+1)+' · '+l+'</button>').join('');
+document.querySelectorAll('#dots button').forEach((b,i)=>b.onclick=()=>go(i+1));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+window.addEventListener('resize',fit);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();go(+location.hash.slice(1)||1);
+</script></body></html>
