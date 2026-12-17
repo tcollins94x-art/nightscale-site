@@ -2,352 +2,354 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Viewing &amp; valuation desk · estate agents</title>
+<title>Viewing &amp; valuation desk · a walkthrough for estate agents</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#E6E9EE;font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#1B1F24;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{background:#E9ECF1;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#0B1220;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 .top{display:flex;align-items:center;gap:18px;padding:12px 22px;background:#fff;border-bottom:1px solid #DDE1E7}
 .top .t{font-weight:700;font-size:15px;white-space:nowrap}
 .top .t small{font-weight:400;color:#6B7380;margin-left:8px}
 .dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .dots button{border:1px solid #DDE1E7;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;color:#4A525E;cursor:pointer;white-space:nowrap}
-.dots button.on{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
+.dots button.on{background:#0E1A3D;color:#fff;border-color:#0E1A3D}
 .viewport{flex:1;position:relative;overflow:hidden;min-height:0}
 .holder{position:absolute;left:50%;top:50%}
 .nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 12px;font-size:13px;color:#6B7380}
-.nav button{border:0;background:#1B2A4A;color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
-.nav button.g{background:#fff;color:#1B2A4A;border:1px solid #C9CFD8}
+.nav button{border:0;background:#0E1A3D;color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.nav button.g{background:#fff;color:#0E1A3D;border:1px solid #C9CFD8}
 .nav button:disabled{opacity:.35;cursor:default}
 .legal{font-size:11.5px;color:#9AA1AB;text-align:center;padding-bottom:10px}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes flash{0%{background:#fff}100%{}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(244,196,48,.0)}40%{box-shadow:0 0 0 6px rgba(244,196,48,.55)}100%{box-shadow:0 0 0 2px #F4C430 inset}}
-.a-up{opacity:0;animation:up .5s ease forwards}
-.a-fl td{animation:flash .9s ease both}
 .mob{display:none}@media (max-width:900px){.dots{display:none}.mob{display:inline}}
 
-*{box-sizing:border-box;margin:0;padding:0}
-.frame{width:1600px;height:1000px;background:#EEF0F3;font-family:"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:#1B1F24;overflow:hidden;position:absolute;left:0;top:0;transform-origin:0 0}
-.cap{position:absolute;left:56px;top:34px;right:56px;display:flex;align-items:baseline;gap:18px}
-.cap .n{font-size:15px;font-weight:700;color:#2F6FED;letter-spacing:.08em}
-.cap h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
-.cap p{font-size:17px;color:#5B6470;margin-left:auto}
-.foot{position:absolute;right:56px;bottom:18px;font-size:12px;color:#9AA1AB;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
-.foot b{display:inline-block;width:10px;height:10px;border-radius:2px;background:#1B2A4A}
-.foot2{position:absolute;left:56px;bottom:18px;font-size:12px;color:#9AA1AB}
-.stage{position:absolute;left:56px;right:56px;top:96px;bottom:48px;display:flex;gap:22px}
-.win{background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(20,30,50,.13),0 1px 3px rgba(20,30,50,.08);overflow:hidden;display:flex;flex-direction:column;position:relative}
-/* Excel */
-.xt{height:34px;background:#F3F3F3;display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:#333;gap:10px;border-bottom:1px solid #E2E2E2}
-.xt .ic{width:18px;height:18px;border-radius:3px;background:#1D6F42;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
-.xt .dim{color:#777}
-.xr{height:30px;display:flex;align-items:center;gap:20px;padding:0 14px;font-size:12.5px;color:#444;border-bottom:1px solid #E2E2E2}
-.xr span:nth-child(2){color:#1D6F42;font-weight:600;border-bottom:2px solid #1D6F42;padding-bottom:4px}
-.xf{height:28px;display:flex;align-items:center;font-size:12px;border-bottom:1px solid #DADADA;font-family:Arial}
-.xf .nb{width:80px;padding-left:8px;border-right:1px solid #DADADA;height:100%;display:flex;align-items:center;color:#444}
-.xf .fx{padding-left:10px;color:#888;font-style:italic;width:34px}
-.xf .fv{color:#222}
-table.g{border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;width:100%;table-layout:fixed}
-table.g td,table.g th{border:1px solid #D9D9D9;height:23px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.g th.cl{background:#F2F2F2;color:#555;font-weight:400;font-size:11px;text-align:center}
-table.g td.rn{background:#F2F2F2;color:#555;font-size:11px;text-align:center;width:44px}
-table.g .hd td{font-weight:700;font-style:italic;color:#1F3F99;text-align:center;background:#FFFDE7}
-table.g .ttl td{font-weight:700;font-style:italic;text-align:center;color:#1F3F99;font-size:14px}
-.up{text-transform:uppercase;font-style:italic}
-.lk{color:#1F4FB5;text-decoration:underline}
-.new td:not(.rn){background:#E7F6EC !important}
-.new td.sel{outline:2px solid #1D6F42;outline-offset:-2px}
-.tag{display:inline-block;width:100%;text-align:center;font-style:italic;font-size:11px}
-.sp{background:#FFE34D}.un{background:#5BB8F5}.sy{background:#2F55D4;color:#fff}.sv{background:#F08A3C}
-.xs{height:30px;border-top:1px solid #D9D9D9;display:flex;align-items:flex-end;gap:2px;padding:0 10px;font-size:12px;background:#F3F3F3}
-.xs span{padding:6px 14px;color:#444}
-.xs span.on{background:#fff;color:#1D6F42;font-weight:600;border-bottom:2px solid #1D6F42}
-/* side card */
-.card{background:#fff;border-radius:12px;box-shadow:0 10px 40px rgba(20,30,50,.13);padding:22px 24px}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#EAF1FF;color:#2F6FED}
-.pill.g{background:#E7F6EC;color:#1E7B45}.pill.a{background:#FFF3DC;color:#9A5B00}.pill.r{background:#FDECEC;color:#B42318}
-.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.k{font-size:12px;color:#6B7380;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.big{font-size:28px;font-weight:700;letter-spacing:-.01em}
+/* ---------- frame ---------- */
+.frame{width:1600px;height:1000px;overflow:hidden;position:absolute;left:0;top:0;transform-origin:0 0;color:#0B1220;
+ background:radial-gradient(900px 500px at 92% -10%,rgba(99,102,241,.10),transparent 60%),radial-gradient(800px 600px at -5% 110%,rgba(37,99,235,.08),transparent 60%),#F6F7FA}
+.hd{position:absolute;left:64px;top:38px;right:64px}
+.eb{font-size:13px;font-weight:700;letter-spacing:.14em;color:#2563EB;text-transform:uppercase}
+.hd h1{font-size:38px;font-weight:700;letter-spacing:-.025em;margin-top:8px;line-height:1.1}
+.hd h1 em{font-style:normal;color:#2563EB}
+.hd .sub{font-size:18px;color:#5F6672;margin-top:10px;max-width:1120px;line-height:1.45}
+.stage{position:absolute;left:64px;right:64px;top:182px;bottom:96px;display:flex;gap:24px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.win{background:#fff;border-radius:14px;border:1px solid #E4E7EC;box-shadow:0 24px 60px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.05);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card{background:#fff;border-radius:16px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);padding:22px 24px;position:relative}
+.k{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#7A8291;text-transform:uppercase}
+.ok{color:#16A34A;font-weight:700}
 .row{display:flex;align-items:center;gap:12px}
-.hl{background:#FFF6C2;box-shadow:0 0 0 2px #F4C430 inset}
-/* Outlook */
-.ot{height:44px;background:#0F6CBD;color:#fff;display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600;gap:14px}
-.ot .s{margin-left:60px;background:#fff;opacity:.92;border-radius:4px;height:28px;width:420px;color:#666;font-weight:400;font-size:13px;display:flex;align-items:center;padding-left:12px}
-.ob{flex:1;display:flex;min-height:0}
-.of{width:200px;background:#F5F6F8;border-right:1px solid #E3E5E8;padding:14px 0;font-size:13.5px}
-.of div{padding:7px 20px;color:#333;display:flex;justify-content:space-between}
-.of .on{background:#DCE8F7;font-weight:600;border-left:3px solid #0F6CBD;padding-left:17px}
-.of .c{color:#0F6CBD;font-weight:600}
-.ol{width:390px;border-right:1px solid #E3E5E8;overflow:hidden}
-.ol .h{padding:14px 18px 10px;font-size:16px;font-weight:600;border-bottom:1px solid #EEE}
-.mi{padding:11px 18px;border-bottom:1px solid #F0F0F0;font-size:13px;position:relative}
-.mi .f{font-weight:600;display:flex;justify-content:space-between}
+/* guide panel */
+.guide{width:384px;flex:none;background:#fff;border-radius:18px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);padding:26px 26px 22px;display:flex;flex-direction:column}
+.guide ol{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:26px}
+.guide li{display:flex;gap:14px}
+.guide li b{display:block;font-size:18px;line-height:1.3;margin-bottom:3px}
+.guide li p{font-size:15.5px;color:#5F6672;line-height:1.5}
+.num,.mk{width:26px;height:26px;border-radius:50%;background:#2563EB;color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center;flex:none;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.mk{width:24px;height:24px;font-size:12px;vertical-align:middle;margin-right:8px}
+.why{margin-top:auto;background:linear-gradient(135deg,#EEF4FF,#F3F0FF);border-radius:14px;padding:16px 18px}
+.why p{font-size:16px;line-height:1.5;color:#1E2A44;margin-top:6px}
+.why p b{color:#2563EB}
+/* journey */
+.journey{position:absolute;left:64px;right:200px;bottom:34px;display:flex;align-items:center}
+.journey .st{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#9AA1AB;font-weight:500;white-space:nowrap}
+.journey .st i{width:10px;height:10px;border-radius:50%;background:#CBD2DC;display:block}
+.journey .st.done{color:#5F6672}.journey .st.done i{background:#2563EB}
+.journey .st.now{color:#fff;background:#0E1A3D;padding:6px 12px 6px 9px;border-radius:99px;font-weight:600}.journey .st.now i{background:#60A5FA;box-shadow:0 0 0 3px rgba(96,165,250,.35)}
+.journey .ln{flex:1;height:2px;background:#DCE1E8;margin:0 10px;min-width:12px}.journey .ln.done{background:#2563EB}
+.brand{position:absolute;right:64px;bottom:36px;font-size:13px;color:#9AA1AB;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:7px}
+.brand b{width:11px;height:11px;border-radius:3px;background:#0E1A3D;display:block}
+/* outlook */
+.ot{height:46px;background:#0F6CBD;color:#fff;display:flex;align-items:center;padding:0 18px;font-size:14px;font-weight:600;gap:14px;font-family:"Segoe UI",Arial,sans-serif}
+.ot .s{margin-left:50px;background:#fff;opacity:.92;border-radius:4px;height:28px;width:380px;color:#666;font-weight:400;font-size:13px;display:flex;align-items:center;padding-left:12px}
+.ob{flex:1;display:flex;min-height:0;font-family:"Segoe UI",Arial,sans-serif}
+.ol{width:330px;border-right:1px solid #E6E8EB;overflow:hidden;flex:none}
+.ol .h{padding:14px 18px 10px;font-size:15px;font-weight:600;border-bottom:1px solid #EEE}
+.mi{padding:14px 18px;border-bottom:1px solid #F0F0F0;font-size:13px}
+.mi .f{font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .mi .f i{font-style:normal;font-weight:400;color:#777;font-size:12px}
 .mi .s{color:#0F6CBD;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mi .p{color:#777;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mi.on{background:#DCE8F7;border-left:3px solid #0F6CBD}
-.mi .dr{color:#C4314B;font-weight:600}
-.or{flex:1;padding:24px 34px;overflow:hidden;font-size:14px;line-height:1.55}
-.or h2{font-size:21px;font-weight:600;margin-bottom:12px}
-.fr{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #EEE}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.mi.on{background:#DCE8F7;box-shadow:inset 3px 0 0 #0F6CBD}
+.or{flex:1;padding:26px 32px;overflow:hidden;font-size:16px;line-height:1.6;min-width:0}
+.or h2{font-size:22px;font-weight:600;margin-bottom:12px;line-height:1.3}
+.fr{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #EEE}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
 .fr .w{font-size:13px;color:#555}.fr .w b{color:#222;font-size:14px}
-.btn{display:inline-block;padding:7px 14px;border-radius:4px;font-size:13px;font-weight:600}
-.btn.p{background:#0F6CBD;color:#fff}.btn.o{border:1px solid #C8C8C8;color:#333}
-.mt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}
-.mt td{padding:7px 10px;border-bottom:1px solid #EEF0F2}
-.mt tr:first-child td{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7A828E;font-weight:600}
-.sec{font-weight:700;font-size:14px;margin-top:6px;display:flex;align-items:center;gap:8px}
-.n2{font-variant-numeric:tabular-nums}
-.ok{color:#1E7B45;font-weight:600}
-.warn{color:#9A5B00;font-weight:600}
-
-.grid-bg{background-color:#fff;background-image:linear-gradient(#E6E6E6 1px,transparent 1px),linear-gradient(90deg,#E6E6E6 1px,transparent 1px);background-size:72px 22px}
-.doc{background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#222;padding:18px 22px;position:relative}
-.bx{border:1.3px solid #333;border-radius:6px;padding:7px 10px;line-height:1.45}
-.kv{border:1.3px solid #333;border-radius:6px;overflow:hidden}
-.kv div{display:flex;border-top:1px solid #333}.kv div:first-child{border-top:0}
-.kv span{padding:4px 8px}.kv span:first-child{width:46%;border-right:1px solid #333;font-weight:700}
-.lg{font-family:Arial Black,Arial,sans-serif;font-weight:900;color:#20409A;font-size:26px;letter-spacing:.02em;line-height:1}
-.lg small{display:block;font-family:Arial;font-weight:400;font-size:10px;letter-spacing:.12em;color:#20409A;margin-top:2px}
-.dl{display:grid;grid-template-columns:44px 1fr 70px 76px 44px 62px;gap:0 6px}
-.xs span.t-oa{background:#FFF59A}.xs span.t-dn{background:#CFF3FF}.xs span.t-cm{background:#FFCF99}.xs span.t-inv{background:#C9F2C9}
-.xs span.nw{outline:2px solid #1D6F42;outline-offset:-2px}
-.ex{font-size:13px}
-.ex .bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #E5E5E5;color:#333;font-size:13px}
-.ex .row2{display:grid;grid-template-columns:28px 1fr 150px 170px 50px;align-items:center;padding:0 14px;height:27px;color:#333}
-.ex .row2.h{color:#666;font-size:12px;border-bottom:1px solid #EEE}
-.fi{width:18px;height:14px;background:#F5C451;border-radius:2px;display:inline-block}
-.xi{width:16px;height:16px;background:#1D6F42;border-radius:2px;display:inline-block}
-.pi{width:14px;height:17px;background:#D93F3F;border-radius:2px;display:inline-block}
-.ex .sel{background:#E7F6EC}
-
-/* --- estate agent desk extras --- */
-.phone{width:300px;height:610px;border-radius:44px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(20,30,50,.25)}
-.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#EFE7DD;display:flex;flex-direction:column}
+/* logos (wordmarks, not official artwork) */
+.logos{display:flex;gap:12px;align-items:stretch}
+.lgo{flex:1;height:64px;border-radius:12px;background:#fff;border:1px solid #E4E7EC;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.lgo.rm{background:#262637;color:#00DEB6;font-size:22px;letter-spacing:-.03em}
+.lgo.zp{color:#8046F1;font-size:23px}
+.lgo.otm{color:#0B2A4A;font-size:19px}.lgo.otm span{color:#E4006D}
+.lgo.web{font-size:15px;color:#0B1220;font-weight:600}
+.lgo.any{border:1.5px dashed #9DB4E8;background:#F5F8FF;color:#2563EB;font-size:14.5px;font-weight:600;text-align:center;line-height:1.25;padding:0 10px}
+/* chips, misc */
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#EEF4FF;color:#2563EB;white-space:nowrap}
+.chip.g{background:#E8F7EE;color:#15803D}.chip.a{background:#FFF4E0;color:#B45309}.chip.r{background:#FDECEC;color:#B42318}.chip.n{background:#F1F3F6;color:#4A525E}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+mark{padding:1px 3px;border-radius:4px}
+.h1c{background:#DBEAFE}.h2c{background:#DCFCE7}.h3c{background:#FEF3C7}.h4c{background:#EDE9FE}.h5c{background:#FFE4E6}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#16A34A calc(var(--p)*1%),#E7EAEE 0);flex:none}
+.ring>div{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:42px;line-height:1;letter-spacing:-.03em}.ring small{display:block;font-size:12px;color:#6B7380;margin-top:4px}
+table.ct{width:100%;border-collapse:collapse;font-size:16px}
+table.ct th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7A828E;text-align:left;padding:11px 14px;border-bottom:1px solid #E5E7EB;background:#FAFBFC;font-weight:700}
+table.ct td{padding:15px 14px;border-bottom:1px solid #F0F1F3;vertical-align:middle;white-space:nowrap}
+table.ct tr.dim td{color:#A3A9B2}
+table.ct tr.best td{background:#EEF4FF}
+.sbar{height:8px;border-radius:9px;background:#EEF0F3;width:110px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:10px}
+.sbar i{display:block;height:100%;background:#2563EB;border-radius:9px}
+.thumb{width:64px;height:44px;border-radius:7px;display:inline-block;vertical-align:middle;background:linear-gradient(160deg,#BFD3EE 0%,#8FA9CF 55%,#6E8AB5 100%);position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;left:18px;bottom:0;width:28px;height:22px;background:#F4F6FA;clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%);opacity:.9}
+.crm .bar{height:48px;background:#0E1A3D;color:#fff;display:flex;align-items:center;padding:0 18px;gap:20px;font-size:13.5px}
+.crm .bar b{font-size:15px}.crm .bar span{opacity:.7}.crm .bar span.on{opacity:1;box-shadow:inset 0 -2px 0 #60A5FA;padding:14px 0}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.flow .fx{white-space:nowrap;background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.flow .ar{color:#9DB4E8;font-size:22px;font-weight:700}
+/* phone + calendar */
+.phone{width:290px;height:590px;border-radius:44px;background:#0B0B0F;padding:11px;box-shadow:0 30px 60px rgba(15,23,42,.25);flex:none}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#EFE7DD;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 .wa-h{background:#F7F7F7;padding:34px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #E3E3E3}
-.wa-h .av{width:34px;height:34px;font-size:12px;background:#1B2A4A}
+.wa-h .av{width:34px;height:34px;font-size:12px;background:#0E1A3D}
 .wa-h b{font-size:14px}.wa-h small{display:block;font-size:11px;color:#6B7380;font-weight:400}
-.wa-b{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.4}
-.bub{max-width:86%;padding:8px 10px 16px;border-radius:9px;background:#fff;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.wa-b{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.42}
+.bub{max-width:88%;padding:8px 10px 17px;border-radius:9px;background:#fff;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .bub.me{align-self:flex-end;background:#D9FDD3}
 .bub i{position:absolute;right:8px;bottom:3px;font-style:normal;font-size:10px;color:#8A8F95}
 .wa-day{align-self:center;background:#fff;border-radius:6px;font-size:11px;color:#555;padding:3px 9px}
-.cal{display:flex;flex-direction:column}
-.cal .ch{height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #E5E7EB;font-size:14px;font-weight:600}
-.cal .ch .gl{width:20px;height:20px;border-radius:4px;background:#1A73E8;color:#fff;font-size:11px;display:grid;place-items:center}
-.cal .cols{flex:1;display:grid;grid-template-columns:54px 1fr 1fr;position:relative}
-.cal .dh{font-size:12px;color:#5B6470;text-align:center;padding:8px 0;border-bottom:1px solid #E5E7EB;border-left:1px solid #E5E7EB}
-.cal .dh b{display:block;font-size:20px;color:#1B1F24}
-.cal .hr{font-size:10.5px;color:#8A8F95;text-align:right;padding-right:6px;height:38px}
-.cal .cell{border-left:1px solid #E5E7EB;border-top:1px solid #F1F2F4;height:38px}
-.ev{position:absolute;border-radius:6px;padding:4px 8px;font-size:11.5px;line-height:1.3;overflow:hidden}
-.ev.busy{background:#E8EAED;color:#5B6470}
-.ev.tent{background:#fff;border:2px dashed #1A73E8;color:#1A73E8;font-weight:600}
-.crm .bar{height:44px;background:#1B2A4A;color:#fff;display:flex;align-items:center;padding:0 16px;gap:18px;font-size:13.5px}
-.crm .bar b{font-size:15px}.crm .bar span{opacity:.75}.crm .bar span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
-table.ct{width:100%;border-collapse:collapse;font-size:15.5px}
-table.ct th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7A828E;text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB;background:#FAFBFC}
-table.ct td{white-space:nowrap;padding:20px 12px;border-bottom:1px solid #F0F1F3;vertical-align:middle}
-table.ct tr.dim td{color:#A3A9B2}
-table.ct tr.best td{background:#EEF6FF}
-.sbar{height:8px;border-radius:9px;background:#EEF0F3;width:120px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:8px}
-.sbar i{display:block;height:100%;background:#2F6FED;border-radius:9px}
-.thumb{width:72px;height:50px;border-radius:5px;background:linear-gradient(135deg,#C9D6E8,#9FB3CF);display:inline-block;vertical-align:middle}
-.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1E7B45 calc(var(--p)*1%),#E7EAEE 0)}
-.ring div{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
-.ring b{font-size:36px;line-height:1}.ring small{display:block;font-size:11px;color:#6B7380}
-.fact{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14.5px;margin-top:14px}
-.fact span:nth-child(odd){color:#6B7380}
-mark{background:#FFF1A8;padding:0 2px;border-radius:3px}
-.route{border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(20,30,50,.13);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.route .rt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.route h3{font-size:18px}
-.route p{font-size:13.5px;color:#4A525E;line-height:1.5}
-.route .q{font-size:13px;background:#F6F7F9;border-radius:8px;padding:9px 11px;color:#333;line-height:1.45;font-style:italic}
-.tog{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;cursor:pointer;user-select:none}
-.tog .sw{width:40px;height:23px;border-radius:99px;background:#CBD1D9;position:relative;flex:none;transition:.2s}
-.tog .sw::after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
-.tog.on .sw{background:#1E7B45}.tog.on .sw::after{left:20px}
-.tog b{font-size:14.5px;display:block}.tog small{font-size:12.5px;color:#6B7380}
-.tog.core{cursor:default;background:#F7FBF8;border-color:#CFE8D7}
-.timer{font-variant-numeric:tabular-nums;font-size:44px;font-weight:700;letter-spacing:-.02em;color:#1E7B45}
+.cal .ch{height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #E5E7EB;font-size:14px;font-weight:600}
+.cal .ch .gl{width:22px;height:22px;border-radius:5px;background:#1A73E8;color:#fff;font-size:11px;display:grid;place-items:center}
+.dh{font-size:12px;color:#5B6470;text-align:center;padding:8px 0}.dh b{display:block;font-size:22px;color:#0B1220}
+.ev{position:absolute;border-radius:7px;padding:5px 9px;font-size:12px;line-height:1.3;overflow:hidden}
+.ev.busy{background:#E8EBF0;color:#5B6470}
+.ev.tent{background:#EEF4FF;border:2px dashed #2563EB;color:#1D4ED8;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-size:52px;font-weight:700;letter-spacing:-.03em;color:#16A34A;line-height:1}
+/* route cards */
+.rc{background:#fff;border-radius:16px;border:1px solid #E4E7EC;box-shadow:0 14px 34px rgba(15,23,42,.07);padding:20px 22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.rc .who{font-size:21px;font-weight:700}
+.rc .q{font-size:16px;background:#F6F7F9;border-radius:10px;padding:10px 12px;color:#3A4250;line-height:1.45;font-style:italic}
+.rc ul{list-style:none;font-size:16px;color:#3A4250;line-height:1.75}
+.rc ul li::before{content:"✓  ";color:#16A34A;font-weight:700}
+/* toggles */
+.tog{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #E4E7EC;border-radius:12px;background:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 16px rgba(15,23,42,.04)}
+.tog .sw{width:42px;height:24px;border-radius:99px;background:#CBD1D9;position:relative;flex:none;transition:.2s}
+.tog .sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.on .sw{background:#16A34A}.tog.on .sw::after{left:21px}
+.tog b{font-size:16px;display:block}.tog small{font-size:14px;color:#6B7380}
+.tog.core{cursor:default;background:#F6FBF8;border-color:#CDEBD8}
+/* email card */
+.em{background:#fff;border-radius:14px;border:1px solid #E4E7EC;box-shadow:0 18px 44px rgba(15,23,42,.08);overflow:hidden;display:flex;flex-direction:column}
+.em .eh{padding:18px 24px;border-bottom:1px solid #EEF0F3;font-size:14px;color:#5F6672;line-height:1.6}
+.em .eh b{color:#0B1220}
+.em .eb2{padding:20px 24px;font-size:16px;line-height:1.6;color:#1E2533}
+.mt{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+.mt td{padding:10px 0;border-bottom:1px solid #F0F1F3;vertical-align:top}
+.mt td:first-child{color:#7A8291;width:120px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.a-up{opacity:0;animation:up .45s ease forwards}
+.a-pop{opacity:0;animation:pop .4s ease forwards}
 </style></head><body>
 <div class="top"><div class="t">Viewing &amp; valuation desk<small>A walkthrough for estate and letting agents</small></div><div class="dots" id="dots"></div></div>
-<div class="viewport" id="vp"><div class="holder" id="holder"><div class="frame" id="frame"><div id="root"></div><div class="foot"><b></b>nightscale</div></div></div></div>
+<div class="viewport" id="vp"><div class="holder" id="holder"><div class="frame" id="frame"><div id="root"></div><div class="brand"><b></b>nightscale</div></div></div></div>
 <div class="nav"><button class="g" id="prev">← Back</button><span id="count">1 / 8</span><button id="next">Next →</button></div>
-<div class="legal">Sample agency and data. Fernbrook &amp; Co is fictional. Not affiliated with Rightmove, Zoopla, OnTheMarket or any CRM shown.<span class="mob"> Best viewed on a laptop.</span></div>
+<div class="legal">Sample agency and data: Fernbrook &amp; Co is fictional. Portal and software names belong to their owners; not affiliated with Rightmove, Zoopla, OnTheMarket or any CRM shown.<span class="mob"> Best viewed on a laptop.</span></div>
 <script>
 const R=document.getElementById('root');
-function render(S){
-const cap=(n,h,p)=>`<div class="cap"><span class="n">0${n}</span><h1>${h}</h1><p>${p||''}</p></div>`;
-const outlook=(folders,list,read)=>`<div class="ot">Outlook<div class="s">Search</div></div><div class="ob">
-<div class="of">${folders}</div><div class="ol">${list}</div><div class="or">${read}</div></div>`;
-const F=(n)=>`<div class="on">Inbox<span class="c">${n}</span></div><div>Drafts</div><div>Sent Items</div><div>Valuations</div><div>Archive</div>`;
-const mi=(on,from,t,s,p,extra)=>`<div class="mi ${on?'on':''}"><div class="f">${from}<i>${t}</i></div><div class="s">${s}</div><div class="p">${p}</div>${extra||''}</div>`;
+const LABELS=['The problem','Enquiry','Qualified','Matched','Times sent','Valuation','Every route','Team brief','Your desk'];
+const N=LABELS.length;
+const hd=(eb,h,sub)=>`<div class="hd"><div class="eb">${eb}</div><h1>${h}</h1><div class="sub">${sub}</div></div>`;
+const guide=(items,why,title)=>`<div class="guide"><div class="k">${title||'What’s happening'}</div><ol>${items.map((it,i)=>`<li><span class="num">${i+1}</span><div><b>${it[0]}</b><p>${it[1]}</p></div></li>`).join('')}</ol><div class="why">${why}</div></div>`;
+const journey=(n)=>`<div class="journey">${LABELS.map((l,i)=>`${i?`<span class="ln ${i<=n-1?'done':''}"></span>`:''}<span class="st ${i===n-1?'now':i<n-1?'done':''}"><i></i>${l}</span>`).join('')}</div>`;
+const mk=(n)=>`<span class="mk">${n}</span>`;
+const pain=(t)=>`<div class="k" style="color:#2563EB">The problem it solves</div><p>${t}</p>`;
+const outlook=(list,read)=>`<div class="ot">Outlook<div class="s">Search</div></div><div class="ob"><div class="ol">${list}</div><div class="or">${read}</div></div>`;
+const mi=(on,from,t,s,p,pre)=>`<div class="mi ${on?'on':''}"><div class="f"><span>${pre||''}${from}</span><i>${t}</i></div><div class="s">${s}</div><div class="p">${p}</div></div>`;
 const wa=(name,msgs)=>`<div class="phone"><div class="scr"><div class="wa-h"><div class="av">FC</div><div><b>${name}</b><small>Business account</small></div></div><div class="wa-b">${msgs}</div></div></div>`;
+const logos=()=>`<div class="logos"><div class="lgo rm">rightmove</div><div class="lgo zp">Zoopla</div><div class="lgo otm">On<span>The</span>Market</div><div class="lgo web">🌐&nbsp; Your website</div><div class="lgo web">📣&nbsp; Social media ads</div><div class="lgo any">+ Any other portal,<br>form or inbox</div></div>`;
 
-// 1 · The enquiry lands after hours
+function render(S){
+let h='';
+// 1 · THE PROBLEM
 if(S===1){
- R.innerHTML=cap(1,'Thursday, 9:47pm. A buyer enquires.','The office closed at six.')+`<div class="stage">
- <div class="win" style="flex:1">${outlook(F(1),`<div class="h">Inbox · lettings@ & sales@</div>
-  ${mi(1,'Rightmove','21:47','New enquiry: 14 Elm Grove, Didsbury','Hi, we love this one. We have a mortgage…')}
-  ${mi(0,'Zoopla','18:12','Lettings enquiry: Flat 3, 9 Ashfield Road','I am moving from Leeds and…')}
-  ${mi(0,'Website','17:40','Valuation request','Thinking of selling our 4 bed semi…')}
-  ${mi(0,'OnTheMarket','16:05','New enquiry: 7 Lapwing Lane','Is this still available?')}`,
-  `<h2>New property enquiry: 14 Elm Grove, Didsbury, M20 (Ref FB-1042)</h2>
-  <div class="fr"><div class="av" style="background:#00DEB6;color:#0B2E3A">R</div><div class="w"><b>Rightmove</b><br>to sales@fernbrook.co.uk · Thu 21:47</div></div>
-  <p><b>Property:</b> 14 Elm Grove, Didsbury, Manchester M20 6PL · £475,000<br><b>Name:</b> Sarah Mitchell<br><b>Email:</b> sarah.mitchell@example.com<br><b>Telephone:</b> 07700 900123</p>
-  <p style="margin-top:14px"><b>Message:</b><br>Hi, we love this one. We have a mortgage in principle up to £500k and we have sold our flat in Chorlton (sold STC, our buyer is a first-time buyer so no chain). Looking for 3+ beds around Didsbury or West Didsbury. Could we view this week, ideally an evening or Saturday?</p>`)}</div>
- <div style="width:360px;display:flex;flex-direction:column;gap:16px">
-  <div class="card"><span class="pill g"><span class="dot"></span>Picked up · 21:47:12</span><div class="big" style="margin-top:14px">Sarah Mitchell</div><div style="color:#5B6470;font-size:14px;margin-top:4px">Rightmove · FB-1042</div>
-  <div style="margin-top:16px;font-size:14px;line-height:2.1"><div class="row"><span class="ok">✓</span> Contact details read</div><div class="row"><span class="ok">✓</span> Not seen in the last 24 hours</div><div class="row"><span style="color:#2F6FED">●</span> Qualifying…</div></div></div>
-  <div class="card" style="font-size:14px;line-height:1.55;color:#4A525E"><div class="k" style="margin-bottom:8px">Works with</div>Rightmove, Zoopla, OnTheMarket and your own website. Any layout, read automatically. Nothing for the portals to set up.</div>
- </div></div>`;
-}
-
-// 2 · Read and qualified
-if(S===2){
- R.innerHTML=cap(2,'Read and qualified in seconds.','In the words your negotiators use.')+`<div class="stage" style="align-items:flex-start">
- <div class="card" style="flex:1;font-size:23px;line-height:1.85;padding:40px 44px"><div class="k" style="margin-bottom:12px">Her message</div>
- Hi, we love this one. We have a <mark>mortgage in principle up to £500k</mark> and we have <mark>sold our flat in Chorlton (sold STC</mark>, our buyer is a first-time buyer so <mark>no chain</mark>). Looking for <mark>3+ beds</mark> around <mark>Didsbury or West Didsbury</mark>. Could we <mark>view this week</mark>, ideally an <mark>evening or Saturday</mark>?
- <div style="margin-top:34px;padding-top:22px;border-top:1px solid #EEF0F3;font-size:16px;color:#6B7380;line-height:1.6">Fair-housing rules built in: never scores anyone down for children, pets, benefits or any personal characteristic. No rental bidding.</div></div>
- <div class="card" style="width:600px;padding:36px 38px"><div class="row" style="gap:22px"><div class="ring" style="--p:88"><div><span><b>88</b><small>ready to move</small></span></div></div>
-  <div><span class="pill g"><span class="dot"></span>Buyer · hot</span><div style="font-size:18px;color:#333;margin-top:12px;line-height:1.5">Sold STC buyer with a mortgage in principle to £500k. Wants a 3 bed in Didsbury and to view this week.</div></div></div>
-  <div class="fact" style="font-size:18px;gap:14px 16px;margin-top:28px;grid-template-columns:170px 1fr"><span>Finance</span><b>Mortgage in principle · £500,000</b><span>Chain</span><b>Sold STC · no onward chain</b><span>Looking for</span><b>3+ bed · Didsbury, West Didsbury</b><span>Moving</span><b>As soon as possible</b><span>Best times</span><b>Evenings or Saturday</b><span>Asked about</span><b>FB-1042 · 14 Elm Grove</b></div>
- </div></div>`;
-}
-
-// 3 · Matched to stock
-if(S===3){
- const rows=[['best','FB-1042','14 Elm Grove, Didsbury','£475,000','3 bed semi',100,'The one she asked about'],['','FB-1051','7 Lapwing Lane, West Didsbury','£495,000','4 bed terrace',85,'In budget · 4 bed · West Didsbury'],['dim','FB-1066','18 Broomfield Road, Heaton Moor','£450,000','3 bed semi',45,'Wrong area'],['dim','FB-1071','5 Ladybrook Road, Bramhall','£625,000','4 bed detached',25,'Over budget'],['dim','FB-1060','2 Barlow Moor Road, Didsbury','£460,000','3 bed semi',0,'Sold STC · skipped']];
- R.innerHTML=cap(3,'Matched against your own stock.','Every available home, scored.')+`<div class="stage">
- <div class="win crm" style="flex:1"><div class="bar"><b>Fernbrook &amp; Co</b><span class="on">Properties</span><span>Applicants</span><span>Diary</span><span>Valuations</span><span style="margin-left:auto">Sales · 38 available</span></div>
- <div style="padding:16px 18px"><table class="ct"><tr><th></th><th>Ref</th><th>Address</th><th>Price</th><th>Type</th><th>Match</th><th>Why</th></tr>
- ${rows.map(r=>`<tr class="${r[0]}"><td><span class="thumb"></span></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="sbar"><i style="width:${r[5]}%;${r[0]=='dim'?'background:#C9CFD8':''}"></i></span>${r[5]}</td><td>${r[6]}</td></tr>`).join('')}
- </table></div></div>
- <div style="width:340px;display:flex;flex-direction:column;gap:16px">
-  <div class="card"><div class="k">Route</div><div class="big" style="margin-top:8px;color:#1E7B45">Viewing</div><div style="color:#5B6470;font-size:14px;margin-top:6px;line-height:1.5">Ready to move, and we have the right home. Offer real times now.</div></div>
-  <div class="card" style="font-size:14px;line-height:1.55;color:#4A525E">Works from your CRM (Reapit, Alto, Street) or a simple spreadsheet.</div>
- </div></div>`;
-}
-
-// 4 · Two real times, under a minute
-if(S===4){
- const H=['9am','10am','11am','12pm','1pm','2pm','3pm','4pm','5pm','6pm'];const RH=72,TOP=64;
- const y=(h)=>TOP+(h-9)*RH;
- const ev=(col,h1,h2,cls,txt,st)=>`<div class="ev ${cls}" style="left:calc(60px + ${col}*(100% - 60px)/2 + 6px);width:calc((100% - 60px)/2 - 12px);top:${y(h1)+2}px;height:${(h2-h1)*RH-4}px;${st||''}">${txt}</div>`;
- R.innerHTML=cap(4,'Two real viewing times. Sent in 39 seconds.','From the real diary, at 9:47pm.')+`<div class="stage" style="align-items:flex-start">
- <div class="win" style="flex:1;height:100%"><div class="cal"><div class="ch"><span class="gl">31</span>Viewings diary<span style="margin-left:auto;font-weight:400;color:#5B6470;font-size:13px">Busy times, travel gaps, Sundays and bank holidays skipped</span></div>
-  <div style="position:relative;height:${TOP+RH*9.6}px">
-   <div style="position:absolute;left:60px;right:0;top:0;height:${TOP}px;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #E5E7EB"><div class="dh" style="border-bottom:0">FRI<b>18</b></div><div class="dh" style="border-bottom:0">SAT<b>19</b></div></div>
-   ${H.map((h,i)=>`<div style="position:absolute;left:0;width:52px;top:${y(9+i)-7}px;font-size:11px;color:#8A8F95;text-align:right">${h}</div><div style="position:absolute;left:60px;right:0;top:${y(9+i)}px;border-top:1px solid #EEF0F3"></div>`).join('')}
-   <div style="position:absolute;top:${TOP}px;bottom:0;left:calc(60px + (100% - 60px)/2);border-left:1px solid #E5E7EB"></div>
-   <div style="position:absolute;top:${TOP}px;bottom:0;left:60px;border-left:1px solid #E5E7EB"></div>
-   ${ev(0,9,12,'busy','Viewings · Burnage, Chorlton')}
-   ${ev(0,12.5,17,'busy','Valuation · Sale<br>Viewings · Heaton Moor')}
-   ${ev(0,17.5,18,'tent','TENTATIVE · Viewing FB-1042 · Sarah Mitchell · 5:30pm')}
-   ${ev(1,9,9.5,'tent','Option 2 · 9:00am','border-style:dotted;opacity:.8')}
-   ${ev(1,13,18.6,'','Closed Saturday afternoon','background:repeating-linear-gradient(45deg,#F6F7F9,#F6F7F9 8px,#EEF0F3 8px,#EEF0F3 16px);color:#9AA1AB')}
-  </div></div></div>
- <div style="display:flex;gap:22px;align-items:flex-start">
-  ${wa('Fernbrook & Co',`<div class="wa-day">Today</div><div class="bub">Hi Sarah, it's Fernbrook &amp; Co about 14 Elm Grove, Didsbury. We can show you round <b>Friday at 5:30pm</b> or <b>Saturday at 9:00am</b>. Reply 1 or 2, or suggest another time.<i>21:47</i></div>`)}
-  <div style="width:250px;display:flex;flex-direction:column;gap:16px">
-   <div class="card"><div class="k">Enquiry to reply</div><div class="timer" style="margin-top:6px">0:39</div><div style="color:#5B6470;font-size:13.5px">21:47:12 → 21:47:51</div></div>
-   <div class="card" style="font-size:14px;line-height:1.9"><div class="row"><span class="ok">✓</span> Email with both times</div><div class="row"><span class="ok">✓</span> WhatsApp (text if not)</div><div class="row"><span class="ok">✓</span> Friday pencilled in</div><div class="row"><span class="ok">✓</span> Similar home suggested</div></div>
-  </div>
- </div></div>`;
-}
-
-// 5 · Vendors get the valuer
-if(S===5){
- R.innerHTML=cap(5,'A seller? The valuer’s diary instead.','New instructions never wait in the inbox.')+`<div class="stage">
- <div class="win" style="flex:1">${outlook(F(1),`<div class="h">Inbox</div>
-  ${mi(1,'Website','17:40','Valuation request','Thinking of selling our 4 bed semi in the spring…')}
-  ${mi(0,'Rightmove','21:47','New enquiry: 14 Elm Grove, Didsbury','Hi, we love this one…')}`,
-  `<h2>Valuation request</h2><div class="fr"><div class="av" style="background:#1B2A4A">W</div><div class="w"><b>fernbrook.co.uk</b><br>Website form · Thu 17:40</div></div>
-  <p><b>Name:</b> David Okafor<br><b>Property:</b> 22 Beech Road, Chorlton, M21 9EL<br><b>Message:</b> Thinking of selling our 4 bed semi in the spring. Would like to know what it is worth and what your fees are. Weekday after 4pm is best.</p>
-  <div style="margin-top:22px;padding:16px 18px;border-radius:10px;background:#FAFBFC;border:1px solid #EEF0F3"><div class="k" style="margin-bottom:8px">Sent to David at 17:40</div>
-  <b>Your free valuation for 22 Beech Road</b><p style="margin-top:6px;color:#333">Our valuer can come out at either of these times:<br>&nbsp;1) Monday 21 December at 4:00pm<br>&nbsp;2) Tuesday 22 December at 4:30pm<br>Just reply 1 or 2. It takes about an hour, with no cost or obligation.</p></div>`)}</div>
- <div style="width:360px;display:flex;flex-direction:column;gap:16px">
-  <div class="card"><div class="k">Route</div><div class="big" style="margin-top:8px;color:#9A5B00">Valuation</div><div style="color:#5B6470;font-size:14px;margin-top:6px;line-height:1.5">Seller in M21, inside your patch. Valuer’s diary checked, after-4pm request respected, Monday pencilled in.</div></div>
-  <div class="card" style="font-size:14px;line-height:1.55;color:#4A525E">Outside your postcodes? Flagged to refer or decline politely, not booked.</div>
- </div></div>`;
-}
-
-// 6 · Nobody dropped
-if(S===6){
- const card=(c,rt,h,p,q)=>`<div class="route"><span class="rt" style="color:${c}">${rt}</span><h3>${h}</h3><p>${p}</p>${q?`<div class="q">${q}</div>`:''}</div>`;
- R.innerHTML=cap(6,'Every enquiry gets the right next step.','Nobody left in the inbox.')+`<div class="stage" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:start">
- ${card('#1E7B45','Viewing · lettings','Priya, nurse moving from Leeds','Budget fits £1,250 pcm, moving mid-January. Two times sent by WhatsApp.','“I have a small dog and a 6 year old.” Never counted against her.')}
- ${card('#2F6FED','Follow up','Tom, buying in 6 months','Helpful reply with three homes that fit. Follow-up date set for the negotiator.','“Just starting to look, need to sell first.”')}
- ${card('#6B7380','Repeat','Sarah again, on 7 Lapwing Lane','Spotted within 24 hours. Added to her brief. No second diary hold, no second message.')}
- ${card('#B42318','Ignored','“Number 1 on Google in 30 days”','SEO sales pitch. Logged, not answered, nobody’s time wasted.')}
- <div class="card" style="grid-column:1/5;display:flex;gap:40px;align-items:center;font-size:15px;color:#4A525E"><span class="k">Every enquiry</span><span><span class="ok">✓</span> Replied to by email</span><span><span class="ok">✓</span> Logged with a reason</span><span><span class="ok">✓</span> On the applicant list</span><span><span class="ok">✓</span> Clear next step</span></div>
+ const pc=(ic,t,p,c,eg)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:26px 28px"><div style="width:56px;height:56px;border-radius:14px;background:#EEF4FF;display:grid;place-items:center;font-size:28px">${ic}</div><div style="font-size:23px;font-weight:700;letter-spacing:-.015em;line-height:1.25">${t}</div><div style="font-size:17px;color:#5F6672;line-height:1.55">${p}</div><div style="font-size:15px;background:#F6F7F9;border-radius:10px;padding:10px 12px;color:#3A4250">${eg}</div><div style="margin-top:auto"><span class="chip r" style="font-size:14px"><span class="dot"></span>${c}</span></div></div>`;
+ h=hd('Why this matters','Enquiries arrive when your team <em>can’t answer them.</em>','Evenings, weekends, and while everyone is out on viewings. By the time someone replies, the applicant has often booked with another agent.')+`<div class="stage">
+ <div class="main" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px">
+  ${pc('🌙','Out-of-hours enquiries wait until morning','People browse property in the evening. Replies go out at 9am, after other agents have already offered viewings.','Lost viewings, lost buyers','Enquiry at 9:47pm → first reply 9:15am the next day')}
+  ${pc('📥','Serious buyers buried in the inbox','A cash buyer with nothing to sell looks the same as a casual browser, until someone reads every single message.','The best applicants wait longest','40 emails to read before the one cash buyer')}
+  ${pc('🏡','Valuation requests sit overnight','Homeowners ask two or three agents to value. Whoever books the appointment first is in the strongest position.','Missed instructions','Request at 5:40pm → call back at lunchtime tomorrow')}
+  ${pc('🔁','“Not ready yet” applicants get forgotten','Nobody has time to follow up buyers who are three months away, so they come back through someone else.','Future sales lost','“We’ll call them in the new year” → nobody does')}
+ </div>
+ ${guide([['Answers every enquiry in under a minute','Day or night, with real viewing or valuation times.'],['Puts the most serious people first','Every applicant read, qualified and scored.'],['Keeps everyone else warm','Helpful replies and follow-up dates, so nobody slips away.']],
+ `<div class="k" style="color:#2563EB">What one missed instruction costs</div><p style="margin-top:8px"><b style="font-size:30px;letter-spacing:-.02em">£4,200</b> + VAT</p><p style="font-size:13px;color:#5F6672;margin-top:4px">Example: a £350,000 sale at a 1.2% fee. Illustrative figures.</p><p style="margin-top:10px;font-size:14.5px">Let’s follow one enquiry through, step by step. →</p>`,'What this desk does')}
  </div>`;
 }
-
-// 7 · Team brief and morning list
-if(S===7){
- R.innerHTML=cap(7,'Your team gets the brief. And an 8am list.','Read in three seconds.')+`<div class="stage">
- <div class="win" style="flex:1">${outlook(F(2),`<div class="h">Inbox</div>
-  ${mi(1,'Viewing desk','21:47','🟢 Viewing offered: Sarah Mitchell · 88/100','Sold STC buyer with a mortgage in principle…')}
-  ${mi(0,'Viewing desk','08:00','Morning list Fri: 3 booked · 2 hot · 1 valuation · 4 follow-ups','Good morning. Here is today at Fernbrook &amp; Co')}
-  ${mi(0,'Viewing desk','17:40','🏡 Valuation offered: David Okafor · 22 Beech Road','Seller in M21, spring move…')}`,
-  `<h2>🟢 Viewing offered: Sarah Mitchell · 14 Elm Grove · 88/100</h2>
-  <p style="font-size:15px;margin-bottom:12px">Sold STC buyer with a mortgage in principle to £500k. Wants a 3 bed in Didsbury and to view this week.</p>
-  <table class="mt"><tr><td>Field</td><td>Detail</td></tr>
-  <tr><td>Who</td><td>Sarah Mitchell · 07700 900123</td></tr><tr><td>Came from</td><td>Rightmove</td></tr>
-  <tr><td>Position</td><td>Mortgage in principle · sold STC · moving ASAP</td></tr>
-  <tr><td>Matches</td><td>FB-1042 14 Elm Grove · FB-1051 7 Lapwing Lane</td></tr>
-  <tr><td>Sent</td><td><span class="ok">Email ✓</span> · <span class="ok">WhatsApp ✓</span></td></tr>
-  <tr><td>Next step</td><td><b>Offered Fri 5:30pm or Sat 9:00am. Friday is pencilled in. Confirm when she replies.</b></td></tr></table>`)}</div>
- <div style="width:330px;display:flex;flex-direction:column;gap:16px">
-  <div class="card"><div class="k">Morning list · 8am</div><div style="font-size:14px;line-height:2;margin-top:8px"><div>📅 3 viewings, 1 valuation today</div><div>🔥 2 hot buyers from last night</div><div>🏡 1 new valuation request</div><div>📞 4 follow-ups due</div></div></div>
-  <div class="card" style="font-size:14px;line-height:1.55;color:#4A525E">By email, or in Teams if that’s where your team lives.</div>
- </div></div>`;
-}
-
-// 8 · Build your desk
-if(S===8){
- const core=[['Reads every enquiry','Portals, website, any layout'],['Qualifies and matches','UK terms, your stock, fair-housing rules'],['Offers real times','Viewings and valuations, from your diaries'],['Briefs your team','Instant brief and 8am morning list']];
- const add=[['Confirms and reminds','Reads “1” or “2”, books it, reminds the day before'],['Vendor feedback','Chases viewing feedback and updates the vendor'],['Missed calls','Texts back anyone who rang and didn’t get through'],['New home alerts','Sends new listings to the right waiting buyers first'],['CRM sync','Reapit, Alto or Street instead of a spreadsheet']];
- R.innerHTML=cap(8,'Build your desk.','Start with the core. Add what you need.')+`<div class="stage">
- <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start">
-  <div class="k" style="grid-column:1/3">Core</div>
-  ${core.map(c=>`<div class="tog core on"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
-  <div class="k" style="grid-column:1/3;margin-top:14px">Add-ons · click to add</div>
-  ${add.map(c=>`<div class="tog" onclick="this.classList.toggle('on')"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
+// 2 · ENQUIRY
+if(S===2){
+ h=hd('Step 1 · The enquiry arrives','Thursday, 9:47pm. <em>A buyer enquires on Rightmove.</em>','The office closed hours ago. Normally this would sit unread until the morning. Here’s what happens instead.')+`<div class="stage">
+ <div class="main"><div class="win" style="flex:1">${outlook(`<div class="h">Inbox · sales@fernbrook</div>
+   ${mi(1,'Rightmove','21:47','New enquiry: 14 Elm Grove, Didsbury','Hi, we love this one. We have a mortgage…',mk(1))}
+   ${mi(0,'Zoopla','18:12','Lettings enquiry: Flat 3, 9 Ashfield Road','I am moving from Leeds and…')}
+   ${mi(0,'Website','17:40','Valuation request','Thinking of selling our 4 bed semi…')}
+   ${mi(0,'OnTheMarket','16:05','New enquiry: 7 Lapwing Lane','Is this still available?')}
+   ${mi(0,'Facebook lead ad','14:22','Free valuation: Sale M33','Interested in what my flat is worth…')}`,
+  `<h2>New property enquiry: 14 Elm Grove, Didsbury, M20 (Ref FB-1042)</h2>
+   <div class="fr"><div class="av" style="background:#262637;color:#00DEB6">r</div><div class="w"><b>Rightmove</b><br>to sales@fernbrook.co.uk · Thursday 21:47</div></div>
+   <p>${mk(2)}<b>Sarah Mitchell</b> · sarah.mitchell@example.com · 07700 900123<br><span style="margin-left:32px;color:#5F6672">14 Elm Grove, Didsbury M20 6PL · £475,000</span></p>
+   <p style="margin-top:16px">${mk(3)}<b>Message</b></p><p style="margin-left:32px">Hi, we love this one. We have a mortgage in principle up to £500k and we have sold our flat in Chorlton (sold STC, our buyer is a first-time buyer so no chain). Looking for 3+ beds around Didsbury or West Didsbury. Could we view this week, ideally an evening or Saturday?</p>`)}</div>
+  <div class="card" style="padding:16px 18px"><div class="k" style="margin-bottom:12px">Enquiries from any of these are handled the same way</div>${logos()}</div>
  </div>
- <div style="width:380px;display:flex;flex-direction:column;gap:16px">
-  <div class="card"><div class="k">You own it</div><div style="font-size:14.5px;line-height:1.6;color:#333;margin-top:8px">It runs in your own accounts: your email, your diary, your data. Built and looked after for you. Nothing to learn, no new system for the team.</div></div>
-  <div class="card"><div class="k">Fits how you work</div><div style="font-size:14.5px;line-height:1.6;color:#333;margin-top:8px">Your branches, your patch, your hours and closed days. Test mode first: every message comes to you before a customer sees one.</div></div>
- </div></div>`;
+ ${guide([['Sarah enquires','She finds a house she loves on Rightmove and sends a message at 9:47pm.'],['The portal emails your branch','Exactly as it does today. Nothing changes for the portals or your team.'],['The desk reads it in seconds','Her name, contact details, the property and her message are picked out automatically.']],pain('<b>Out-of-hours enquiries waiting until 9am</b> while other agents reply first.'))}
+ </div>`;
 }
+// 3 · QUALIFIED
+if(S===3){
+ h=hd('Step 2 · Understanding the applicant','It reads her message <em>like your best negotiator would.</em>','The facts that matter are picked out, and she gets a readiness score, so the most serious people are always dealt with first.')+`<div class="stage">
+ <div class="main">
+  <div class="card" style="padding:28px 32px"><div class="k" style="margin-bottom:12px">${mk(1)}Sarah’s message</div><div style="font-size:22px;line-height:1.85">Hi, we love this one. We have a <mark class="h1c">mortgage in principle up to £500k</mark> and we have <mark class="h2c">sold our flat in Chorlton (sold STC</mark>, our buyer is a first-time buyer so <mark class="h2c">no chain</mark>). Looking for <mark class="h3c">3+ beds</mark> around <mark class="h4c">Didsbury or West Didsbury</mark>. Could we <mark class="h5c">view this week</mark>, ideally an <mark class="h5c">evening or Saturday</mark>?</div></div>
+  <div style="flex:1;display:flex;gap:18px;min-height:0">
+   <div class="card" style="flex:1"><div class="k">${mk(2)}What she needs</div>
+    <table class="mt" style="font-size:18px;margin-top:16px">
+     <tr><td><mark class="h1c">Finance</mark></td><td><b>Mortgage in principle · up to £500,000</b></td></tr>
+     <tr><td><mark class="h2c">Chain</mark></td><td><b>Sold STC · no onward chain</b></td></tr>
+     <tr><td><mark class="h3c">Bedrooms</mark></td><td><b>3 or more</b></td></tr>
+     <tr><td><mark class="h4c">Area</mark></td><td><b>Didsbury, West Didsbury (M20)</b></td></tr>
+     <tr><td><mark class="h5c">Timing</mark></td><td><b>View this week · evenings or Saturday</b></td></tr></table></div>
+   <div class="card" style="width:400px;display:flex;flex-direction:column;gap:16px"><div class="k">${mk(3)}Readiness</div>
+    <div class="row" style="gap:20px"><div class="ring" style="--p:88"><div><span><b>88</b><small>out of 100</small></span></div></div><div><span class="chip g"><span class="dot"></span>Ready to buy</span><p style="font-size:14.5px;color:#3A4250;margin-top:10px;line-height:1.5">Funded, no chain, wants to view now.</p></div></div>
+    <div style="margin-top:auto"><div style="height:10px;border-radius:9px;background:linear-gradient(90deg,#E5E7EB 0 40%,#BFD3FF 40% 65%,#86EFAC 65%);position:relative"><span style="position:absolute;left:88%;top:-5px;width:4px;height:20px;background:#0E1A3D;border-radius:2px"></span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#7A8291;margin-top:8px"><span>Browsing</span><span>Follow up</span><span>Offer a viewing</span></div></div></div>
+  </div>
+ </div>
+ ${guide([['Reads the message','Plain English in. No forms for the applicant to fill in.'],['Picks out the facts','Finance, chain, budget, bedrooms, area and timing: the questions you’d ask on the phone.'],['Scores how ready she is','88 out of 100. Fair-housing rules are built in: nobody is scored down for children, pets or benefits.']],pain('<b>Serious buyers buried among browsers</b>, waiting while someone reads every email.'))}
+ </div>`;
 }
-const LABELS=['Enquiry','Qualified','Matched','Times sent','Valuation','Every route','Team brief','Your desk'];
-let cur=1;const N=8;
-
-
+// 4 · MATCHED
+if(S===4){
+ const rows=[['best','FB-1042','14 Elm Grove, Didsbury','£475,000','3 bed semi',100,'The one she asked about'],['','FB-1051','7 Lapwing Lane, West Didsbury','£495,000','4 bed terrace',85,'In budget · 4 bed · right area'],['dim','FB-1066','18 Broomfield Road, Heaton Moor','£450,000','3 bed semi',45,'Wrong area'],['dim','FB-1038','31 Kingsway, Burnage','£325,000','3 bed semi',45,'Wrong area'],['dim','FB-1071','5 Ladybrook Road, Bramhall','£625,000','4 bed detached',25,'Over budget'],['dim','FB-1060','2 Barlow Moor Road, Didsbury','£460,000','3 bed semi',0,'Sold STC, skipped']];
+ h=hd('Step 3 · Matching your stock','Checked against <em>every home you have.</em>','Not just the house she asked about. If that one goes, she has already been shown the next best fit.')+`<div class="stage">
+ <div class="main">
+  <div class="card" style="padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="k" style="margin-right:6px">${mk(1)}Her brief</span><span class="chip">For sale</span><span class="chip">Up to £500,000</span><span class="chip">3+ bedrooms</span><span class="chip">Didsbury · West Didsbury</span><span class="chip n">Available only</span></div>
+  <div class="win crm" style="flex:1"><div class="bar"><b>Fernbrook &amp; Co</b><span class="on">Properties</span><span>Applicants</span><span>Diary</span><span>Valuations</span><span style="margin-left:auto">${mk(2)}38 homes checked</span></div>
+   <table class="ct"><tr><th></th><th>Ref</th><th>Address</th><th>Price</th><th>Match</th><th>Why</th></tr>
+   ${rows.map(r=>`<tr class="${r[0]}"><td><span class="thumb"></span></td><td><b>${r[1]}</b></td><td>${r[2]}<div style="font-size:13px;color:#8A909A">${r[4]}</div></td><td>${r[3]}</td><td><span class="sbar"><i style="width:${r[5]}%;${r[0]=='dim'?'background:#C9CFD8':''}"></i></span>${r[5]}</td><td>${r[6]}</td></tr>`).join('')}</table></div>
+  <div class="flow"><span class="k">${mk(3)}Decision</span><div class="fx">Ready to move? <span class="chip g">88 / 100 ✓</span></div><span class="ar">→</span><div class="fx">Right home in stock? <span class="chip g">2 matches ✓</span></div><span class="ar">→</span><div class="fx" style="background:#0E1A3D;color:#fff;border-color:#0E1A3D">Offer her a viewing now</div></div>
+ </div>
+ ${guide([['Takes her brief','Budget, bedrooms, area and type, straight from her message.'],['Checks every available home','From your CRM (Reapit, Alto, Street) or a simple spreadsheet. Sold STC and let agreed are skipped.'],['Decides the next step','A serious applicant plus the right home means: offer a viewing, now.']],pain('<b>Applicants only hearing about one property</b>, then buying something else through another agent.'))}
+ </div>`;
+}
+// 5 · TIMES SENT
+if(S===5){
+ const H=['9am','10am','11am','12pm','1pm','2pm','3pm','4pm','5pm','6pm'];const RH=56,TOP=58;const y=(x)=>TOP+(x-9)*RH;
+ const ev=(col,a,b,cls,t,st)=>`<div class="ev ${cls}" style="left:calc(56px + ${col}*(100% - 56px)/2 + 6px);width:calc((100% - 56px)/2 - 12px);top:${y(a)+2}px;height:${(b-a)*RH-4}px;${st||''}">${t}</div>`;
+ h=hd('Step 4 · Offering viewings','Two real viewing times, <em>sent in 39 seconds.</em>','Not “we’ll call you tomorrow”. Real slots from your diary, chosen around the times she asked for.')+`<div class="stage">
+ <div class="main" style="flex-direction:row;gap:20px">
+  <div class="win cal" style="flex:1"><div class="ch"><span class="gl">31</span>${mk(1)}Viewings diary<span style="margin-left:auto;font-weight:500;color:#7A8291;font-size:12.5px">Travel gaps · no Sundays · bank holidays skipped</span></div>
+   <div style="position:relative;flex:1">
+    <div style="position:absolute;left:56px;right:0;top:0;height:${TOP}px;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #E5E7EB"><div class="dh">FRI<b>18</b></div><div class="dh">SAT<b>19</b></div></div>
+    ${H.map((x,i)=>`<div style="position:absolute;left:0;width:48px;top:${y(9+i)-7}px;font-size:11px;color:#8A8F95;text-align:right">${x}</div><div style="position:absolute;left:56px;right:0;top:${y(9+i)}px;border-top:1px solid #EEF0F3"></div>`).join('')}
+    <div style="position:absolute;top:${TOP}px;bottom:0;left:56px;border-left:1px solid #E5E7EB"></div><div style="position:absolute;top:${TOP}px;bottom:0;left:calc(56px + (100% - 56px)/2);border-left:1px solid #E5E7EB"></div>
+    ${ev(0,9,12,'busy','Viewings · Burnage, Chorlton')}
+    ${ev(0,12.5,17,'busy','Valuation · Sale<br>Viewings · Heaton Moor')}
+    ${ev(0,17.5,18,'tent','Pencilled in · Sarah Mitchell · 5:30pm')}
+    ${ev(1,9,9.5,'tent','Option 2 · 9:00am','border-style:dotted;background:#fff')}
+    ${ev(1,13,18.6,'','Closed Saturday afternoon','background:repeating-linear-gradient(45deg,#F6F7F9,#F6F7F9 8px,#EEF0F3 8px,#EEF0F3 16px);color:#9AA1AB')}
+   </div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="k">${mk(3)}On Sarah’s phone</div>${wa('Fernbrook & Co',`<div class="wa-day">Today</div><div class="bub">Hi Sarah, it’s Fernbrook &amp; Co about 14 Elm Grove, Didsbury. We can show you round <b>Friday at 5:30pm</b> or <b>Saturday at 9:00am</b>. Reply 1 or 2, or suggest another time.<i>21:47</i></div>`)}<div style="font-size:13px;color:#5F6672">Same times sent by email too</div></div>
+ </div>
+ ${guide([['Checks the real diary','Existing appointments, travel time between viewings, Sundays, bank holidays and closed days.'],['Picks times that suit her','She asked for an evening or Saturday, so she’s offered Friday 5:30pm or Saturday 9:00am.'],['Sends them, and pencils one in','By email and WhatsApp (or text). Friday is held in the diary until she replies.']],
+ `<div class="k" style="color:#2563EB">Enquiry to reply</div><div class="timer" style="margin-top:8px">0:39</div><p style="font-size:13.5px;color:#5F6672;margin-top:4px">21:47:12 → 21:47:51, with the office closed</p><p style="margin-top:10px">The problem it solves: <b>being the second agent to reply.</b></p>`)}
+ </div>`;
+}
+// 6 · VALUATION
+if(S===6){
+ h=hd('Step 5 · Valuation requests','A homeowner wants to sell? <em>The valuer’s diary instead.</em>','Valuation requests are new instructions waiting to happen. They are booked straight away, not left in the inbox overnight.')+`<div class="stage">
+ <div class="main">
+  <div style="flex:1;display:flex;gap:18px;min-height:0">
+   <div class="card" style="flex:1;display:flex;flex-direction:column"><div class="k">${mk(1)}Request from your website · 17:40</div>
+    <div style="margin-top:14px;font-size:22px;font-weight:700">Request a free valuation</div>
+    ${[['Name','David Okafor'],['Property','22 Beech Road, Chorlton, M21 9EL'],['Type','4 bed semi-detached'],['Message','Thinking of selling in the spring. Would like to know what it’s worth and your fees. Weekday after 4pm is best.']].map(r=>`<div style="margin-top:12px"><div style="font-size:12px;color:#7A8291;font-weight:600">${r[0]}</div><div style="border:1px solid #E4E7EC;border-radius:9px;padding:11px 13px;font-size:16.5px;margin-top:5px;background:#FAFBFC">${r[1]}</div></div>`).join('')}</div>
+   <div class="em" style="flex:1.1"><div class="eh">${mk(3)}<b>Sent to David at 17:40</b><br>From: Fernbrook &amp; Co · Subject: <b>Your free valuation for 22 Beech Road</b></div>
+    <div class="eb2">Hi David,<br><br>Thanks for asking us to value 22 Beech Road. Our valuer can come out at either of these times:<br><br><div style="display:flex;flex-direction:column;gap:8px"><span class="chip" style="font-size:14.5px;padding:9px 14px;align-self:flex-start">1 · Monday 21 December at 4:00pm</span><span class="chip" style="font-size:14.5px;padding:9px 14px;align-self:flex-start">2 · Tuesday 22 December at 4:30pm</span></div><br>Just reply 1 or 2, or tell us a time that suits you better. It takes about an hour, with no cost or obligation.<br><br>Best wishes,<br>The team at Fernbrook &amp; Co</div></div>
+  </div>
+  <div class="flow"><span class="k">${mk(2)}Decision</span><div class="fx">Seller <span class="chip a">M21</span></div><span class="ar">→</span><div class="fx">Inside your patch <span class="chip g">✓</span></div><span class="ar">→</span><div class="fx">After 4pm <span class="chip g">✓</span></div><span class="ar">→</span><div class="fx" style="background:#0E1A3D;color:#fff;border-color:#0E1A3D">Monday pencilled in</div></div>
+ </div>
+ ${guide([['Spots that he’s selling','Sellers and landlords take a different route from buyers and tenants.'],['Checks it’s your patch','Outside your postcodes? It’s flagged for you to refer or decline politely, never booked.'],['Offers the valuer’s times','He asked for weekdays after 4pm, so that’s exactly what he’s offered.']],pain('<b>Valuation requests sitting overnight</b> while the homeowner books another agent first.'))}
+ </div>`;
+}
+// 7 · EVERY ROUTE
+if(S===7){
+ const rc=(c,chip,cc,who,q,items)=>`<div class="rc" style="--c:${c}"><div><span class="chip ${cc}"><span class="dot"></span>${chip}</span></div><div class="who">${who}</div><div class="q">“${q}”</div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+ h=hd('Step 6 · Every enquiry handled','Every enquiry gets <em>the right next step.</em>','Not everyone is ready to view today. Nobody is ignored, and nobody gets the wrong message.')+`<div class="stage">
+ <div class="main" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px">
+  ${rc('#16A34A','Ready now · lettings','g','Priya, a nurse moving from Leeds','Budget up to £1,300 pcm, need to move by mid-January. I have a small dog and a 6 year old.',['Two viewing times sent by WhatsApp','Her dog and child are never counted against her','Lettings team briefed'])}
+  ${rc('#2563EB','Not ready yet','','Tom, buying in about six months','Just starting to look. We need to sell our place first.',['Friendly reply with three homes that fit','Follow-up date set for your team','Kept warm for when he’s ready to sell, too'])}
+  ${rc('#7A8291','Repeat enquiry','n','Sarah again, now on 7 Lapwing Lane','Could we see this one as well?',['Recognised within 24 hours','Added to her existing brief','No double booking, no duplicate messages'])}
+  ${rc('#DC2626','Not an applicant','r','An SEO agency','We can get you to number 1 on Google in 30 days.',['Logged and ignored','No reply sent','Nobody’s time wasted'])}
+ </div>
+ ${guide([['Ready now','Viewing or valuation times, straight away.'],['Not ready yet','A helpful reply with matching homes, and a follow-up date for your team.'],['Repeats and junk','Repeat enquiries are merged. Sales pitches are logged and ignored.']],pain('<b>“Not ready yet” applicants being forgotten.</b> They are next quarter’s buyers and sellers.'),'Four kinds of enquiry')}
+ </div>`;
+}
+// 8 · TEAM BRIEF
+if(S===8){
+ const li=(i,t)=>`<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F0F1F3"><span style="width:22px">${i}</span><span>${t}</span></div>`;
+ h=hd('Step 7 · Keeping your team in the loop','Your team gets a <em>three-second brief.</em> And an 8am list.','Negotiators see who enquired, how serious they are and exactly what has been sent, without opening a single portal email.')+`<div class="stage">
+ <div class="main" style="flex-direction:row;gap:18px">
+  <div class="em" style="flex:1.2"><div class="eh">${mk(1)}<b>To:</b> Sales team · Thursday 21:47<br><b style="font-size:17px">🟢 Viewing offered: Sarah Mitchell · 14 Elm Grove · 88/100</b></div>
+   <div class="eb2"><p style="font-size:16px;margin-bottom:6px">Sold STC buyer with a mortgage in principle to £500k. Wants a 3 bed in Didsbury and to view this week.</p>
+   <table class="mt"><tr><td>Contact</td><td>Sarah Mitchell · 07700 900123</td></tr><tr><td>Came from</td><td>Rightmove</td></tr><tr><td>Position</td><td>Mortgage in principle · sold STC · moving ASAP</td></tr><tr><td>Matches</td><td>FB-1042 14 Elm Grove · FB-1051 7 Lapwing Lane</td></tr><tr><td>Sent to her</td><td><span class="ok">Email ✓</span> · <span class="ok">WhatsApp ✓</span></td></tr><tr><td>Next step</td><td><b>Offered Fri 5:30pm or Sat 9:00am. Friday is pencilled in. Confirm when she replies.</b></td></tr></table>
+   <div style="margin-top:16px;display:flex;gap:10px">${mk(2)}<span class="chip n">Applicant list updated</span><span class="chip n">Enquiry logged</span></div></div></div>
+  <div class="em" style="flex:1"><div class="eh">${mk(3)}<b>To:</b> Sales team · Friday 08:00<br><b style="font-size:17px">☀️ Morning list: Friday 18 December</b></div>
+   <div class="eb2" style="font-size:14.5px"><div class="k" style="margin:2px 0 4px">Today</div>${li('📅','5:30pm viewing · Sarah Mitchell · 14 Elm Grove')}${li('🏡','4:00pm Mon valuation offered · David Okafor')}
+   <div class="k" style="margin:14px 0 4px">Hot from last night</div>${li('🔥','Sarah Mitchell · 88 · funded, no chain')}${li('🔥','Priya Shah · 80 · lettings, mid-Jan move')}
+   <div class="k" style="margin:14px 0 4px">Follow-ups due</div>${li('📞','Tom Reid · 6 months out · send new listings')}${li('📞','3 more · reasons and history included')}<div class="k" style="margin:14px 0 4px">New valuation requests</div>${li('🏡','David Okafor · 22 Beech Road, M21')}</div></div>
+ </div>
+ ${guide([['An instant brief','Who, what they want, their position, what was sent, and the next step.'],['Everything recorded','The applicant list is updated and every enquiry is logged with a reason.'],['A morning list at 8am','Today’s appointments, last night’s hot buyers and follow-ups due. By email or Teams.']],pain('<b>Mornings spent clearing the inbox</b> instead of selling and listing.'))}
+ </div>`;
+}
+// 9 · YOUR DESK
+if(S===9){
+ const core=[['Reads every enquiry','Portals, website, social ads'],['Qualifies and matches','UK terms, your stock, fair-housing rules'],['Offers real times','Viewings and valuations from your diaries'],['Briefs your team','Instant brief and 8am morning list']];
+ const add=[['Confirms and reminds','Reads “1” or “2”, books it, reminds the day before'],['Vendor feedback','Chases viewing feedback and updates the vendor'],['Missed calls','Texts back anyone who rang and didn’t get through'],['New home alerts','New listings to the right waiting buyers first'],['CRM sync','Reapit, Alto or Street instead of a spreadsheet'],['Lettings extras','Referencing and move-in reminders']];
+ const fx=(t)=>`<div class="fx" style="flex:1;justify-content:center;font-size:14px">${t}</div>`;
+ h=hd('Your viewing &amp; valuation desk','Start with the core. <em>Add what you need.</em>','Set up around your branches, your patch and your hours. It runs in your own accounts, and in test mode you see every message before a customer does.')+`<div class="stage">
+ <div class="main">
+  <div class="card" style="padding:18px 20px"><div class="k" style="margin-bottom:12px">How it fits together</div><div class="flow">${fx('📥 Portals &amp; website')}<span class="ar">→</span><div class="fx" style="flex:1.3;justify-content:center;background:#0E1A3D;color:#fff;border-color:#0E1A3D">Viewing &amp; valuation desk</div><span class="ar">→</span>${fx('📅 Your diaries')}${fx('💬 Email &amp; WhatsApp')}${fx('🗂️ Your CRM')}</div></div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+   <div class="k" style="grid-column:1/3">Core · included</div>
+   ${core.map(c=>`<div class="tog core on"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
+   <div class="k" style="grid-column:1/3;margin-top:8px">Add-ons · click to add</div>
+   ${add.map(c=>`<div class="tog" onclick="this.classList.toggle('on')"><span class="sw"></span><span><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join('')}
+  </div>
+ </div>
+ <div class="guide"><div class="k">Before and after</div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">${[['Enquiries wait until 9am','Answered in under a minute'],['Hot buyers buried','Scored and first in line'],['Valuations sit overnight','Booked from the valuer’s diary'],['“Not ready” forgotten','Follow-up dates for every one']].map(r=>`<div style="display:grid;grid-template-columns:1fr 20px 1.1fr;gap:10px;align-items:center;font-size:15.5px"><span style="color:#9AA1AB;text-decoration:line-through">${r[0]}</span><span style="color:#2563EB;font-weight:700">→</span><b>${r[1]}</b></div>`).join('')}</div>
+  <div class="k" style="margin-top:28px">What doesn’t change</div><div style="font-size:15.5px;line-height:1.5;margin-top:10px;color:#3A4250;display:flex;flex-direction:column;gap:10px"><div><span class="ok">✓</span>&nbsp; Your portals, website and CRM</div><div><span class="ok">✓</span>&nbsp; Your team makes the calls and does the viewings</div><div><span class="ok">✓</span>&nbsp; Your accounts and your data. You own it</div></div>
+  <div class="why" style="background:#0E1A3D"><div class="k" style="color:#93C5FD">See it with your own enquiries</div><p style="color:#fff;margin-top:8px">A 20-minute call to map it to your branches, portals and diary.</p><a href="https://cal.com/nightscale/ai-audit" target="_blank" style="display:inline-block;margin-top:12px;background:#2563EB;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:10px">Book a call →</a></div>
+ </div>
+ </div>`;
+}
+R.innerHTML=h+journey(S);
+}
+let cur=1;
 const frame=document.getElementById('frame'),holder=document.getElementById('holder'),vp=document.getElementById('vp');
 function fit(){const w=vp.clientWidth-24,h=vp.clientHeight-12;const k=Math.min(w/1600,h/1000);frame.style.transform='scale('+k+')';holder.style.width=1600*k+'px';holder.style.height=1000*k+'px';holder.style.marginLeft=-(1600*k)/2+'px';holder.style.marginTop=-(1000*k)/2+'px';}
-function animate(){let d=.25;
- R.querySelectorAll('.stage > .win, .stage > .card').forEach(el=>{el.classList.add('a-up');el.style.animationDelay='0s';el.style.animationDuration='.35s'});
- R.querySelectorAll('.new, .hl').forEach(el=>{el.style.opacity=0;el.style.transition='opacity .4s';setTimeout(()=>el.style.opacity=1,500)});
- R.querySelectorAll('.stage .card').forEach(el=>{if(el.parentElement.classList.contains('stage'))return;el.classList.add('a-up');el.style.animationDelay=(d+=.3)+'s'});
- R.querySelectorAll('.or [style*="FAFBFC"]').forEach(el=>{el.classList.add('a-up');el.style.animationDelay='1.4s'});
+function animate(){let d=.05;
+ R.querySelectorAll('.stage > *, .main > *').forEach(el=>{el.classList.add('a-up');el.style.animationDelay=(d+=.08)+'s'});
+ let m=.5;R.querySelectorAll('.mk').forEach(el=>{el.classList.add('a-pop');el.style.animationDelay=(m+=.25)+'s'});
 }
 function go(n){cur=Math.max(1,Math.min(N,n));render(cur);animate();
  document.getElementById('count').textContent=cur+' / '+N;
- document.getElementById('prev').disabled=cur===1;const nx=document.getElementById('next');nx.disabled=cur===N;
+ document.getElementById('prev').disabled=cur===1;document.getElementById('next').disabled=cur===N;
  document.querySelectorAll('#dots button').forEach((b,i)=>b.classList.toggle('on',i+1===cur));
  history.replaceState(null,'','#'+cur);}
 document.getElementById('dots').innerHTML=LABELS.map((l,i)=>'<button>'+(i+1)+' · '+l+'</button>').join('');
 document.querySelectorAll('#dots button').forEach((b,i)=>b.onclick=()=>go(i+1));
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
-window.addEventListener('resize',fit);fit();go(+location.hash.slice(1)||1);
+window.addEventListener('resize',fit);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);fit();go(+location.hash.slice(1)||1);
 </script></body></html>
