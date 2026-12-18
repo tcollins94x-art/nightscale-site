@@ -1,0 +1,67 @@
+path: /portfolio/
+title: Our work · Nightscale
+description: Popular AI systems Nightscale has built for sales and admin, from estate agent enquiry desks to rent statements and outreach. Every build is made to fit the business.
+nav: portfolio
+---
+<style>
+.vsw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;align-items:center;background:#0b1a2e;color:#fff;padding:6px;border-radius:99px;box-shadow:0 12px 40px rgba(10,20,40,.3);font-size:13px;font-weight:700;white-space:nowrap}
+.vsw span{padding:0 10px;color:#7ee3f5}.vsw a{padding:8px 14px;border-radius:99px;color:#c9d3ea}.vsw a[aria-current]{background:#fff;color:#0b1a2e}
+.ph2{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}.ph2 h2{font-size:clamp(34px,3.8vw,52px);margin-top:8px}.ph2 p{margin:0;color:var(--mute);max-width:420px}
+.ph2 .bar{height:4px;width:72px;border-radius:4px;background:var(--g-sales);margin-top:18px}.ad .ph2 .bar{background:var(--g-admin)}
+.rs{font-weight:700;color:var(--sales)!important;font-size:16.5px;letter-spacing:-.01em;line-height:1.4}.ad .rs,.rs.ad{color:var(--admin)!important}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.thumb{background:linear-gradient(135deg,var(--glowS),var(--glowA));padding:20px 0 0 20px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}.ad .thumb{background:linear-gradient(135deg,var(--glowA),var(--glowS))}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:1200/744;object-fit:cover;object-position:top left;border-radius:12px 0 0 0;box-shadow:0 -6px 24px rgba(15,30,60,.1)}
+.bul{list-style:none;padding:0;margin:16px 0 0}.bul li{padding:8px 0 8px 22px;border-top:1px solid var(--line);font-size:14.5px;position:relative}.bul li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:#06b6d4}.ad .bul li::before{background:#6366f1}
+.cus{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:44px;border-radius:28px;background:linear-gradient(135deg,#f0fdff,#f3f2ff);box-shadow:inset 0 0 0 1px var(--line)}.cus h2{font-size:clamp(30px,3.2vw,42px);margin-top:8px}.cus p{margin:12px 0 0;color:var(--mute);max-width:620px}
+@media(max-width:860px){.cus{flex-direction:column;align-items:flex-start;padding:28px 22px}.cus .btn{width:100%}}
+/* p1 grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gc{display:flex;flex-direction:column;overflow:hidden}.gc .bd{padding:28px;display:flex;flex-direction:column;flex:1}.gc h3{font-size:24px;margin:8px 0 8px}.gc .rs{margin:0 0 10px}.gc p.d{margin:0;color:var(--mute);font-size:15px}.gc .go{margin-top:auto;align-self:flex-start}.gc .bul{margin-bottom:22px}
+/* p2 rows */
+.rw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px;align-items:start}.rw{align-items:stretch}.rw .hd{position:sticky;top:calc(50vh - 115px);align-self:start}
+.rw .hd h2{font-size:clamp(34px,3.8vw,52px);margin-top:8px;line-height:1.02}.rw .hd p{color:var(--mute);margin:14px 0 0}.rw .hd .bar{height:4px;width:72px;border-radius:4px;background:var(--g-sales);margin-top:20px}.ad .rw .hd .bar,.rw.ad .hd .bar{background:var(--g-admin)}
+.rl{display:grid;gap:16px}
+.ri{display:grid;grid-template-columns:300px 1fr;gap:26px;padding:20px;align-items:start}.ri .bul{margin:12px 0 0}.ri .go{margin-top:16px}
+.ri .tb{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--glowS),var(--glowA));padding:12px 0 0 12px}.ad .ri .tb{background:linear-gradient(135deg,var(--glowA),var(--glowS))}
+.ri .tb img{display:block;width:100%;height:auto;aspect-ratio:1200/744;object-fit:cover;object-position:top left;border-radius:8px 0 0 0}
+.ri h3{font-size:21px;margin:6px 0 6px}.ri .rs{margin:0 0 8px;font-size:15.5px}.ri p.d{margin:0;color:var(--mute);font-size:14.5px}.ri .go{margin-top:14px;display:inline-flex}
+/* p3 featured */
+.ft{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);overflow:hidden}
+.ft .thumb{border-radius:0;padding:32px 0 0 32px;display:flex;align-items:flex-end}.ft .thumb img{height:100%;min-height:320px}
+.ft .bd{padding:40px}.ft h3{font-size:32px;line-height:1.08;margin:8px 0 10px}.ft .rs{font-size:19px;margin:0 0 12px}.ft p.d{margin:0;color:var(--mute)}.ft .go{margin-top:22px;display:inline-flex}
+.fl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#0b1a2e;color:#fff;display:inline-block;margin-bottom:14px}
+.sm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}.sm3.two{grid-template-columns:repeat(2,minmax(0,1fr))}.sm3.one{grid-template-columns:1fr}.sm3.one .sc{grid-template-columns:220px 1fr;gap:28px;padding:18px}.sm3.one .sc h3{font-size:21px}.sm3.one .sc .rs{font-size:15.5px}
+.sc{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px;align-items:center}
+.sc .tb{border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--glowS),var(--glowA));padding:8px 0 0 8px;align-self:center}.ad .sc .tb{background:linear-gradient(135deg,var(--glowA),var(--glowS))}
+.sc .tb img{display:block;width:100%;height:auto;aspect-ratio:1200/744;object-fit:cover;object-position:top left;border-radius:6px 0 0 0}
+.sc h3{font-size:17px;margin:4px 0 4px}.sc .rs{font-size:14px;margin:0 0 8px}.sc a{font-size:14px;font-weight:700}
+.sc a:hover{color:var(--sales)}.ad .sc a:hover{color:var(--admin)}
+.pfsec{padding:40px 0 60px}.pfsec+.pfsec{padding-top:60px}
+@media(max-width:1000px){.rw{grid-template-columns:1fr;gap:28px}.rw .hd{position:static}.ft{grid-template-columns:1fr}.ft .thumb{padding:24px 0 0 24px}.ft .thumb img{min-height:0;height:auto}.sm3,.sm3.two{grid-template-columns:1fr}}
+@media(max-width:600px){.sm3.one .sc,.sc{grid-template-columns:100px 1fr;gap:14px}}
+@media(max-width:860px){.g2{grid-template-columns:1fr;gap:14px}.gc .bd{padding:22px}.gc h3{font-size:21px}.ri{grid-template-columns:1fr;gap:16px;padding:14px}.ft .bd{padding:22px}.ft h3{font-size:24px}.ph2{flex-direction:column;align-items:flex-start;gap:8px}
+ .vsw{bottom:10px;font-size:12px}.vsw span{display:none}.vsw a{padding:8px 10px}.gc .go,.ri .go,.ft .go{width:100%;justify-content:center}}
+.rs2{font-weight:700;color:var(--sales)!important;font-size:14.5px!important;margin-top:4px!important}.ad .rs2{color:var(--admin)!important}.b4 .bc .go{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px}@media(min-width:861px){.bgrid.b4{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+<header class="phero" style="padding-bottom:30px"><div class="wrap">
+ <span class="kick"><i></i>Our work</span>
+ <h1>Systems we've built.</h1>
+ <p class="lede">A few of our most popular builds, shown with sample data. Every system we make is built around the business it's for, so if your team repeats a job, we can design one for you.</p>
+</div></header>
+<section class="pfsec"><div class="wrap"><span class="k rv">Popular sales builds</span><h2 class="rv" style="font-size:clamp(34px,3.8vw,52px);margin-top:8px">Win more clients.</h2><p class="lede rv" style="margin-top:10px">Systems that answer, book and follow up, so no lead goes quiet.</p><div class="bgrid b4"><a class="bc card rv" href="/book/"><div class="shot"><img src="/builds/viewing-valuation-desk.webp" alt="Viewing and valuation desk" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Sales · Estate agents</span><h3>Viewing and valuation desk</h3><p class="rs2">Enquiry to booked viewing in under three minutes, even at 9:47pm.</p><span class="go">Request a demo →</span></div></a><a class="bc card rv" href="/book/"><div class="shot"><img src="/builds/recruitment-desk.webp" alt="Recruitment desk" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Sales · Recruitment agencies</span><h3>Recruitment desk</h3><p class="rs2">Consultants stay on the phone. Everything after the call is done for them.</p><span class="go">Request a demo →</span></div></a><a class="bc card rv" href="/book/"><div class="shot"><img src="/builds/lead-gen.webp" alt="Outbound outreach" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Sales · B2B services</span><h3>Outbound outreach</h3><p class="rs2">New meetings in the diary without anyone writing a cold email.</p><span class="go">Request a demo →</span></div></a><a class="bc card rv" href="/book/"><div class="shot"><img src="/builds/reply-handler.webp" alt="Reply handling" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Sales · B2B services</span><h3>Reply handling</h3><p class="rs2">Every reply answered within a minute, in your voice.</p><span class="go">Request a demo →</span></div></a></div></div></section>
+<section class="pfsec ad"><div class="wrap"><span class="k rv">Popular admin builds</span><h2 class="rv" style="font-size:clamp(34px,3.8vw,52px);margin-top:8px">Run on less admin.</h2><p class="lede rv" style="margin-top:10px">Systems that take the chasing, matching and searching off your team.</p><div class="bgrid b4"><a class="bc card ad rv" href="/book/"><div class="shot"><img src="/builds/rent-statements-desk.webp" alt="Rent and statements desk" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Admin · Letting agents</span><h3>Rent and statements desk</h3><p class="rs2">Rent matched and landlord statements out, with nothing typed by hand.</p><span class="go">Request a demo →</span></div></a><a class="bc card ad rv" href="/book/"><div class="shot"><img src="/builds/business-brain.webp" alt="AI team assistant" width="1200" height="744" loading="lazy"></div><div class="bt"><span class="k">Admin · Any team</span><h3>AI team assistant</h3><p class="rs2">Your team gets answers in seconds from your own documents.</p><span class="go">Request a demo →</span></div></a></div></div></section>
+<section class="pfsec"><div class="wrap"><div class="cus rv"><div><span class="k">Custom builds</span><h2>Don't see your process?</h2><p>Most of what we build is made from scratch for one business. Tell us the job that eats your team's time, in any sector, and we'll design a system around it.</p></div><a class="btn" href="/book/">Tell us what you need</a></div></div></section>
+<section class="cta" id="book"><div class="wrap"><div class="cg">
+ <div class="cl"><h2 class="rv">Want to see one working?</h2><p class="rv">Pick a time that suits you. We'll show you the build that fits your business, live.</p>
+  <ul class="rv"><li>30 minutes on Google Meet</li><li>We map where time and leads are being lost</li><li>You leave with a written list of quick wins</li></ul>
+  <div class="who"><img src="/founder.webp" alt="Tom Collins" width="56" height="56"><div><b>You'll speak to Tom Collins</b><span>Founder, Nightscale · Manchester</span></div></div></div>
+ <div class="calbox rv" id="cal-inline"><p class="fallback">Loading the calendar… If it doesn't appear, <a href="https://cal.com/nightscale/ai-audit" style="text-decoration:underline">book on Cal.com</a>.</p></div>
+</div></div></section>
+<script>
+(function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+Cal("init","ai-audit",{origin:"https://cal.com"});
+document.getElementById("cal-inline").innerHTML="";
+Cal.ns["ai-audit"]("inline",{elementOrSelector:"#cal-inline",calLink:"nightscale/ai-audit",config:{layout:"month_view",theme:"light"}});
+Cal.ns["ai-audit"]("ui",{theme:"light",cssVarsPerTheme:{light:{"cal-brand":"#0b1214"}},hideEventTypeDetails:false,layout:"month_view"});
+</script>

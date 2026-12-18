@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nightscale.co.uk/</loc></url>
+  <url><loc>https://nightscale.co.uk/</loc><priority>1.0</priority></url>
+  <url><loc>https://nightscale.co.uk/services/</loc><priority>0.9</priority></url>
+  <url><loc>https://nightscale.co.uk/portfolio/</loc><priority>0.8</priority></url>
+  <url><loc>https://nightscale.co.uk/book/</loc><priority>0.8</priority></url>
+  <url><loc>https://nightscale.co.uk/lead-generation/</loc><priority>0.7</priority></url>
+  <url><loc>https://nightscale.co.uk/crm-automation/</loc><priority>0.7</priority></url>
+  <url><loc>https://nightscale.co.uk/ai-automation/</loc><priority>0.7</priority></url>
+  <url><loc>https://nightscale.co.uk/ai-agents/</loc><priority>0.7</priority></url>
+  <url><loc>https://nightscale.co.uk/privacy/</loc><priority>0.3</priority></url>
 </urlset>
