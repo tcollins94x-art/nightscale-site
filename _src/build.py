@@ -18,7 +18,7 @@ LINKEDIN = ""   # e.g. "https://www.linkedin.com/in/..." -> footer link
 CF_TOKEN = ""   # Cloudflare Web Analytics site token -> cookieless analytics beacon
 
 NAV = [("services", "/services/", "Services"), ("portfolio", "/portfolio/", "Our work"),
-       ("how", "/#how", "How it works"), ("about", "/#about", "About")]
+       ("faq", "/#how", "FAQs"), ("about", "/#about", "About")]
 
 
 def nav_links(cur):
