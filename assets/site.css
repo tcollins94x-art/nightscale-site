@@ -168,7 +168,7 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
 .cta h2{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1}.cta p{color:var(--mute);font-size:20px;margin:20px 0 0}
 .cta ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:var(--mute)}
 .cta li::before{content:"✓";color:#06b6d4;font-weight:800;margin-right:10px}
-.calbox{background:#fff;border-radius:var(--r);box-shadow:0 30px 80px rgba(14,40,60,.1),inset 0 0 0 1px var(--line);padding:8px;min-height:560px;overflow:hidden}
+.calbox{background:#fff;border-radius:var(--r);box-shadow:0 30px 80px rgba(14,40,60,.1),inset 0 0 0 1px var(--line);padding:8px;min-height:480px;overflow:hidden}
 .calbox .fallback{padding:40px;text-align:center;color:var(--mute)}
 .cta.simple{text-align:center}.cta.simple .acts{margin-top:30px}
 
@@ -236,7 +236,7 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
   .faq summary{font-size:17px}.faq details{padding:18px 0}
   .cta{padding:84px 0}
   .cta p{font-size:17px}
-  .calbox{min-height:620px;padding:0;border-radius:22px}
+  .calbox{min-height:520px;padding:0;border-radius:22px}
   .fg{grid-template-columns:1fr 1fr;gap:32px 20px}.fg>div:first-child{grid-column:1/-1}
 }
 @media(max-width:860px){
@@ -325,7 +325,7 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
 
 /* book page */
 .bookg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
-.bookg .calbox{min-height:640px}
+.bookg .calbox{min-height:520px}
 .who{display:flex;gap:14px;align-items:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
 .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%}.who b{display:block}.who span{color:var(--mute);font-size:14px}
 .alt-contact{margin-top:22px;color:var(--mute);font-size:15px}.alt-contact a{color:var(--ink);font-weight:700}
@@ -348,7 +348,7 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
   .inds{grid-template-columns:1fr;gap:10px;margin-top:28px}.ind{padding:20px}
   .band{padding:32px 24px;border-radius:24px}.band .btn{width:100%}
   .pr .bt{padding:22px}.pr h3{font-size:24px}
-  .bookg .calbox{min-height:680px}
+  .bookg .calbox{min-height:560px}
 }
 .band>*{z-index:1}
 .pr .shot{align-items:stretch}.pr .shot img{height:100%;min-height:300px}
