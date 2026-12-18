@@ -8,17 +8,17 @@
 <title>Proposals · Nightscale admin</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/proposal.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
 [hidden]{display:none !important}
-.top{position:sticky;top:0;z-index:30;background:rgba(246,246,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:rgba(251,253,254,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .in{padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 Inter,sans-serif;letter-spacing:-.02em}
-.brand small{font:500 13px "DM Sans";color:var(--mute);margin-left:4px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px/1 "Manrope",sans-serif;letter-spacing:-.02em}
+.brand small{font:500 13px "Manrope";color:var(--mute);margin-left:4px}
 .btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .btn:hover{border-color:#C9CDD6}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -36,7 +36,7 @@ h1.pg em{font-style:normal;color:var(--blue)}
 /* fields */
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#3A3E45;margin-bottom:12px}
 label.f span.h{font-weight:400;color:var(--mute)}
-input,textarea,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #D6D6D1;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input,textarea,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #d5dfe3;border-radius:10px;background:#fff;color:var(--ink);width:100%}
 textarea{resize:vertical;min-height:70px;line-height:1.45}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-color:transparent}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -47,13 +47,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);border-col
 .stat span{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .stat b{display:block;font-size:24px;letter-spacing:-.02em}
 table.list{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
-table.list th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:11px 14px;background:#FBFBFA;border-bottom:1px solid var(--line)}
+table.list th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:11px 14px;background:#fbfdfe;border-bottom:1px solid var(--line)}
 table.list td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 table.list tr:last-child td{border-bottom:0}
 table.list td small{display:block;color:var(--mute);font-size:12.5px}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#EEF0F3;color:#4A4F57;white-space:nowrap}
-.chip.sent{background:#EEF2FF;color:var(--blue)}.chip.viewed{background:#F1EEFF;color:#6D4AE0}
+.chip.sent{background:#ecfeff;color:var(--blue)}.chip.viewed{background:#eef2ff;color:#4f46e5}
 .chip.signed{background:#FFF6DB;color:var(--warn)}.chip.paid{background:#E7F6EE;color:var(--ok)}
 .chip.live{background:var(--navy);color:#fff}
 .flag{color:#B42318;font-weight:600}
@@ -70,7 +70,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
 .saved{font-size:12.5px;color:var(--mute)}
 .lock{background:#FFF6DB;color:#6B4A0E;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:12px}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(11,11,12,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(11,18,20,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:22px;max-height:92vh;overflow:auto}
 .mbox h2{margin:0 0 6px;font-size:20px}
 .mbox p.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
@@ -78,11 +78,12 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
 .toast.bad{background:#B42318}
 @media (max-width:1000px){.ed{grid-template-columns:1fr}.form{position:static;max-height:none}.stats{grid-template-columns:1fr 1fr}table.list .hide-s{display:none}}
+.ns-w{letter-spacing:-.045em;font-weight:800}.ns-sc{font-weight:600;background:linear-gradient(90deg,#06b6d4,#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent}.ns-st{color:#06b6d4}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nightscale<small>Proposals</small></div>
+  <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ns-w">night<span class="ns-sc">scale</span><span class="ns-st">.</span></span><small>Proposals</small></div>
   <div class="acts" id="topActs" hidden><button class="btn" id="toList">All proposals</button><button class="btn" id="logout">Log out</button></div>
 </div></header>
 
@@ -288,7 +289,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     if (miss.length) { toast('Add ' + miss.join(', ') + ' first', true); return false; }
     return true;
   }
-  async function save(quiet) {
+  // One save at a time: a second click waits for the first, so a new proposal never gets two rows.
+  let saving = null;
+  function save(quiet) { if (!saving) saving = doSave(quiet).finally(() => { saving = null; }); return saving; }
+  async function doSave(quiet) {
     if (cur.locked) return true;
     if (!validate(false)) return false;
     $('#saveBtn').disabled = true;
@@ -302,7 +306,15 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     } catch (e) { toast(e.message, true); return false; } finally { $('#saveBtn').disabled = false; }
   }
   $('#saveBtn').onclick = () => save();
-  $('#previewBtn').onclick = async () => { if (dirty || !cur.id) { if (!(await save(true))) return; } window.open('/p/?id=' + cur.id + '&preview=1', '_blank'); };
+  $('#previewBtn').onclick = async () => {
+    // Open the tab straight away (browsers block tabs opened after a wait), then point it at the preview once saved.
+    const win = window.open('', '_blank');
+    if (win) win.document.write('<p style="font:16px system-ui;padding:24px">Saving and opening the preview…</p>');
+    if (saving) await saving;
+    if (dirty || !cur.id) { if (!(await save(true))) { if (win) win.close(); return; } }
+    const url = '/p/?id=' + cur.id + '&preview=1';
+    if (win) win.location.href = url; else location.href = url;
+  };
 
   // ---------- AI draft ----------
   $('#aiBtn').onclick = async () => {

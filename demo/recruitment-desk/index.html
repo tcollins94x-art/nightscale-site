@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recruitment desk autopilot · walkthrough</title>
+<meta name="claude:search" content="A click-through demo of an automation system for recruitment agencies, shown with a fictional data centre recruiter. Each feature gets a slide on the problem, what it costs and the fix, then a slide showing it working with numbered callouts. Ends with a module picker and hours-saved calculator.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#E7EAF0;font-family:"DM Sans","Segoe UI",Helvetica,Arial,sans-serif;color:#0F172A;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:18px;padding:11px 22px;background:#fff;border-bottom:1px solid #DDE1E7}
+.top .t{font-weight:700;font-size:15px;white-space:nowrap}
+.top .t small{font-weight:400;color:#64748B;margin-left:8px}
+.dots{display:flex;gap:5px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.dots button{border:1px solid #DDE1E7;background:#fff;border-radius:99px;padding:5px 10px;font:inherit;font-size:12px;color:#475569;cursor:pointer;white-space:nowrap}
+.dots button.on{background:#0F172A;color:#fff;border-color:#0F172A}
+.viewport{flex:1;position:relative;overflow:hidden;min-height:0}
+.holder{position:absolute;left:50%;top:50%}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 12px;font-size:13px;color:#64748B}
+.nav button{border:0;background:#0F172A;color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+.nav button.g{background:#fff;color:#0F172A;border:1px solid #C9CFD8}
+.nav button:disabled{opacity:.35;cursor:default}
+.legal{font-size:11.5px;color:#94A3B8;text-align:center;padding-bottom:10px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.15)}100%{opacity:1;transform:none}}
+.a{opacity:0;animation:up .5s ease forwards}
+@media (prefers-reduced-motion:reduce){.a,.co{animation:none!important;opacity:1!important}}
+.mob{display:none}@media (max-width:900px){.dots{display:none}.mob{display:inline}}
+
+.frame{width:1600px;height:1000px;background:#F6F7FB;overflow:hidden;position:absolute;left:0;top:0;transform-origin:0 0}
+.foot{position:absolute;right:56px;bottom:20px;font-size:12px;color:#94A3B8;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.foot b{display:inline-block;width:10px;height:10px;border-radius:2px;background:#0F172A}
+.hd{position:absolute;left:64px;right:64px;top:40px;display:flex;align-items:center;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:8px 16px 8px 10px;border-radius:99px;color:#fff}
+.tag i{font-style:normal;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px}
+.beat{margin-left:auto;display:flex;gap:6px}
+.beat span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#E9EDF3;color:#64748B}
+.beat span.on{background:#0F172A;color:#fff}
+.ttl{position:absolute;left:64px;right:64px;top:104px;font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.body{position:absolute;left:64px;right:64px;top:200px;bottom:64px}
+.card{background:#fff;border-radius:20px;box-shadow:0 12px 40px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.06);padding:28px 30px;position:relative}
+.k{font-size:13px;color:#64748B;font-weight:700;letter-spacing:.02em}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:28px;height:28px}
+.pcf{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch}
+.pcf .arr{display:grid;place-items:center;color:#CBD5E1;font-size:34px}
+.pcf .card{min-height:430px;padding:34px 34px}
+.pcf p{font-size:24px;line-height:1.4;font-weight:500;margin-top:10px}
+.big{font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ben{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:30px}
+.ben .card{padding:30px 30px;display:flex;align-items:center;gap:18px}
+.ben b{font-size:42px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.ben span{font-size:18px;line-height:1.35;color:#334155}
+.hint{position:absolute;left:64px;bottom:22px;font-size:14px;font-weight:600;color:#64748B}
+.hint b{color:#0F172A}
+/* show beat */
+.show{position:absolute;left:64px;right:64px;top:110px;bottom:60px;display:flex;gap:26px}
+.mock{flex:1;position:relative;display:flex;gap:18px;min-width:0;align-items:flex-start}
+.mock > .win{align-self:stretch}
+.rail{width:370px;flex:none;display:flex;flex-direction:column;gap:14px}
+.rail .st{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;line-height:1.1}
+.cl{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 8px 28px rgba(15,23,42,.07)}
+.cl .n{width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.cl b{display:block;font-size:17px;line-height:1.3}
+.cl small{display:block;font-size:14px;color:#64748B;margin-top:3px;line-height:1.4}
+.win{background:#fff;border-radius:14px;box-shadow:0 14px 44px rgba(15,23,42,.12),0 1px 3px rgba(15,23,42,.08);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.rel{position:relative}
+.co{position:absolute;top:-14px;left:-14px;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;font-style:normal;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(15,23,42,.25);z-index:5;opacity:0;animation:pop .45s ease forwards}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:#EAF1FF;color:#2563EB;white-space:nowrap}
+.pill.g{background:#E7F6EC;color:#157347}.pill.a{background:#FFF3DC;color:#9A5B00}.pill.r{background:#FDECEC;color:#B42318}.pill.n{background:#F1F5F9;color:#475569}.pill.p{background:#F1ECFF;color:#6D28D9}
+.mut{color:#64748B}.ok{color:#157347;font-weight:600}.bad{color:#B42318;font-weight:600}.warn{color:#9A5B00;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+.hl{background:#FFF6C2;box-shadow:0 0 0 2px #F4C430 inset;border-radius:4px;padding:0 4px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+/* CRM */
+.ct{height:44px;background:#1E2733;color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;font-size:13.5px;flex:none}
+.ct .lg{font-weight:700;display:flex;align-items:center;gap:8px}
+.ct .lg i{width:20px;height:20px;border-radius:5px;background:#F26B21}
+.ct .s{background:#2E3946;border-radius:4px;height:28px;flex:0 1 300px;min-width:0;color:#9AA6B2;display:flex;align-items:center;padding-left:12px;font-size:13px;white-space:nowrap;overflow:hidden}
+.ct .m{margin-left:auto;color:#C5CDD6;white-space:nowrap}
+.cb{flex:1;display:flex;min-height:0}
+.cn{width:54px;background:#27313E;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:16px;flex:none}
+.cn span{width:22px;height:22px;border-radius:6px;background:#3A4656}.cn span.on{background:#F26B21}
+.cm{flex:1;padding:22px 24px;background:#F6F7F9;min-width:0}
+.rh{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E3E6EA;border-radius:10px;padding:14px 18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;background:#fff;border:1px solid #E3E6EA;border-radius:10px;padding:16px 20px;font-size:15px;margin-top:14px}
+.fg div{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11.5px;color:#7A828E;text-transform:uppercase;letter-spacing:.05em}
+.nt{background:#fff;border:1px solid #E3E6EA;border-radius:10px;padding:16px 20px;font-size:15px;line-height:1.55;margin-top:14px}
+/* Outlook */
+.ot{height:44px;background:#0F6CBD;color:#fff;display:flex;align-items:center;padding:0 18px;font-size:14px;font-weight:600;flex:none}
+.or{flex:1;padding:24px 30px;font-size:15px;line-height:1.5;min-width:0;position:relative}
+.or h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.act{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #E7E9EC;border-radius:12px;margin-top:10px;font-size:15px;position:relative;background:#fff}
+.act .tx{flex:1;min-width:0}
+.act .tx small{display:block;color:#64748B;font-size:13.5px;margin-top:2px}
+.bt{padding:7px 14px;border-radius:7px;font-size:13.5px;font-weight:700;white-space:nowrap;position:relative}
+.bt.y{background:#157347;color:#fff}.bt.n{border:1px solid #C8C8C8;color:#444}
+.mt{width:100%;border-collapse:collapse;font-size:14.5px}
+.mt td,.mt th{padding:11px 12px;border-bottom:1px solid #EEF0F2;text-align:left}
+.mt th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#7A828E;font-weight:600}
+.bar{height:10px;background:#EEF1F5;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px}
+.chip{display:inline-block;border:1.5px solid #D5DAE1;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;background:#fff;margin:0 8px 10px 0}
+.node{position:absolute;background:#fff;border:1.5px solid #D5DAE1;border-radius:14px;width:150px;padding:14px 10px;text-align:center;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.node i{display:block;width:38px;height:38px;border-radius:10px;margin:0 auto 8px}
+.node small{display:block;font-weight:400;color:#7A828E;font-size:11.5px;margin-top:2px}
+.mod{display:flex;align-items:center;gap:14px;border:2px solid #E3E6EA;border-radius:14px;padding:22px 20px;cursor:pointer;background:#fff;user-select:none}
+.mod.on{border-color:var(--c);background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.mod .cbx{width:22px;height:22px;border-radius:6px;border:2px solid #B5BCC6;display:grid;place-items:center;flex:none;font-size:13px;color:#fff}
+.mod.on .cbx{background:var(--c);border-color:var(--c)}
+.mod .tx{flex:1;font-size:16px;font-weight:700}
+.mod .m{font-size:15px;font-weight:800;color:var(--c);white-space:nowrap}
+</style></head><body>
+<div class="top"><div class="t">Recruitment desk autopilot<small>A walkthrough</small></div><div class="dots" id="dots"></div></div>
+<div class="viewport" id="vp"><div class="holder" id="holder"><div class="frame" id="frame"><div id="root"></div><div class="foot"><b></b>nightscale</div></div></div></div>
+<div class="nav"><button class="g" id="prev">← Back</button><span id="count"></span><button id="next">Next →</button></div>
+<div class="legal">Sample agency and data. Time figures are estimates from agency experience. Not affiliated with Bullhorn or any CRM shown. Nothing is sent without a person’s approval.<span class="mob"> Best viewed on a laptop.</span></div>
+<script>
+{
+const R=document.getElementById('root');
+const svg=(p,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={
+ warn:'<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ fix:'<path d="M20 6 9 17l-5-5"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
+};
+const co=(n,c,st)=>`<i class="co" style="background:${c};${st||''};animation-delay:${.5+n*.35}s">${n}</i>`;
+const av=(t,c)=>`<div class="av" style="background:${c}">${t}</div>`;
+const crm=(body,nav)=>`<div class="ct"><span class="lg"><i></i>Bullhorn</span><span class="s">Search candidates, contacts, jobs…</span><span class="m">Northbridge Recruitment · Sam Patel</span></div><div class="cb"><div class="cn">${[0,1,2,3,4].map(i=>`<span class="${i==(nav||1)?'on':''}"></span>`).join('')}</div><div class="cm">${body}</div></div>`;
+const outlook=(body)=>`<div class="ot">Outlook · Inbox</div><div class="or">${body}</div>`;
+const from=(subj,when,to)=>`<h2>${subj}</h2><div class="mut" style="font-size:13.5px;margin-bottom:6px">Northbridge Autopilot · ${when} · To: ${to}</div>`;
+
+// ---------- Features ----------
+const F=[
+{name:'After-call logging',short:'Call logged',c:'#2563EB',title:'Every call logged properly. Automatically.',
+ problem:'Notes get written late, cut short, or not at all. Every consultant logs differently.',
+ cost:'1.5 hrs',costS:'a day per consultant on logging, and the CRM is still patchy',
+ fix:'Seconds after each call, a full note and updated fields land in your CRM. Trained on UK and European accents and your own client and project names.',
+ bens:[['45 min','back per consultant, every day'],['100%','of calls logged, so stats are right'],['One','clean format from every consultant']],
+ calls:[['The call, understood','Accents and how names are said: “weenthrup” is logged as Winthrop'],['Fields filled in','Availability, rates, locations and projects, no typing'],['A proper note','With the right action type, so every call counts in stats']],
+ show:c=>`<div class="card rel" style="width:410px;flex:none;padding:24px">${co(1,c)}
+  <div class="row" style="justify-content:space-between"><span class="k">CALL ENDED · 14:32</span><span class="pill g">11m 48s</span></div>
+  <div style="font-size:19px;font-weight:700;margin:8px 0 4px">Sam → Daniel Kowalski</div>
+  <div class="mut" style="font-size:13.5px;margin-bottom:10px">English call · strong Polish accent</div>
+  ${[['“Free from <b>2 March</b>. <b>£62k</b> or <b>£380 a day</b>.”',''],['“My manager at <b>weenthrup</b> was Gareth Lloyd.”','Logged as <b>Winthrop M&E</b>, your client'],['“Before that, a year on <b>hell sixteen</b>.”','Logged as <b>HEL16</b>, a project in your CRM']].map(t=>`<div style="padding:12px 0;border-top:1px solid #EEF0F2;font-size:16px;line-height:1.45">${t[0]}${t[1]?`<div style="font-size:13.5px;margin-top:4px;color:${c}">→ ${t[1]}</div>`:''}</div>`).join('')}
+  <div class="k" style="margin:16px 0 10px">HOW IT’S SAID → WHAT’S LOGGED</div>
+  ${[['“weenthrup”','Winthrop M&E'],['“hell sixteen”','HEL16'],['“see ex A”','CxA'],['“eye are thirty-five”','IR35']].map(r=>`<div class="row" style="font-size:14.5px;padding:5px 0"><span class="mut" style="width:150px">${r[0]}</span><span>→</span><b>${r[1]}</b></div>`).join('')}
+ </div>
+ <div class="win" style="flex:1">${crm(`<div class="rh">${av('DK','#6D28D9')}<div style="flex:1"><div style="font-size:19px;font-weight:700">Daniel Kowalski</div><div class="mut" style="font-size:14px">Senior Electrical Supervisor · Winthrop M&amp;E</div></div><span class="pill g">Available 02 Mar</span></div>
+  <div class="fg rel">${co(2,c)}${[['Available from','02/03/2027'],['Day rate','£380'],['Desired salary','£62,000'],['Locations','South East, Frankfurt'],['Current employer','Winthrop M&E'],['Previous project','HEL16 · Helsinki']].map(f=>`<div><label>${f[0]}</label><span class="hl">${f[1]}</span></div>`).join('')}</div>
+  <div class="nt rel" style="border:2px solid #F4C430">${co(3,c)}<div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Candidate Call – Qualified</b><span class="mut" style="font-size:13px">14:44 · auto-logged</span></div>Available 02/03 after Halcyon. £62k or £380/day. Open to Frankfurt. Did HEL16. <b>Promised:</b> Frankfurt spec Friday. <b>Referral:</b> Gareth Lloyd, Winthrop.</div>`)}</div>`},
+
+{name:'One-tap actions',short:'Approve',c:'#0E9F6E',title:'Every follow-up done. One tap each.',
+ problem:'Every call creates small jobs: hotlists, CVs, promised emails, BD intel to chase. And candidates who miss out never hear back.',
+ cost:'Lost',costS:'by Friday. BD leads go cold and candidates feel ignored',
+ fix:'The system prepares every task, including BD follow-ups from market intel and kind “not this time” updates to candidates. Consultants approve each with one tap.',
+ bens:[['0','forgotten follow-ups'],['Every','candidate hears back'],['15 min','back per consultant, every day']],
+ calls:[['BD intel to chase','Leads from calls and market intel, ready to action'],['Candidates kept informed','Unsuccessful candidates told kindly, in your words'],['Four short digests a day','One tap each, times set to your working day']],
+ show:c=>`<div class="win" style="flex:1">${outlook(`<div class="row rel" style="gap:10px;margin-bottom:18px">${co(3,c)}${[['7:30','Your list'],['12:30','Approve'],['4:00','Approve'],['5:15','Last call']].map((d,i)=>`<div style="flex:1;border-radius:12px;padding:10px 14px;background:${i==1?c:'#F1F5F9'};color:${i==1?'#fff':'#334155'}"><b style="font-size:18px">${d[0]}</b><div style="font-size:13px">${d[1]}</div></div>`).join('')}</div>
+  ${from('Your actions to approve · 11','12:30','Sam Patel')}
+  ${[['BD lead: call Hannah Price, Halberd','From market intel: Halberd won Orion Phase 2',0,'BD'],['Let 4 candidates know job #4471 is filled','A personal note to each, in your tone',0,'Candidates'],['Add Daniel to “DC Electrical Supervisors – South”','From your call with Daniel',1,'Hotlist'],['Task: send Frankfurt spec by Friday','You promised this on the call',1,'Task'],['Follow-up email to Daniel','Draft saved for you to check',0,'Email']].map((a,i)=>`<div class="act" style="${a[2]?'opacity:.6':''}">${i<2?co(i+1,c):''}<span class="pill n" style="width:96px;justify-content:center">${a[3]}</span><div class="tx"><b>${a[0]}</b><small>${a[1]}</small></div>${a[2]?'<span class="pill g">✓ Approved</span>':'<span class="bt y">Approve</span><span class="bt n">Deny</span>'}</div>`).join('')}`)}</div>`},
+
+{name:'Referral engine',short:'Referrals',c:'#7C3AED',title:'Every name on a call becomes a BD lead.',
+ problem:'Managers mentioned on calls are rarely looked up. When they are, two consultants often pay for the same lookup.',
+ cost:'20 min',costS:'to research each contact by hand, so the warmest leads go cold',
+ fix:'Each name is checked against your CRM and everything already looked up. Only new names go to data providers, cheapest first, mobile only.',
+ bens:[['Warm','BD leads, every day'],['Never','pay twice for the same name'],['20 min','back per consultant, every day']],
+ calls:[['Checked before any spend','Your CRM first, then every lookup the team has done'],['Never pay twice','Found or not findable, the result is remembered for everyone'],['Paid lookups only when new','Providers tried cheapest first, mobiles only']],
+ show:c=>`<div class="card" style="flex:1">
+  <div class="k">WHAT HAPPENS TO EACH NAME</div>
+  <div class="rel" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px">${co(1,c,'left:auto;right:calc(40% + 10px);top:-14px')}
+   ${[['Name heard','on a call','#0F172A'],['In your CRM?','Yes: add the call to their history','#475569'],['Looked up before?','By anyone, found or not','#475569'],['Data providers','Cheapest first, stop at a mobile',c],['BD lead ready','Why now + opening line','#157347']].map((x,i)=>`<div style="border-radius:14px;padding:16px;background:${i==2?'#F5F3FF':'#F8FAFC'};border:${i==2?'2px solid '+c:'1px solid #E3E6EA'};position:relative"><div style="width:30px;height:30px;border-radius:9px;background:${x[2]};color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">${i+1}</div><div style="font-size:16px;font-weight:800;margin-top:10px">${x[0]}</div><div class="mut" style="font-size:13.5px;margin-top:4px">${x[1]}</div>${i<4?'<span style="position:absolute;right:-12px;top:22px;color:#94A3B8;font-size:18px">›</span>':''}</div>`).join('')}
+  </div>
+  <div class="rel" style="margin-top:22px">${co(2,c)}<table class="mt"><tr><th>Name from today’s calls</th><th>In CRM</th><th>Looked up before</th><th>Result</th><th>Credits</th></tr>
+   ${[['Gareth Lloyd','Winthrop M&E','✕','✕','Mobile found (provider 3)','1'],['Hannah Price','Halberd','✕','✓ Jess, 3 Nov','Reused Jess’s result','0'],['Marco Ricci','Voltaic','✓','–','Call added to his record','0'],['Lee Hart','Groundline','✕','✓ Not findable, 12 Nov','Skipped until Feb','0']].map(r=>`<tr><td><b>${r[0]}</b><div class="mut" style="font-size:13px">${r[1]}</div></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><b style="font-size:17px;color:${r[5]=='0'?'#157347':c}">${r[5]}</b></td></tr>`).join('')}</table></div>
+  <div class="rel" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px">${co(3,c)}${[['212','names heard this month'],['64','paid lookups'],['148','lookups saved']].map((s,i)=>`<div style="border-radius:14px;padding:16px 18px;background:${i==2?'#F0FDF4':'#F8FAFC'}"><div class="big" style="font-size:40px;color:${i==2?'#157347':c}">${s[0]}</div><div class="mut" style="font-size:14px">${s[1]}</div></div>`).join('')}</div>
+ </div>`},
+
+{name:'Job matching',short:'Matching',c:'#DB2777',title:'Put the job in once. Every CV gets read.',
+ problem:'When a job comes in, everyone runs their own Boolean search. CVs that aren’t tagged properly never show up.',
+ cost:'Missed',costS:'candidates who were right for the job, just badly tagged',
+ fix:'Put the job in once with as much detail as you have. The system reads every CV and call note in full, not just keywords, and ranks the best fits.',
+ bens:[['Seconds','to a ranked shortlist'],['Every CV','read, tagged or not'],['10 min','back per consultant, every day']],
+ calls:[['Put the job in once','Spec, must-haves, sites, clients, anything you know'],['Every CV read in full','Not just the keywords a Boolean search needs'],['Finds what Boolean misses','Untagged CVs, old records and call notes']],
+ show:c=>`<div class="card rel" style="width:360px;flex:none">${co(1,c)}<div class="k">JOB BRIEF</div><div style="font-size:20px;font-weight:800;margin:8px 0 14px">Commissioning Manager · Dublin</div>
+  ${[['Client','Voltaic Commissioning'],['Project','36MW data centre, live from Q3'],['Rate','€85–95k or €550/day'],['Must have','Level 4–5 commissioning, live data halls'],['Nice to have','IST lead, Irish site experience'],['Notes','Client hates job-hoppers. Wants someone who has seen a project through.']].map(f=>`<div style="padding:9px 0;border-top:1px solid #EEF0F2"><div class="mut" style="font-size:12.5px">${f[0]}</div><div style="font-size:15px;margin-top:2px">${f[1]}</div></div>`).join('')}
+ </div>
+ <div class="win" style="flex:1">${crm(`<div class="row" style="justify-content:space-between"><b style="font-size:19px">Ranked matches · job #4502</b><span class="pill">412 CVs + 1,940 call notes read</span></div>
+  <div class="rel" style="background:#fff;border:1px solid #E3E6EA;border-radius:10px;padding:4px 8px;margin-top:14px">${co(2,c)}<table class="mt"><tr><th>Candidate</th><th>Fit</th><th>Why</th><th>Boolean search</th></tr>
+  ${[['MN','Marta Nowak','94','Led L5 on two live data halls. Said “free from Feb” on 3 Nov call','Missed: CV tagged “electrical”','#6D28D9'],['RO','Ryan O’Neill','89','Dublin-based, 4 years with one contractor','Found','#2563EB'],['AK','Aisha Khan','86','IST lead on HEL16. Contract ends Jan','Missed: no CV keywords','#EA580C']].map(m=>`<tr><td><div class="row">${av(m[0],m[5])}<b>${m[1]}</b></div></td><td class="ok" style="font-size:17px">${m[2]}%</td><td style="font-size:13.5px">${m[3]}</td><td><span class="pill ${/Missed/.test(m[4])?'r':'g'}">${m[4]}</span></td></tr>`).join('')}</table></div>
+  <div class="card rel" style="margin-top:18px;padding:18px 22px;display:flex;align-items:center;gap:22px">${co(3,c)}<div class="big" style="font-size:48px;color:${c}">2 of 3</div><div style="font-size:16px"><b>top matches a Boolean search would have missed</b><div class="mut" style="font-size:14px">Same answer whoever runs it. Read in 9 seconds.</div></div></div>`,3)}</div>`},
+
+{name:'Project maps',short:'Project map',c:'#EA580C',title:'Every call makes the whole team smarter.',
+ problem:'Intel heard on one desk never reaches the others. And project info goes out of date fast.',
+ cost:'Wasted',costS:'leads for other desks, sitting in one consultant’s notes',
+ fix:'Every call feeds one shared map of projects, clients, packages and people. Each fact is dated and sourced, so newer first-hand info wins and older info becomes history.',
+ bens:[['Every','call feeds the whole team'],['Always','current, dated and sourced'],['Zero','effort to share intel']],
+ calls:[['One shared map','Projects, clients, packages and people, built by every call'],['Every desk linked','Each consultant gets what matters to their vertical'],['Always current','Newer first-hand info wins, older becomes history']],
+ show:c=>{const P=[[380,300,'Orion Phase 2','60MW · Didcot',1],[380,120,'Halberd','Main contractor'],[580,300,'Winthrop M&E','Electrical + mech'],[380,480,'Groundline','Civils · manager?'],[180,300,'CxA package','Not yet awarded']];
+  const T=[[660,110,'SP','Sam','Electrical','#2563EB',2],[660,490,'BM','Ben','Mechanical','#0891B2',2],[100,490,'JM','Jess','Civils','#6D28D9',3],[100,110,'PS','Priya','CxA','#157347',4],[380,30,'DW','Dan','Director','#1E3A8A',1]];
+  return `<div class="card rel" style="flex:1;padding:18px">${co(1,c)}<div class="row" style="justify-content:space-between"><div class="k">THE TEAM’S SHARED MAP</div><span class="pill n">+ 37 other live projects</span></div>
+  <div style="position:relative;width:646px;height:510px;margin:10px auto 0"><div style="position:absolute;left:0;top:0;width:760px;height:600px;transform:scale(.85);transform-origin:0 0">
+   <svg width="760" height="600" style="position:absolute;inset:0" fill="none">
+    ${P.slice(1).map(p=>`<line x1="380" y1="300" x2="${p[0]}" y2="${p[1]}" stroke="${c}" stroke-width="3" opacity=".5"/>`).join('')}
+    ${T.map(t=>`<line x1="${t[0]}" y1="${t[1]}" x2="${P[t[6]][0]}" y2="${P[t[6]][1]}" stroke="${t[5]}" stroke-width="2" stroke-dasharray="6 6"/>`).join('')}
+   </svg>
+   ${P.map((p,i)=>`<div style="position:absolute;left:${p[0]-(i?78:100)}px;top:${p[1]-(i?30:44)}px;width:${i?156:200}px;text-align:center;border-radius:16px;padding:${i?'10px':'16px'};background:${i?'#FFF7ED':c};color:${i?'#7C2D12':'#fff'};border:${i?'2px solid #FDBA74':'0'};box-shadow:0 8px 22px rgba(15,23,42,.1)"><b style="font-size:${i?15:19}px">${p[2]}</b><div style="font-size:12.5px;opacity:.85">${p[3]}</div></div>`).join('')}
+   ${T.map((t,i)=>`<div class="rel" style="position:absolute;left:${t[0]-60}px;top:${t[1]-24}px;width:120px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:5px 12px 5px 5px;box-shadow:0 6px 18px rgba(15,23,42,.12)">${i==0?co(2,c,'top:-18px;left:-18px'):''}${av(t[2],t[5])}<div><b style="font-size:13.5px">${t[3]}</b><div class="mut" style="font-size:11.5px">${t[4]}</div></div></div>`).join('')}
+  </div></div></div>
+  <div class="card rel" style="width:300px;flex:none">${co(3,c)}<div class="k">STAYING CURRENT</div><div style="font-size:18px;font-weight:800;margin:8px 0 14px">Who runs the M&amp;E package?</div>
+   ${[['Tom Reid','Current','Said by a site manager on the job, 2 Dec','g'],['John Hart','History','Said by a candidate who left in 2025','n']].map(r=>`<div style="border:1px solid #E3E6EA;border-radius:12px;padding:14px;margin-bottom:10px"><div class="row" style="justify-content:space-between"><b style="font-size:16px">${r[0]}</b><span class="pill ${r[3]}">${r[1]}</span></div><div class="mut" style="font-size:13.5px;margin-top:4px">${r[2]}</div></div>`).join('')}
+   <div style="font-size:14.5px;line-height:1.5;margin-top:10px">Every fact keeps <b>who said it and when</b>. Newer, first-hand info wins. Older info is kept as history, never lost. Clashes go to the owner to confirm.</div></div>`;}},
+
+{name:'Market intel + lists',short:'Intel + lists',c:'#0891B2',title:'BD lists built while you sleep.',
+ problem:'BD lists are built by hand from LinkedIn, Google and the trade press.',
+ cost:'1 hr+',costS:'a day researching instead of calling',
+ fix:'Overnight it watches public sources in your sectors, then finds the decision makers behind each signal with verified contact details, checked against your CRM.',
+ bens:[['Fresh','leads every morning'],['Why now','attached to every contact'],['Hours','of research handed back']],
+ calls:[['Public sources, every night','Planning, contract awards, tenders, trade press, job boards'],['Filtered, then people found','Your sectors and regions only, then the decision makers'],['Checked, then into lists','De-duped against your CRM, straight into tomorrow’s calls']],
+ show:c=>`<div style="flex:1;display:flex;flex-direction:column;gap:18px;min-width:0">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+   ${[['SOURCES','Where the data comes from',['Planning portals','Contract awards + tenders','Trade press','Job boards (hiring)','Companies House']],['FILTER','Only what matters to you',['Your sectors','Your regions','Your clients + targets','42 signals → 9 relevant']],['FIND PEOPLE','The decision makers',['Data providers','Package + project managers','Hiring managers']],['CHECK','Before anything is added',['Verified email + mobile','Already in your CRM?','Already looked up?','Opt-out list']]].map((col,i)=>`<div class="card rel" style="padding:20px">${i==0?co(1,c):i==1?co(2,c):''}<div style="font-size:13px;font-weight:800;color:${c}">${i+1} · ${col[0]}</div><div style="font-size:15px;font-weight:700;margin:6px 0 10px">${col[1]}</div>${col[2].map(t=>`<div style="font-size:14px;padding:6px 10px;border-radius:8px;background:#F1F5F9;margin-top:6px">${t}</div>`).join('')}</div>`).join('')}
+  </div>
+  <div class="card rel">${co(3,c)}<div class="row" style="justify-content:space-between"><div class="k">INTO TOMORROW’S BD LISTS</div><div class="row" style="gap:26px">${[['142','new contacts this week'],['61','verified mobiles']].map(s=>`<div class="row" style="gap:8px"><b style="font-size:26px;color:${c}">${s[0]}</b><span class="mut" style="font-size:13.5px">${s[1]}</span></div>`).join('')}</div></div>
+  <table class="mt" style="margin-top:6px"><tr><th>Contact</th><th>Signal</th><th>Source</th><th>Goes to</th></tr>
+  ${[['Hannah Price · Halberd','Won Orion Phase 2','Trade press','Sam · Electrical'],['Owen Fraser · Groundline','6 site roles in 10 days','Job boards','Jess · Civils'],['Neil Ashby · Coldstream','42MW site approved','Planning portal','Ben · Mechanical']].map(l=>`<tr><td><b>${l[0]}</b></td><td><span class="pill n">${l[1]}</span></td><td class="mut">${l[2]}</td><td>${l[3]}</td></tr>`).join('')}</table></div>
+ </div>`},
+
+{name:'Morning call list',short:'7:30 list',c:'#4F46E5',title:'Nobody starts the day without a plan.',
+ problem:'After a busy day there’s no plan for tomorrow. Mornings start slow and meetings eat the call time.',
+ cost:'Slumps',costS:'compound: no list, no BD, fewer jobs',
+ fix:'At 7:30 every consultant gets a ranked call list, planned around their Outlook calendar, so the day actually fits. Anyone not reached yesterday carries over.',
+ bens:[['0','empty mornings'],['25 min','back per consultant, every day'],['A day','that fits around meetings']],
+ calls:[['Ranked by priority','BD first, then follow-ups, then candidates'],['Why now + what to say','An opening line for every call'],['Planned around your diary','Call blocks fit between meetings']],
+ show:c=>`<div class="win" style="flex:1">${outlook(`${from('Sam, your day · 24 calls ready','Thursday 07:30','Sam Patel')}
+  ${[['BD','Gareth Lloyd · Winthrop M&E','Starting Orion Phase 2 in April','“I hear you’re building the team for Orion…”',c],['BD','Hannah Price · Halberd','Won Orion this week','“Congratulations on Orion. Who’s running M&E?”',c],['Follow-up','Daniel Kowalski','Frankfurt spec promised for Friday','Send spec, check interest','#157347'],['Carried over','Owen Fraser · Groundline','Not reached yesterday','Mobile now found','#EA580C']].map((x,i)=>`<div class="act" style="align-items:flex-start">${i==0?co(1,c):''}<span class="pill" style="background:${x[4]}1A;color:${x[4]};width:110px;justify-content:center">${x[0]}</span><div class="tx"><b>${x[1]}</b><small>Why: ${x[2]}</small><div class="rel" style="font-size:14.5px;margin-top:4px;color:#0F172A">${i==0?co(2,c,'left:-44px;top:-6px'):''}${x[3]}</div></div></div>`).join('')}
+  <div class="mut" style="font-size:14px;margin-top:12px">+ 20 more, ranked by priority</div>`)}</div>
+ <div class="card rel" style="width:300px;flex:none;align-self:stretch;padding:20px">${co(3,c)}<div class="k">YOUR DAY · OUTLOOK</div>
+  <div style="position:relative;margin-top:12px">${[['8:30','Approve last night’s actions',.5,'#E2E8F0','#334155'],['9:00','BD block · 8 calls',1.5,'#EEF2FF',c],['10:30','Client meeting · Halberd',1,'#0F6CBD','#fff'],['11:30','Follow-ups · 6 calls',1,'#EEF2FF',c],['12:30','Lunch',.75,'#F1F5F9','#64748B'],['13:15','Interview · Daniel K',1,'#0F6CBD','#fff'],['14:15','Candidates · 7 calls',1.5,'#EEF2FF',c],['15:45','Approve actions',.5,'#E2E8F0','#334155']].map(b=>`<div class="row" style="align-items:stretch;gap:10px;margin-bottom:6px"><span class="mut" style="width:40px;font-size:12.5px;padding-top:4px">${b[0]}</span><div style="flex:1;height:${b[2]*58}px;border-radius:10px;background:${b[3]};color:${b[4]};padding:6px 10px;font-size:13.5px;font-weight:700">${b[1]}</div></div>`).join('')}</div>
+  <div class="mut" style="font-size:12.5px;margin-top:6px"><b style="color:#0F6CBD">Blue</b> = meetings already in your diary. <b style="color:#4F46E5">Lilac</b> = call blocks added around them</div></div>`},
+
+{name:'Director view',short:'Director',c:'#1E3A8A',title:'Spot a slump on Tuesday, not Friday.',
+ problem:'Directors find out someone’s struggling at the end of the week, or the month.',
+ cost:'Too late',costS:'to coach. Momentum is already lost',
+ fix:'One email at 8am: activity against target, CRM data quality per consultant, and who’s slipping, with a suggested action.',
+ bens:[['Daily','view of the whole team'],['97%','complete CRM records (from 61%)'],['Early','coaching, before slumps set in']],
+ calls:[['Activity vs target','Every consultant, every morning'],['Data quality','See whose records are complete'],['Who’s slipping','Flagged with a suggested action']],
+ show:c=>`<div class="win" style="flex:1">${outlook(`${from('Team yesterday · 1 to watch','08:00','Directors')}
+  <div class="rel" style="margin-top:14px">${co(1,c)}<table class="mt"><tr><th>Consultant</th><th>Calls / target</th><th>BD calls</th><th class="rel">CRM quality</th></tr>
+  ${[['Sam Patel',62,14,98],['Jess Morgan',55,11,97],['Priya Shah',58,9,99],['Chris Hale',38,4,96]].map((t,i)=>`<tr style="${i==3?'background:#FFFBF2':''}"><td><b>${t[0]}</b></td><td><div class="row"><span style="width:52px">${t[1]}/60</span><div class="bar" style="width:140px"><i style="width:${Math.min(100,t[1]/60*100)}%;background:${t[1]<45?'#EA580C':'#157347'}"></i></div></div></td><td>${t[2]}</td><td class="ok rel">${i==0?co(2,c,'left:-44px;top:-6px'):''}${t[3]}%</td></tr>`).join('')}</table></div>
+  <div class="act rel" style="background:#FFFBF2;border-color:#F2D29B;margin-top:18px">${co(3,c)}<div class="tx"><b>Chris is slipping</b><small>Calls down 3 days running, 2 follow-ups missed. Suggest pairing on BD today. His list has been topped up.</small></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px"><div style="border:1px solid #E3E6EA;border-radius:14px;padding:20px 22px"><div class="k">TIME SAVED THIS WEEK</div><div class="big" style="font-size:46px;color:${c};margin-top:8px">146 hrs</div><div class="mut" style="font-size:14px">across 14 consultants (estimate)</div></div><div style="border:1px solid #E3E6EA;border-radius:14px;padding:20px 22px"><div class="k">CRM RECORDS COMPLETE</div><div class="big" style="font-size:46px;margin-top:8px"><span style="color:#B42318">61%</span> <span style="color:#CBD5E1">→</span> <span style="color:#157347">97%</span></div><div class="mut" style="font-size:14px">before vs after</div></div></div>`)}</div>`}
+];
+
+// ---------- Slides ----------
+const SEC=['Start','The problem','How it works',...F.map(f=>f.short),'Under the hood','Your stack'];
+const S=[];
+S.push({s:0,h:()=>`<div style="position:absolute;inset:0;background:radial-gradient(900px 600px at 88% 30%,#E0E9FF 0,transparent 60%),radial-gradient(700px 500px at 0% 100%,#EFE7FF 0,transparent 60%)"></div>
+ <div class="a" style="position:absolute;left:96px;top:190px;width:760px">
+  <div class="k" style="color:#2563EB;font-size:15px">For recruitment agencies</div>
+  <h1 style="font-size:76px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:18px 0 26px">Every call makes the whole team smarter.</h1>
+  <p style="font-size:26px;color:#475569;line-height:1.4">Your consultants make the calls.<br>The system does everything after.</p>
+  <div class="row" style="gap:12px;margin-top:40px"><span class="pill" style="font-size:15px;padding:8px 14px">Shown for a data centre recruiter</span><span class="pill g" style="font-size:15px;padding:8px 14px">Built for any sector</span></div>
+ </div>
+ <div class="a" style="position:absolute;left:930px;top:170px;width:580px;height:620px;animation-delay:.2s">
+  <svg style="position:absolute;inset:0" width="580" height="620" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 6">${[[290,70],[520,200],[520,430],[290,560],[60,430],[60,200]].map(p=>`<line x1="290" y1="310" x2="${p[0]}" y2="${p[1]}"/>`).join('')}</svg>
+  <div style="position:absolute;left:200px;top:220px;width:180px;height:180px;border-radius:50%;background:#0F172A;color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,.3)"><div><div style="width:44px;height:44px;margin:0 auto 6px">${svg(IC.phone,'#fff')}</div><b style="font-size:22px">1 call</b></div></div>
+  ${[[290,70,'CRM updated','#2563EB'],[520,200,'BD lead found','#7C3AED'],[520,430,'Job matched','#DB2777'],[290,560,'Tomorrow’s list','#4F46E5'],[60,430,'Team alerted','#EA580C'],[60,200,'Director informed','#1E3A8A']].map(p=>`<div style="position:absolute;left:${p[0]-85}px;top:${p[1]-26}px;width:170px;height:52px;border-radius:99px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.12);display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:700;font-size:15px"><span style="width:12px;height:12px;border-radius:50%;background:${p[3]}"></span>${p[2]}</div>`).join('')}
+ </div>`});
+S.push({s:1,h:()=>`<div class="hd"><span class="tag" style="background:#B42318"><i>!</i>The problem</span></div>
+ <div class="ttl a">Your consultants spend half the day not selling.</div>
+ <div class="body">
+  <div class="card a" style="animation-delay:.15s"><div class="row" style="justify-content:space-between"><div class="k">A TYPICAL 8-HOUR DAY</div><div class="mut" style="font-size:14px">Estimate</div></div>
+   <div style="display:flex;height:110px;border-radius:14px;overflow:hidden;margin-top:16px;font-weight:700;color:#fff;font-size:17px">
+    ${[[3.25,'#2563EB','Calls & meetings'],[1.5,'#B42318','Logging'],[1.25,'#DC2626','Research & lists'],[1.25,'#EF4444','CVs & chasing'],[.75,'#94A3B8','Other']].map(x=>`<div style="flex:${x[0]};background:${x[1]};display:flex;flex-direction:column;justify-content:center;padding:0 16px;white-space:nowrap;overflow:hidden"><span>${x[2]}</span><span style="font-weight:500;font-size:14px;opacity:.85">${x[0]}h</span></div>`).join('')}
+   </div>
+   <div class="row" style="margin-top:14px;gap:32px;font-size:16px"><span><b style="color:#2563EB">3¼ hrs</b> selling</span><span><b style="color:#B42318">4 hrs</b> on admin, research and paperwork</span></div></div>
+  <div class="card a" style="margin-top:24px;animation-delay:.3s"><div class="k" style="margin-bottom:18px">HOW ONE BUSY DAY BECOMES A SLOW WEEK</div>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px">${['Notes not logged','No list tomorrow','No BD calls','Fewer jobs on','The slump compounds'].map((t,i)=>`<div style="border-radius:14px;padding:26px 22px;min-height:150px;background:${i==4?'#B42318':'#FDECEC'};color:${i==4?'#fff':'#7F1D1D'}"><div style="font-size:30px;font-weight:800;opacity:.5">${i+1}</div><div style="font-size:18px;font-weight:700;margin-top:4px">${t}</div></div>`).join('')}</div></div>
+  <div class="row a" style="gap:14px;margin-top:24px;animation-delay:.45s;flex-wrap:wrap">${['Referrals never chased','Good info lost in heads','Intel stuck on one desk','Patchy CRM data','Market intel wasted'].map(t=>`<span style="background:#fff;border-radius:99px;padding:12px 20px;font-size:16px;font-weight:600;box-shadow:0 6px 18px rgba(15,23,42,.06)"><span style="color:#B42318">✕</span> ${t}</span>`).join('')}</div>
+ </div>`});
+S.push({s:2,h:()=>`<div class="hd"><span class="tag" style="background:#157347"><i>✓</i>How it works</span></div>
+ <div class="ttl a">One loop, running behind every call.</div>
+ <div class="body">
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px">
+   ${[['Your consultant makes the call','The human part stays human','#0F172A'],['The system listens and logs it','Note, fields and stats in seconds','#2563EB'],['Actions are prepared','One tap to approve each','#0E9F6E'],['Intel goes to the right desk','Leads, projects, referrals','#EA580C'],['Tomorrow’s list is ready','By 7:30, for every consultant','#4F46E5']].map((x,i)=>`<div class="card a" style="animation-delay:${.15+i*.12}s;padding:30px 26px;min-height:420px"><div style="width:56px;height:56px;border-radius:16px;background:${x[2]};color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800">${i+1}</div><div style="font-size:27px;font-weight:800;letter-spacing:-.01em;margin-top:30px;line-height:1.2">${x[0]}</div><div style="font-size:18px;color:#64748B;margin-top:10px">${x[1]}</div></div>`).join('')}
+  </div>
+  <div class="card a" style="margin-top:26px;animation-delay:.8s;display:flex;align-items:center;gap:30px;padding:26px 32px"><div style="font-size:24px;font-weight:800">Calls, relationships and judgement stay human.</div><div style="font-size:18px;color:#475569">Everything after the call is handled. Nothing is sent without a person’s OK.</div></div>
+  <div class="mut a" style="margin-top:20px;font-size:16px;animation-delay:1s">Next: the ${F.length} parts of the system, one at a time. Pick the ones you want at the end.</div>
+ </div>`});
+F.forEach((f,i)=>{
+ const hd=b=>`<div class="hd"><span class="tag" style="background:${f.c}"><i>${i+1}</i>${f.name}</span><div class="beat"><span class="${b==0?'on':''}">Why it matters</span><span class="${b==1?'on':''}">See it working</span></div></div>`;
+ S.push({s:3+i,h:()=>hd(0)+`<div class="ttl a">${f.title}</div><div class="body">
+  <div class="pcf">
+   <div class="card a" style="animation-delay:.15s"><div class="ico" style="background:#FDECEC">${svg(IC.warn,'#B42318')}</div><div class="k" style="color:#B42318">THE PROBLEM</div><p>${f.problem}</p></div>
+   <div class="arr a" style="animation-delay:.25s">→</div>
+   <div class="card a" style="animation-delay:.35s"><div class="ico" style="background:#FFF3DC">${svg(IC.clock,'#9A5B00')}</div><div class="k" style="color:#9A5B00">WHAT IT COSTS</div><div class="big" style="color:#B42318;margin-top:14px">${f.cost}</div><p style="font-size:19px;color:#475569;margin-top:10px">${f.costS}</p></div>
+   <div class="arr a" style="animation-delay:.45s">→</div>
+   <div class="card a" style="animation-delay:.55s;box-shadow:0 0 0 3px ${f.c},0 16px 44px rgba(15,23,42,.12)"><div class="ico" style="background:${f.c}">${svg(IC.fix,'#fff')}</div><div class="k" style="color:${f.c}">THE FIX</div><p>${f.fix}</p></div>
+  </div>
+  <div class="ben">${f.bens.map((b,j)=>`<div class="card a" style="animation-delay:${.75+j*.12}s"><b style="color:${f.c}">${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
+ </div><div class="hint">Next: <b>see it working →</b></div>`});
+ S.push({s:3+i,h:()=>hd(1)+`<div class="show"><div class="mock a">${f.show(f.c)}</div>
+  <div class="rail"><div class="st a">${f.title}</div>${f.calls.map((x,j)=>`<div class="cl a" style="animation-delay:${.5+(j+1)*.35}s"><span class="n" style="background:${f.c}">${j+1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}
+  <div class="a" style="margin-top:auto;border-radius:16px;padding:18px 20px;background:${f.c};color:#fff;animation-delay:1.8s"><div style="font-size:13px;font-weight:700;opacity:.8">WHAT YOU GET</div><div style="font-size:19px;font-weight:700;margin-top:4px">${f.bens[0][0]} ${f.bens[0][1]}</div></div></div></div>`});
+});
+S.push({s:3+F.length,h:()=>`<div class="hd"><span class="tag" style="background:#0F172A"><i>⚙</i>Under the hood</span></div>
+ <div class="ttl a">You never need to touch it.</div>
+ <div class="body" style="display:flex;gap:26px">
+  <div class="win a" style="flex:1;animation-delay:.15s"><div style="height:42px;background:#F7F7F9;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:13.5px;color:#555;flex:none"><b style="color:#EA4B71">n8n</b><span>Northbridge · Desk autopilot</span><span class="pill g" style="margin-left:auto">● Active</span></div>
+   <div style="flex:1;position:relative;background-color:#FAFAFB;background-image:radial-gradient(#DADDE2 1px,transparent 1px);background-size:20px 20px">
+   <svg style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#B5BCC6" stroke-width="2"><path d="M190 125H230M380 125H420M570 125H610M760 125C780 125 780 65 800 65M760 125C780 125 780 215 800 215M190 375H420M570 375H610M760 375H800M495 180V320"/></svg>
+   ${[[40,70,'Call ends','Your phone system','#2563EB'],[230,70,'Transcribe','UK + EU accents','#7C3AED'],[420,70,'AI reads','Facts, names, intel','#EA580C'],[610,70,'Rules check','De-dupe, mobile only','#0F172A'],[800,10,'Write to CRM','Notes, fields, stats','#F26B21'],[800,160,'Enrich','Provider waterfall','#157347'],[40,320,'Overnight','Intel + lists','#64748B'],[420,320,'Project maps','Route to desks','#EA580C'],[610,320,'Digests','7:30 to 5:15','#0F6CBD'],[800,320,'Director view','8am daily','#1E3A8A']].map(n=>`<div class="node" style="left:${n[0]}px;top:${n[1]}px"><i style="background:${n[4]}"></i>${n[2]}<small>${n[3]}</small></div>`).join('')}
+   <div style="position:absolute;left:40px;right:40px;bottom:26px;font-size:16px;color:#334155"><b>AI reads and drafts. Rules decide what gets written and sent.</b> So your CRM stays clean and every step can be explained.</div></div></div>
+  <div style="width:400px;display:flex;flex-direction:column;gap:20px">
+   <div class="card a" style="animation-delay:.3s">${['No tech experience needed','Built around your desks, CRM and rules','Runs on your own accounts. You own it all','We look after it and improve it monthly'].map(t=>`<div class="row" style="padding:10px 0;font-size:17px;font-weight:600;border-top:1px solid #EEF0F2"><span class="ok" style="font-size:20px">✓</span>${t}</div>`).join('')}</div>
+   <div class="card a" style="animation-delay:.45s"><div class="k" style="margin-bottom:12px">WORKS WITH YOUR CRM</div>${['Bullhorn','Vincere','JobAdder','Mercury','Salesforce','+ others'].map(c=>`<span class="chip">${c}</span>`).join('')}<div class="k" style="margin:6px 0 12px">AND YOUR PHONES</div>${['Ringover','Aircall','8x8','Teams'].map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+  </div></div>`});
+
+const MODS=[...F.map((f,i)=>[f.name,f.c,[45,15,20,10,10,10,25,0][i],[1,1,1,1,1,0,1,1][i],f.bens[0][0]+' '+f.bens[0][1]]),['Voice desk assistant','#CA8A04',15,0,'Format CVs and draft emails by voice'],['LinkedIn posts in your voice','#CA8A04',5,0,'2 or 3 drafts a week to edit and post']];
+let TEAM=14;
+S.push({s:4+F.length,h:()=>`<div class="hd"><span class="tag" style="background:#2563EB"><i>★</i>Your stack</span></div>
+ <div class="ttl a">Build your stack.</div>
+ <div class="body" style="display:flex;gap:26px">
+  <div class="card a" style="flex:1;animation-delay:.15s"><div class="row" style="justify-content:space-between;margin-bottom:16px"><div class="k">TICK THE PARTS YOU WANT</div><div class="mut" style="font-size:14px">Minutes back per consultant, per day</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${MODS.map((m,i)=>`<div class="mod ${m[3]?'on':''}" data-i="${i}" style="--c:${m[1]}"><span class="cbx">✓</span><div class="tx">${m[0]}${i>=F.length?' <span class="pill a" style="font-size:11px;padding:2px 8px">Add-on</span>':''}<div style="font-weight:500;font-size:14px;color:#64748B;margin-top:2px">${m[4]}</div></div><span class="m">${m[2]?'+'+m[2]+' min':'Directors'}</span></div>`).join('')}</div>
+   <div style="font-size:16px;color:#475569;margin-top:20px">Shown for data centres. <b style="color:#0F172A">Built for any sector:</b> every part is tailored to your desks, your niche and your CRM.</div></div>
+  <div style="width:420px;display:flex;flex-direction:column;gap:20px">
+   <div class="card a" style="background:#0F172A;color:#fff;animation-delay:.3s"><div class="k" style="color:#94A3B8">YOUR TEAM</div>
+    <div class="row" style="margin:12px 0 4px"><input id="team" aria-label="Team size" type="range" min="3" max="50" value="${TEAM}" style="flex:1;accent-color:#60A5FA"><b style="font-size:26px;width:44px;text-align:right" id="tm"></b></div><div style="font-size:14px;color:#94A3B8">consultants</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px">${[['perday','Each consultant','a day'],['wk','Your team','a week'],['mo','Your team','a month'],['fte','That’s like','extra consultants']].map(x=>`<div><div style="font-size:13.5px;color:#93C5FD">${x[1]}</div><div style="font-size:38px;font-weight:800;letter-spacing:-.03em" id="${x[0]}"></div><div style="font-size:13px;color:#94A3B8">${x[2]}</div></div>`).join('')}</div></div>
+   <div class="card a" style="animation-delay:.45s"><div style="font-size:17px;line-height:1.5"><b>Plus what hours can’t measure:</b> a CRM that’s right every time, no referral left unchased, and intel shared across every desk.</div>
+    <a href="https://cal.com/nightscale/ai-audit" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:18px;background:#0E1A3D;color:#fff;border-radius:12px;padding:16px;font-weight:700;text-decoration:none;font-size:16px">Book a 20-minute call →</a></div>
+  </div></div>`,after:()=>{
+  const tot=()=>MODS.reduce((s,m)=>s+(m[3]?m[2]:0),0),$=i=>document.getElementById(i);
+  const draw=()=>{const per=tot(),wk=Math.round(per*5/60*TEAM);$('perday').textContent=(Math.round(per/6)/10)+' hrs';$('wk').textContent=wk.toLocaleString('en-GB')+' hrs';$('mo').textContent=Math.round(wk*4.33).toLocaleString('en-GB')+' hrs';$('fte').textContent=(wk/37.5).toFixed(1);$('tm').textContent=TEAM;};
+  R.querySelectorAll('.mod').forEach(el=>el.onclick=()=>{const m=MODS[+el.dataset.i];m[3]=m[3]?0:1;el.classList.toggle('on',!!m[3]);draw();});
+  const t=$('team');t.oninput=()=>{TEAM=+t.value;draw();};t.onkeydown=e=>e.stopPropagation();draw();}});
+
+let cur=0;const N=S.length;
+const frame=document.getElementById('frame'),holder=document.getElementById('holder'),vp=document.getElementById('vp');
+function fit(){const w=vp.clientWidth-24,h=vp.clientHeight-12,k=Math.min(w/1600,h/1000);frame.style.transform='scale('+k+')';holder.style.width=1600*k+'px';holder.style.height=1000*k+'px';holder.style.marginLeft=-(1600*k)/2+'px';holder.style.marginTop=-(1000*k)/2+'px';}
+function go(n){cur=Math.max(0,Math.min(N-1,n));const sl=S[cur];R.innerHTML=sl.h();if(sl.after)sl.after();
+ document.getElementById('count').textContent=(cur+1)+' / '+N;
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1;
+ document.querySelectorAll('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===sl.s);b.textContent=i===sl.s?(i+1)+' · '+SEC[i]:String(i+1);});
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+document.getElementById('dots').innerHTML=SEC.map((l,i)=>`<button title="${l}">${i+1}</button>`).join('');
+document.querySelectorAll('#dots button').forEach((b,i)=>b.onclick=()=>go(S.findIndex(x=>x.s===i)));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+addEventListener('resize',fit);fit();go((+location.hash.slice(1)||1)-1);
+}
+</script></body></html>

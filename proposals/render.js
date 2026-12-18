@@ -6,7 +6,7 @@
   const money = v => '£' + num(v).toLocaleString('en-GB', { minimumFractionDigits: num(v) % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const fmtDate = d => { const x = d ? new Date(d) : new Date(); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const fmtDateTime = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }); };
-  const PILLARS = ['#2563EB', '#6366F1', '#8B5CF6'];
+  const PILLARS = ['#0891b2', '#6366F1', '#4f46e5'];
 
   const DEFAULT_TERMS = [
     'Payment. 50% of the build fee is due on signing and work starts once it is paid. The remaining 50% is due when the build is complete, meaning the scope above has been delivered and handed over.',
@@ -44,7 +44,7 @@
     return `
 <article class="pdoc">
   <header class="pd-head">
-    <div class="pd-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nightscale</div>
+    <div class="pd-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 11.5 6 7l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ns-w">night<span class="ns-sc">scale</span><span class="ns-st">.</span></span></div>
     <div class="pd-kick">Proposal for ${esc(doc.company || 'Client')}</div>
     ${t('h1', 'title', doc.title || 'Your new system', ed)}
     <div class="pd-meta"><span>Prepared for <b>${esc(doc.contact || '')}</b></span><span>${fmtDate(doc.date)}</span><span>Valid until ${fmtDate(valid)}</span></div>
