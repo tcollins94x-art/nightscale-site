@@ -42,8 +42,8 @@ if(chat){const C=[["in","Hi, do you have any availability for a valuation next w
  const msg=c=>c[0]=='sys'?'<div class="m sys">✓ '+c[1]+'</div>':'<div class="m '+c[0]+'">'+c[1]+'<small>'+c[2]+'</small></div>';
  if(RM){chat.innerHTML=C.filter(c=>c[0]!='t').map(msg).join('');beat(2)}
  else{let on=false;play=async()=>{if(on)return;on=true;for(;;){chat.innerHTML='';for(const c of C){beat(c[3]);
-  if(c[0]=='t'){chat.insertAdjacentHTML('beforeend','<div class="typing"><i></i><i></i><i></i></div>');await sl(1100);chat.lastChild.remove();continue}
-  chat.insertAdjacentHTML('beforeend',msg(c));await sl(c[0]=='sys'?4500:1500)}}}}}
+  if(c[0]=='t'){chat.insertAdjacentHTML('beforeend','<div class="typing"><i></i><i></i><i></i></div>');await sl(650);chat.lastChild.remove();continue}
+  chat.insertAdjacentHTML('beforeend',msg(c));await sl(c[0]=="sys"?3800:950)}}}}}
 
 /* count-up numbers */
 const count=n=>{if(RM)return;const v=+n.dataset.v,pre=n.dataset.pre||'',suf=n.dataset.suf||'',t0=performance.now();
