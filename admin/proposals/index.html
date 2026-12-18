@@ -289,7 +289,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     if (miss.length) { toast('Add ' + miss.join(', ') + ' first', true); return false; }
     return true;
   }
-  async function save(quiet) {
+  // One save at a time: a second click waits for the first, so a new proposal never gets two rows.
+  let saving = null;
+  function save(quiet) { if (!saving) saving = doSave(quiet).finally(() => { saving = null; }); return saving; }
+  async function doSave(quiet) {
     if (cur.locked) return true;
     if (!validate(false)) return false;
     $('#saveBtn').disabled = true;
@@ -303,7 +306,15 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     } catch (e) { toast(e.message, true); return false; } finally { $('#saveBtn').disabled = false; }
   }
   $('#saveBtn').onclick = () => save();
-  $('#previewBtn').onclick = async () => { if (dirty || !cur.id) { if (!(await save(true))) return; } window.open('/p/?id=' + cur.id + '&preview=1', '_blank'); };
+  $('#previewBtn').onclick = async () => {
+    // Open the tab straight away (browsers block tabs opened after a wait), then point it at the preview once saved.
+    const win = window.open('', '_blank');
+    if (win) win.document.write('<p style="font:16px system-ui;padding:24px">Saving and opening the preview…</p>');
+    if (saving) await saving;
+    if (dirty || !cur.id) { if (!(await save(true))) { if (win) win.close(); return; } }
+    const url = '/p/?id=' + cur.id + '&preview=1';
+    if (win) win.location.href = url; else location.href = url;
+  };
 
   // ---------- AI draft ----------
   $('#aiBtn').onclick = async () => {
