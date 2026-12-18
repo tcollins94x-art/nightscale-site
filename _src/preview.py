@@ -4,7 +4,7 @@ import re,os,shutil
 R=__import__('pathlib').Path(__file__).resolve().parent.parent.as_posix();import sys
 O=sys.argv[1] if len(sys.argv)>1 else '/tmp/ns-preview'
 shutil.rmtree(O,ignore_errors=True)
-pages={'':'index.html','services/':'services/index.html','portfolio/':'portfolio/index.html','book/':'book/index.html'}
+pages={'':'index.html','services/':'services/index.html','portfolio/':'portfolio/index.html','book/':'book/index.html','lead-generation/':'lead-generation/index.html','crm-automation/':'crm-automation/index.html','ai-automation/':'ai-automation/index.html','ai-agents/':'ai-agents/index.html','privacy/':'privacy/index.html'}
 for path,f in pages.items():
     s=open(f'{R}/{f}').read();pre='../'*path.count('/')
     def link(m):
@@ -15,7 +15,7 @@ for path,f in pages.items():
         return m.group(0)
     s=re.sub(r'(href|src)="(/[^"]*)"',link,s)
     s=s.replace(',viewport-fit=cover','')
-    if path=='':s=s.replace('</title>','</title>\n<meta name="claude:search" content="Preview of the new Nightscale website: home, services, portfolio and booking pages in a light aqua and indigo design, with sales and admin pillars, timelines, built systems and a contact page.">',1)
+    if path=='':s=s.replace('</title>','</title>\n<meta name="claude:search" content="Preview of the new Nightscale website: home, services, portfolio, booking, topic and privacy pages in a light aqua and indigo design, with sales and admin pillars, timelines, built systems and a contact page.">',1)
     s=s.replace('<div class="calbox rv" id="cal-inline"><p class="fallback">','<div class="calbox rv" id="cal-inline"><p class="fallback">Preview only: the live calendar can\'t load in this preview window. ').replace('<div class="calbox" id="cal-inline"><p class="fallback">','<div class="calbox" id="cal-inline"><p class="fallback">Preview only: the live calendar can\'t load in this preview window. ')
     s=re.sub(r'<script>\s*\(function\(C,A,L\).*?</script>','',s,flags=re.S)
     os.makedirs(os.path.dirname(f'{O}/{f}') or O,exist_ok=True);open(f'{O}/{f}','w').write(s)

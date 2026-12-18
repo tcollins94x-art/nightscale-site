@@ -13,6 +13,10 @@ ROOT = SRC.parent
 SITE = "https://nightscale.co.uk"
 LAYOUT = (SRC / "layout.html").read_text()
 
+# Fill these in when ready, then rebuild. Empty = left out of every page.
+LINKEDIN = ""   # e.g. "https://www.linkedin.com/in/..." -> footer link
+CF_TOKEN = ""   # Cloudflare Web Analytics site token -> cookieless analytics beacon
+
 NAV = [("services", "/services/", "Services"), ("portfolio", "/portfolio/", "Our work"),
        ("how", "/#how", "How it works"), ("about", "/#about", "About")]
 
@@ -33,6 +37,9 @@ def build(page):
         "url": SITE + path,
         "nav": nav_links(meta.get("nav", "")),
         "body": body.strip(),
+        "linkedin": f'<li><a href="{LINKEDIN}" rel="noopener">LinkedIn</a></li>' if LINKEDIN else "",
+        "analytics": (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                      f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else "",
     }.items():
         out = out.replace("{{" + k + "}}", v)
     dest = ROOT / path.strip("/") / "index.html"
