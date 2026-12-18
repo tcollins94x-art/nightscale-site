@@ -4,7 +4,7 @@ import re,os,shutil
 R=__import__('pathlib').Path(__file__).resolve().parent.parent.as_posix();import sys
 O=sys.argv[1] if len(sys.argv)>1 else '/tmp/ns-preview'
 shutil.rmtree(O,ignore_errors=True)
-pages={'':'index.html','services/':'services/index.html','portfolio/':'portfolio/index.html','book/':'book/index.html','lead-generation/':'lead-generation/index.html','crm-automation/':'crm-automation/index.html','ai-automation/':'ai-automation/index.html','ai-agents/':'ai-agents/index.html','privacy/':'privacy/index.html','services-a/':'services-a/index.html','services-b/':'services-b/index.html','services-c/':'services-c/index.html'}
+pages={'':'index.html','services/':'services/index.html','portfolio/':'portfolio/index.html','book/':'book/index.html','lead-generation/':'lead-generation/index.html','crm-automation/':'crm-automation/index.html','ai-automation/':'ai-automation/index.html','ai-agents/':'ai-agents/index.html','privacy/':'privacy/index.html','services-v1/':'services-v1/index.html','services-v2/':'services-v2/index.html','services-v3/':'services-v3/index.html'}
 for path,f in pages.items():
     s=open(f'{R}/{f}').read();pre='../'*path.count('/')
     def link(m):
