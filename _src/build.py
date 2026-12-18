@@ -17,8 +17,7 @@ LAYOUT = (SRC / "layout.html").read_text()
 LINKEDIN = ""   # e.g. "https://www.linkedin.com/in/..." -> footer link
 CF_TOKEN = ""   # Cloudflare Web Analytics site token -> cookieless analytics beacon
 
-NAV = [("services", "/services/", "Services"), ("portfolio", "/portfolio/", "Our work"),
-       ("faq", "/#how", "FAQs"), ("about", "/#about", "About")]
+NAV = [("services", "/services/", "Services"), ("portfolio", "/portfolio/", "Our work")]
 
 
 def nav_links(cur):
