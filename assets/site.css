@@ -136,7 +136,7 @@ h1,h2,h3,h4{margin:0;letter-spacing:-.04em;font-weight:700}
 .bc{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),inset 0 0 0 1px var(--line)}
 .bc .shot{background:linear-gradient(135deg,var(--glowS),var(--glowA));padding:22px 22px 0}.bc.ad .shot{background:linear-gradient(135deg,var(--glowA),var(--glowS))}
-.bc .shot img{display:block;width:100%;height:auto;aspect-ratio:900/558;object-fit:cover;object-position:top left;border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(15,30,60,.12)}
+.bc .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/744;object-fit:cover;object-position:top left;border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(15,30,60,.12)}
 .bc .bt{padding:24px 28px 28px}.bc h3{font-size:26px;margin:6px 0}.bc p{margin:0;color:var(--mute)}
 .bc .go{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--sales)}.bc.ad .go{color:var(--admin)}
 .center{text-align:center;margin-top:36px}
