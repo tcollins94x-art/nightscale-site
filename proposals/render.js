@@ -96,6 +96,7 @@
     <p>By signing below, <b>${esc(doc.company || 'the client')}</b> agrees to the scope, timeline and investment above and to the terms below. Once you sign, you'll go straight to secure payment for the ${money(T.deposit)} deposit, and work begins.</p>
     <details class="pd-terms" ${opts.openTerms ? 'open' : ''}><summary>Terms</summary>${(doc.terms || DEFAULT_TERMS).split('\n').filter(Boolean).map(l => { const m = l.match(/^([^.]{2,40})\.\s(.*)$/); return m ? `<p><b>${esc(m[1])}.</b> ${esc(m[2])}</p>` : `<p>${esc(l)}</p>`; }).join('')}</details>
     <div id="signSlot"></div>
+    <p class="pd-small pd-mute">Nightscale is a trading name of Tom Collins (sole trader), Bartle House, 9 Oxford Court, Manchester M2 3WQ.</p>
   </div></section>
 </article>`;
   }
