@@ -375,3 +375,4 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
 }
 .it.ad .ic{background:#eef2ff;color:var(--admin)}
 .svc .more{margin-top:22px;font-size:15px;color:var(--mute)}.svc .more a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+@media(min-width:1001px){.bookg{align-items:stretch}.bookg .bl{display:flex;flex-direction:column}.bookg .bl .who{margin-top:auto}.bookg .bl .checks{margin-bottom:34px}}
