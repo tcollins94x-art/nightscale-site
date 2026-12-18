@@ -382,3 +382,10 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
  .b4 .bc .shot{padding:14px 14px 0}.b4 .bc .bt{padding:18px 20px 22px}.b4 .bc h3{font-size:18.5px;line-height:1.2;margin:6px 0 6px}.b4 .bc p{font-size:14.5px}.b4 .bc .k{font-size:12px}}
 @media(min-width:861px) and (max-width:1100px){.bgrid.b4{grid-template-columns:1fr 1fr}}
 .allw{display:inline-block;margin-top:28px;font-weight:700;color:var(--sales)}.allw:hover{text-decoration:underline}
+/* build thumbnails are self-framed images */
+.tb,.bc .shot,.pr .shot,.thumb{padding:0!important;background:none!important}
+.tb img,.bc .shot img,.pr .shot img,.thumb img{border-radius:14px!important;box-shadow:none!important;object-fit:cover;object-position:center!important}
+.pr .shot{padding:20px!important;align-items:center!important}.pr .shot img{height:auto!important;min-height:0!important}
+.bc .shot{padding:12px 12px 0!important}.pr .rs{font-weight:700;color:var(--sales);margin:0 0 10px}.pr.ad .rs{color:var(--admin)}
+/* FAQ heading holds mid-screen */
+@media(min-width:861px){.faq{align-items:start}.faq>div:first-child{position:sticky;top:calc(50vh - 60px)}}
