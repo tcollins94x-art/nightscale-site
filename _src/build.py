@@ -15,7 +15,7 @@ LAYOUT = (SRC / "layout.html").read_text()
 
 # Fill these in when ready, then rebuild. Empty = left out of every page.
 LINKEDIN = ""   # e.g. "https://www.linkedin.com/in/..." -> footer link
-CF_TOKEN = ""   # Cloudflare Web Analytics site token -> cookieless analytics beacon
+CF_TOKEN = "cfdb389b80ed4fa7adf677821bf3386d"   # Cloudflare Web Analytics site token -> cookieless analytics beacon
 
 NAV = [("services", "/services/", "Services"), ("portfolio", "/portfolio/", "Our work")]
 
