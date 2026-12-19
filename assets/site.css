@@ -402,3 +402,7 @@ a.bc:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(14,40,60,.1),i
 .calbox,.bookg .calbox{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-height:0!important;overflow:visible}
 .calbox .fallback{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}
 @media(min-width:1001px){.bookg,.cta .cg{align-items:center!important}.bookg .bl .who,.cta .cl .who{margin-top:28px!important}}
+/* Mobile: Cal opens as a pop-up instead of a long inline list */
+.calbox.calm{background:#fff!important;border-radius:var(--r)!important;box-shadow:0 20px 60px rgba(14,40,60,.08),inset 0 0 0 1px var(--line)!important;padding:28px 24px!important;display:flex;flex-direction:column;gap:6px;text-align:left}
+.calbox.calm b{font-size:20px}.calbox.calm span{color:var(--mute);font-size:15px;margin-bottom:14px}
+.calbox.calm .btn{align-self:stretch;justify-content:center;cursor:pointer;border:0}
