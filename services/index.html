@@ -142,10 +142,20 @@
 <div class="res3 rv"><div class="r"><small>Sales</small><b>Every lead answered and chased</b></div><div class="op">+</div><div class="r ad"><small>Admin</small><b>Every client handled without retyping</b></div><div class="op">=</div><div class="r out"><small>The result</small><b>Growth without hiring</b><p>Your team spends its time on clients, not chasing.</p></div></div>
 <div class="promise rv"><span>Built on the tools you already use</span><span>You own everything we build</span><span>A person approves anything important</span></div>
 </div></section>
-<section class="sec" style="padding-top:0;padding-bottom:140px"><div class="wrap"><div class="band rv">
- <div><h2>Not sure which you need?</h2><p>A free 30-minute call. We'll show you where the time and the leads are going.</p></div>
- <a class="btn" href="/book/">Talk to us</a>
+<section class="cta" id="book"><div class="wrap"><div class="cg">
+ <div class="cl"><h2 class="rv">Not sure which you need?</h2><p class="rv">A free 30-minute call. We'll show you where the time and the leads are going.</p>
+  <ul class="rv"><li>30 minutes on Google Meet</li><li>We map where time and leads are being lost</li><li>You leave with a written list of quick wins</li></ul></div>
+ <div class="calbox rv" id="cal-inline"><p class="fallback">Loading the calendar… If it doesn't appear, <a href="https://cal.com/nightscale/intro-call" style="text-decoration:underline">book on Cal.com</a>.</p></div>
 </div></div></section>
+<script>
+(function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
+Cal("init","intro-call",{origin:"https://cal.com"});
+var cb=document.getElementById("cal-inline");
+if(matchMedia("(min-width:1001px)").matches){cb.innerHTML="";
+Cal.ns["intro-call"]("inline",{elementOrSelector:"#cal-inline",calLink:"nightscale/intro-call",config:{layout:"month_view",theme:"light"}});
+}else{cb.classList.add("calm");cb.innerHTML='<b>Pick a time that suits you</b><span>30 minutes · Google Meet · free</span><button class="btn" type="button" data-cal-namespace="intro-call" data-cal-link="nightscale/intro-call" data-cal-config=\'{"layout":"month_view","theme":"light"}\'>See available times →</button>';}
+Cal.ns["intro-call"]("ui",{theme:"light",cssVarsPerTheme:{light:{"cal-brand":"#0b1214"}},hideEventTypeDetails:true,layout:"month_view"});
+</script>
 </main>
 
 <footer class="foot"><div class="wrap"><div class="fg">
