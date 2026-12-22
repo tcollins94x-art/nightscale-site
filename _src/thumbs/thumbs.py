@@ -1,3 +1,4 @@
+# Older light thumbnails. The live ones are now made by covers.js from the demo covers.
 # Renders the portfolio/build thumbnails (1200x744) to builds/<name>.webp. Usage: python3 _src/thumbs/thumbs.py
 import pathlib,subprocess,json
 R=pathlib.Path(__file__).resolve().parents[2]
