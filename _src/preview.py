@@ -21,5 +21,5 @@ for path,f in pages.items():
     os.makedirs(os.path.dirname(f'{O}/{f}') or O,exist_ok=True);open(f'{O}/{f}','w').write(s)
 os.makedirs(O+'/assets',exist_ok=True);os.makedirs(O+'/builds',exist_ok=True)
 for a in ['site.css','site.js']:shutil.copy(f'{R}/assets/{a}',f'{O}/assets/')
-for b in ['viewing-valuation-desk','recruitment-desk','rent-statements-desk','business-brain','lead-gen','reply-handler','booking-assistant']:shutil.copy(f'{R}/builds/{b}.webp',f'{O}/builds/')
+for b in ['viewing-valuation-desk','recruitment-desk','rent-statements-desk','business-brain','lead-gen','reply-handler','booking-assistant','automatic-invoicing']:shutil.copy(f'{R}/builds/{b}.webp',f'{O}/builds/')
 shutil.copy(f'{R}/founder.webp',O)
