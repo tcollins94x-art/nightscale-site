@@ -2,7 +2,7 @@
 // Usage: node _src/thumbs/covers.js   (needs playwright and cwebp or python3 Pillow)
 const {chromium}=require('playwright'),{execFileSync}=require('child_process'),path=require('path'),R=path.resolve(__dirname,'../..');
 // demo page -> [thumbnail file, left, top, scale of the 900x760 picture]
-const T={'estate-agent-desk':['viewing-valuation-desk'],'recruitment-desk':['recruitment-desk',185,30,.9],'rent-statements-desk':['rent-statements-desk',190,42,.92],'outbound-outreach':['lead-gen',185,60,.93],'reply-handling':['reply-handler',160,62,.97],'ai-team-assistant':['business-brain',195,34,.9]};
+const T={'estate-agent-desk':['viewing-valuation-desk'],'recruitment-desk':['recruitment-desk',185,30,.9],'rent-statements-desk':['rent-statements-desk',190,42,.92],'outbound-outreach':['lead-gen',185,60,.93],'reply-handling':['reply-handler',160,62,.97],'booking-assistant':['booking-assistant',195,30,.9],'ai-team-assistant':['business-brain',195,34,.9]};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1200,height:744}});
 for(const [demo,[file,x,y,k]] of Object.entries(T)){
  await p.goto('file://'+R+'/demo/'+demo+'/index.html#shot1');await p.reload();await p.evaluate(()=>document.fonts.ready);
