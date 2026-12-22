@@ -6,7 +6,7 @@ Each page file starts with a header block of `key: value` lines, then a line `--
 Keys: path (output URL path, e.g. / or /services/), title, description, nav (which nav item is current).
 The output is written to <repo>/<path>/index.html. Jekyll ignores _src/, so it is never published.
 """
-import pathlib, re, html
+import hashlib, pathlib, re, html
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -25,6 +25,11 @@ def nav_links(cur):
         f'<a href="{href}"{" aria-current=\"page\"" if key == cur else ""}>{label}</a>' for key, href, label in NAV)
 
 
+def picture_version(m):
+    """Give each build thumbnail an address that changes with the picture, so browsers never show an old copy."""
+    return f"{m[0]}?v={hashlib.sha256((ROOT / m[0].lstrip('/')).read_bytes()).hexdigest()[:8]}"
+
+
 def build(page):
     head, body = page.read_text().split("\n---\n", 1)
     meta = dict(re.findall(r"^(\w+):\s*(.*)$", head, re.M))
@@ -41,6 +46,7 @@ def build(page):
                       f"data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>") if CF_TOKEN else "",
     }.items():
         out = out.replace("{{" + k + "}}", v)
+    out = re.sub(r"/builds/[\w-]+\.webp", picture_version, out)
     dest = ROOT / path.strip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out)

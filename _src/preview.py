@@ -11,7 +11,7 @@ for path,f in pages.items():
         attr,url=m.group(1),m.group(2)
         u=url.split('#')[0];k=u[1:];h=('#'+url.split('#')[1]) if '#' in url else ''
         if k in pages: return f'{attr}="{pre}{pages[k]}{h}"'
-        if u.startswith(('/assets/','/builds/','/founder')): return f'{attr}="{pre}{u[1:]}"'
+        if u.startswith(('/assets/','/builds/','/founder')): return f'{attr}="{pre}'+u[1:].split('?')[0]+'"'
         return m.group(0)
     s=re.sub(r'(href|src)="(/[^"]*)"',link,s)
     s=s.replace(',viewport-fit=cover','')
