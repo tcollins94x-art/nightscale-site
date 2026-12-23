@@ -8,11 +8,13 @@
   const now = () => new Date().toISOString();
   const pub = r => ({ id: r.id, doc: r.doc, status: r.status, version: r.version,
     signed: r.signed_at ? { name: r.signed_name, role: r.signed_role, at: r.signed_at, ip: r.signed_ip } : null,
-    deposit_paid: !!r.deposit_paid_at, final_ready: !!r.completed_at, final_paid: !!r.final_paid_at });
+    deposit_paid: !!r.deposit_paid_at, final_ready: !!r.completed_at, final_paid: !!r.final_paid_at,
+    support_active: !!r.support_at, support_from: r.completed_at ? new Date(Date.parse(r.completed_at) + 30 * 864e5).toISOString() : '' });
   const sum = r => ({ id: r.id, company: r.doc.company, contact: r.doc.contact, email: r.doc.email, title: r.doc.title, total: NSP.totals(r.doc).total,
     retainer: NSP.totals(r.doc).retainer, status: r.status, created_at: r.created_at, sent_at: r.sent_at, first_view_at: r.first_view_at, last_view_at: r.last_view_at,
     views: r.views || 0, seconds: r.seconds || 0, devices: (r.devices || '').split(',').filter(Boolean).length, signed_at: r.signed_at,
-    deposit_paid_at: r.deposit_paid_at, completed_at: r.completed_at, final_paid_at: r.final_paid_at, followups: r.followups || 0 });
+    deposit_paid_at: r.deposit_paid_at, completed_at: r.completed_at, final_paid_at: r.final_paid_at, followups: r.followups || 0,
+    support_optional: NSP.supportOptional(r.doc), support_active: !!r.support_at });
   window.NS_DEMO_API = async function (action, d) {
     await new Promise(r => setTimeout(r, 250));
     const all = db(); const r = d.id ? all[d.id] : null;
@@ -42,7 +44,7 @@
         return { ok: true, url: location.pathname + '?id=' + r.id + '&paid=deposit&demo_pay=1' };
       case 'pay': need();
         return { ok: true, url: location.pathname + '?id=' + r.id + '&paid=' + d.stage + '&demo_pay=1' };
-      case 'demo_paid': need(); if (d.stage === 'final') { r.final_paid_at = now(); r.status = 'final_paid'; } else { r.deposit_paid_at = now(); r.status = 'deposit_paid'; } put(all); return { ok: true };
+      case 'demo_paid': need(); if (d.stage === 'support') r.support_at = now(); else if (d.stage === 'final') { r.final_paid_at = now(); r.status = 'final_paid'; } else { r.deposit_paid_at = now(); r.status = 'deposit_paid'; } put(all); return { ok: true };
       default: throw new Error('Unknown action ' + action);
     }
   };

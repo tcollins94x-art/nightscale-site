@@ -83,8 +83,9 @@ label.f input:focus{outline:2px solid var(--blue);border-color:transparent}
 
   // After Stripe, the payment webhook may land a few seconds after the redirect. Re-check briefly.
   const justPaid = q.get('paid');
-  if (justPaid && !(justPaid === 'final' ? P.final_paid : P.deposit_paid)) {
-    for (let i = 0; i < 4; i++) { await new Promise(r => setTimeout(r, 2500)); try { await load(); } catch (e) { break; } if (justPaid === 'final' ? P.final_paid : P.deposit_paid) break; }
+  const landed = () => justPaid === 'support' ? P.support_active : justPaid === 'final' ? P.final_paid : P.deposit_paid;
+  if (justPaid && !landed()) {
+    for (let i = 0; i < 4; i++) { await new Promise(r => setTimeout(r, 2500)); try { await load(); } catch (e) { break; } if (landed()) break; }
   }
   draw();
 
@@ -96,8 +97,13 @@ label.f input:focus{outline:2px solid var(--blue);border-color:transparent}
     docEl.innerHTML = NSP.render(d, { openTerms: !!P.signed });
     let b = '';
     if (preview) b = `<div class="banner warn no-print"><div><b>Preview</b>This is how ${NSP.esc(d.contact || 'the client')} sees it. Your visits here aren't tracked.</div></div>`;
-    if (P.final_paid) b += `<div class="banner ok"><div><b>All paid, thank you.</b>Your Direct Debit is set up for ${NSP.money(T.retainer)} a month.</div></div>`;
-    else if (P.final_ready) b += `<div class="banner navy"><div><b>Your build is complete.</b>Pay the remaining ${NSP.money(T.balance)}${T.retainer ? ` and set up your ${NSP.money(T.retainer)}/month Direct Debit` : ''} in one step.</div><button class="cta" data-pay="final">Pay balance${T.retainer ? ' and set up Direct Debit' : ''} →</button></div>`;
+    const optional = NSP.supportOptional(d), later = P.support_from && new Date(P.support_from) > new Date();
+    if (P.final_paid && optional && P.support_active) b += `<div class="banner ok"><div><b>Your monthly support is set up. Thank you!</b>${NSP.money(T.retainer)} a month by Direct Debit${later ? `, with the first payment on ${NSP.fmtDate(P.support_from)}` : ''}.</div></div>`;
+    else if (P.final_paid && optional && justPaid === 'support') b += `<div class="banner ok"><div><b>Thank you, your Direct Debit is being set up.</b>You'll get a confirmation email shortly.</div></div>`;
+    else if (P.final_paid && optional) b += `<div class="banner navy"><div><b>All paid, thank you. The system is yours.</b>Monthly support is optional: ${NSP.money(T.retainer)} a month, ${later ? `first payment on ${NSP.fmtDate(P.support_from)}` : 'starting today'}, no minimum term.</div><button class="cta" data-pay="support">Start monthly support →</button></div>`;
+    else if (P.final_paid && !T.retainer) b += `<div class="banner ok"><div><b>All paid, thank you.</b>The system is yours.</div></div>`;
+    else if (P.final_paid) b += `<div class="banner ok"><div><b>All paid, thank you.</b>Your Direct Debit is set up for ${NSP.money(T.retainer)} a month.</div></div>`;
+    else if (P.final_ready) b += `<div class="banner navy"><div><b>Your build is complete.</b>Pay the remaining ${NSP.money(T.balance)}${T.retainer && !optional ? ` and set up your ${NSP.money(T.retainer)}/month Direct Debit` : ''}${T.retainer && !optional ? ' in one step' : ' here'}.</div><button class="cta" data-pay="final">Pay balance${T.retainer && !optional ? ' and set up Direct Debit' : ''} →</button></div>`;
     else if (P.deposit_paid) b += `<div class="banner ok"><div><b>Signed and deposit received. Thank you!</b>We'll be in touch today to kick off. Your signed copy is below.</div></div>`;
     else if (justPaid && P.signed) b += `<div class="banner ok"><div><b>Thank you, your payment is processing.</b>You'll get a confirmation email shortly.</div></div>`;
     bannerEl.innerHTML = b;

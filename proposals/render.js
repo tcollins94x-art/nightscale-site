@@ -10,7 +10,9 @@
 
   const DEFAULT_TERMS = [
     'Payment. 50% of the build fee is due on signing and work starts once it is paid. The remaining 50% is due when the build is complete, meaning the scope above has been delivered and handed over.',
-    'Growth partnership. The monthly fee starts when the build is complete and is collected by Direct Debit. The minimum term is shown above (6 months unless stated), then it continues month to month until either side gives 30 days’ written notice.',
+    'Faults. For one month after handover, we fix any fault in what we built free of charge. This doesn’t cover changes made by someone else, or changes to other companies’ software.',
+    'Monthly support. Support is optional, and we recommend at least 6 months. It starts one month after handover, is collected by Direct Debit and has no minimum term. Either side can stop it with 30 days’ written notice. It covers up to 6 hours a month of fixes, small changes and updates, Monday to Friday, 12pm to 4pm. Unused hours don’t carry over.',
+    'Coming back. If you don’t have monthly support and need us later, it’s {comeback} for one month, covering the same work and hours. New builds are quoted separately.',
     'Your part. You give us timely access to the tools, data and people needed. Delays on access can move the timeline.',
     'Third-party costs. Software subscriptions and usage fees (for example AI, data or email tools) are paid by you directly unless stated above.',
     'Ownership. Once paid in full, the workflows, documents and content built for you are yours. We may reuse general know-how and non-confidential components.',
@@ -19,6 +21,18 @@
     'Liability. Our total liability is limited to the fees paid under this proposal. Neither side is liable for indirect or consequential loss.',
     'This agreement is governed by the laws of England and Wales.'
   ].join('\n');
+
+  // Monthly support: why it's worth it. Editable per proposal.
+  const DEFAULT_SUPPORT = [
+    { h: 'We watch it', p: 'We’re alerted when a step fails, so we can sort it before it causes you a problem.' },
+    { h: 'We keep it working', p: 'Software updates, logins expire and files move. When they do, we fix it.' },
+    { h: 'We keep improving it', p: 'Small changes, better wording and new cases, up to 6 hours a month.' },
+    { h: 'You see the whole month', p: 'A monthly report brings every week together: what it handled, what it caught and what we’d improve next.' }
+  ];
+  // Newer proposals (supportV 2) make support a choice after the balance is paid. Older ones keep the wording they were sent with.
+  const supportOptional = doc => num(doc.supportV) >= 2 && num(doc.retainer) > 0;
+  // One month's help without support: the figure typed in, or £549 or a third above the monthly fee, whichever is higher.
+  const comeback = doc => num(doc.comeback) || Math.max(549, Math.round(num(doc.retainer) * 4 / 3));
 
   function totals(doc) {
     const total = (doc.items || []).reduce((a, it) => a + num(it.amount), 0);
@@ -40,6 +54,7 @@
     const valid = new Date(doc.date || Date.now()); valid.setDate(valid.getDate() + num(doc.validDays || 30));
     const days = (doc.timeline || []).reduce((a, s) => a + num(s.days), 0);
     const first = (doc.contact || '').trim().split(/\s+/)[0] || 'there';
+    const optional = supportOptional(doc), back = money(comeback(doc)), support = doc.support || [];
     const problems = doc.problems || [], sol = doc.solution || [], scope = doc.scope || [], tl = doc.timeline || [], items = doc.items || [];
     return `
 <article class="pdoc">
@@ -84,17 +99,32 @@
     <div class="pd-pay">
       <div class="pd-due"><span>Due today to start</span><b>${money(T.deposit)}</b><small>${T.pct}% of ${money(T.total)}</small></div>
       <div><span>On completion</span><b>${money(T.balance)}</b><small>remaining ${100 - T.pct}%, when the build is delivered</small></div>
-      ${T.retainer ? `<div><span>${esc(doc.retainerName || 'Growth partnership')}</span><b>${money(T.retainer)}<i>/month</i></b><small>from completion by Direct Debit, ${num(doc.minMonths || 6)}-month minimum</small></div>` : ''}
+      ${T.retainer && !optional ? `<div><span>${esc(doc.retainerName || 'Growth partnership')}</span><b>${money(T.retainer)}<i>/month</i></b><small>from completion by Direct Debit, ${num(doc.minMonths || 6)}-month minimum</small></div>` : ''}
     </div>
-    ${T.retainer && (doc.retainerIncludes || ed) ? `<p class="pd-small">${t('span', 'retainerIncludes', doc.retainerIncludes, ed)}</p>` : ''}
+    ${T.retainer && !optional && (doc.retainerIncludes || ed) ? `<p class="pd-small">${t('span', 'retainerIncludes', doc.retainerIncludes, ed)}</p>` : ''}
     <p class="pd-small pd-mute">Prices are in GBP. No VAT is charged.</p>
   </div></section>
 
-  <section class="pd-sec pd-agree">
+  ${optional ? `<section class="pd-sec">
     <div class="pd-num">05</div><div class="pd-body">
+    <h2>After handover: monthly support</h2>
+    <p class="pd-lead">You own the system, and it runs without us. With support, someone is watching it, fixing it and improving it, so your team doesn’t have to.</p>
+    <div class="pd-sup">${support.map((s, i) => `<div class="pd-solitem" style="--c:${PILLARS[i % 3]}">${t('b', `support.${i}.h`, s.h, ed)}${t('p', `support.${i}.p`, s.p, ed)}</div>`).join('')}</div>
+    <table class="pd-cmp"><thead><tr><th></th><th>With support<b>${money(T.retainer)}<i>/month</i></b></th><th>Without<b>${money(0)}</b></th></tr></thead><tbody>
+      <tr><td>First month after handover</td><td>Our faults fixed free</td><td>Our faults fixed free</td></tr>
+      <tr><td>If something breaks later</td><td>We spot it and fix it</td><td>You spot it, then ${back} for one month’s help</td></tr>
+      <tr><td>Small changes and updates</td><td>Included, up to 6 hours a month</td><td>${back} for one month’s help</td></tr>
+      <tr><td>Monthly report</td><td>Included</td><td>Not included</td></tr>
+    </tbody></table>
+    ${doc.supportWhy || ed ? `<p class="pd-why">${t('span', 'supportWhy', doc.supportWhy, ed)}</p>` : ''}
+    <p class="pd-small">It’s your choice, and you don’t need to decide today. We recommend at least 6 months. Support starts one month after handover, with no minimum term and 30 days’ notice to stop.</p>
+  </div></section>` : ''}
+
+  <section class="pd-sec pd-agree">
+    <div class="pd-num">${optional ? '06' : '05'}</div><div class="pd-body">
     <h2>Agreement</h2>
     <p>By signing below, <b>${esc(doc.company || 'the client')}</b> agrees to the scope, timeline and investment above and to the terms below. Once you sign, you'll go straight to secure payment for the ${money(T.deposit)} deposit, and work begins.</p>
-    <details class="pd-terms" ${opts.openTerms ? 'open' : ''}><summary>Terms</summary>${(doc.terms || DEFAULT_TERMS).split('\n').filter(Boolean).map(l => { const m = l.match(/^([^.]{2,40})\.\s(.*)$/); return m ? `<p><b>${esc(m[1])}.</b> ${esc(m[2])}</p>` : `<p>${esc(l)}</p>`; }).join('')}</details>
+    <details class="pd-terms" ${opts.openTerms ? 'open' : ''}><summary>Terms</summary>${(doc.terms || DEFAULT_TERMS).replace(/\{comeback\}/g, () => back).split('\n').filter(Boolean).map(l => { const m = l.match(/^([^.]{2,40})\.\s(.*)$/); return m ? `<p><b>${esc(m[1])}.</b> ${esc(m[2])}</p>` : `<p>${esc(l)}</p>`; }).join('')}</details>
     <div id="signSlot"></div>
     <p class="pd-small pd-mute">Nightscale is a trading name of Tom Collins (sole trader), Bartle House, 9 Oxford Court, Manchester M2 3WQ.</p>
   </div></section>
@@ -125,5 +155,5 @@
     fetch(CFG.api, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   }
 
-  window.NSP = { render, totals, money, num, esc, fmtDate, fmtDateTime, setPath, api, beacon, DEFAULT_TERMS };
+  window.NSP = { render, totals, money, num, esc, fmtDate, fmtDateTime, setPath, api, beacon, supportOptional, comeback, DEFAULT_TERMS, DEFAULT_SUPPORT };
 })();
