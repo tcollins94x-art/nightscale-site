@@ -146,16 +146,20 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
       <label class="f">Build items <span class="h">Item | £ amount</span><textarea name="items" rows="3"></textarea></label>
       <div class="g3">
         <label class="f">Due today %<input name="depositPct" type="number" min="0" max="100" value="50"></label>
-        <label class="f">Retainer £/mo<input name="retainer" type="number" min="0" step="50" list="ladder"></label>
-        <label class="f">Min months<input name="minMonths" type="number" min="0" value="6"></label>
+        <label class="f">Support £/mo<input name="retainer" type="number" min="0" step="50" list="ladder"></label>
+        <label class="f" data-old>Min months<input name="minMonths" type="number" min="0" value="6"></label>
+        <label class="f" data-new>Come back £<input name="comeback" type="number" min="0" placeholder="Automatic"></label>
       </div>
-      <datalist id="ladder"><option value="750"><option value="1500"><option value="2250"><option value="3000"></datalist>
-      <label class="f">Retainer name<input name="retainerName" value="Growth partnership"></label>
-      <label class="f">Retainer covers<textarea name="retainerIncludes" rows="2"></textarea></label>
+      <datalist id="ladder"><option value="400"><option value="750"><option value="1500"><option value="2250"><option value="3000"></datalist>
+      <p class="hint" data-new>Support is the client's choice, starting one month after handover. "Come back" is one month's help without it. Left blank, it's £549 or a third above the monthly fee, whichever is higher.</p>
+      <label class="f">Support name<input name="retainerName"></label>
+      <label class="f" data-old>Retainer covers<textarea name="retainerIncludes" rows="2"></textarea></label>
+      <label class="f" data-new>Why support is worth it <span class="h">Headline | detail</span><textarea name="support" rows="5"></textarea></label>
+      <label class="f" data-new>What it saves this client <span class="h">optional, one line</span><input name="supportWhy" placeholder="e.g. One missed £3,000 final invoice pays for seven months."></label>
       <label class="f">Valid for (days)<input name="validDays" type="number" min="1" value="30"></label>
 
       <h3>Terms</h3>
-      <label class="f">One per line. "Heading. Text" makes the heading bold.<textarea name="terms" rows="8"></textarea></label>
+      <label class="f">One per line. "Heading. Text" makes the heading bold. {comeback} fills in the come back price.<textarea name="terms" rows="8"></textarea></label>
     </form>
     <div id="pv"></div>
   </div>
@@ -207,13 +211,13 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     const won = rows.filter(r => r.signed_at), open = rows.filter(r => ['sent', 'viewed'].includes(r.status));
     $('#stats').innerHTML = [
       ['Out for signature', open.length], ['Pipeline value', money(open.reduce((a, r) => a + (+r.total || 0), 0))],
-      ['Signed', won.length], ['Monthly retainers', money(rows.filter(r => r.final_paid_at).reduce((a, r) => a + (+r.retainer || 0), 0))]
+      ['Signed', won.length], ['Monthly retainers', money(rows.filter(r => r.final_paid_at && (!r.support_optional || r.support_active)).reduce((a, r) => a + (+r.retainer || 0), 0))]
     ].map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
     if (!rows.length) { $('#listBox').innerHTML = '<div class="empty">No proposals yet. Press <b>+ New proposal</b> after your next call.</div>'; return; }
     $('#listBox').innerHTML = `<table class="list"><thead><tr><th>Client</th><th>Value</th><th>Status</th><th class="hide-s">Activity</th><th></th></tr></thead><tbody>${rows.map(r => {
       const st = STATUS[r.status] || [r.status, ''];
       const act = r.first_view_at ? `${r.views} view${r.views == 1 ? '' : 's'} · ${dur(r.seconds)} reading<small>last ${ago(r.last_view_at)}${r.devices > 1 ? ` · <span class="flag">${r.devices} devices, possibly shared</span>` : ''}</small>` : (r.sent_at ? `Not opened yet<small>sent ${ago(r.sent_at)}${r.followups ? ` · ${r.followups} chaser${r.followups > 1 ? 's' : ''} sent` : ''}</small>` : '<small>Not sent</small>');
-      return `<tr><td><b>${esc(r.company)}</b><small>${esc(r.title)}</small></td><td>${money(r.total)}${+r.retainer ? `<small>+ ${money(r.retainer)}/mo</small>` : ''}</td>
+      return `<tr><td><b>${esc(r.company)}</b><small>${esc(r.title)}</small></td><td>${money(r.total)}${+r.retainer ? `<small>+ ${money(r.retainer)}/mo${r.support_optional && !r.support_active ? ' optional' : ''}</small>` : ''}</td>
         <td><span class="chip ${st[1]}">${st[0]}</span>${r.signed_at ? `<small>signed ${ago(r.signed_at)}</small>` : ''}</td><td class="hide-s">${act}</td>
         <td><div class="acts"><button class="btn sm" data-open="${r.id}">${r.signed_at ? 'View' : 'Edit'}</button>
         ${r.sent_at ? `<button class="btn sm" data-copy="${r.id}">Copy link</button>` : ''}
@@ -226,7 +230,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
 
   // ---------- editor: doc <-> form ----------
   const LISTS = {
-    problems: { keys: ['h', 'p'] }, solution: { keys: ['h', 'p'] }, timeline: { keys: ['phase', 'what', 'days'] }, items: { keys: ['name', 'amount'] }
+    problems: { keys: ['h', 'p'] }, solution: { keys: ['h', 'p'] }, timeline: { keys: ['phase', 'what', 'days'] }, items: { keys: ['name', 'amount'] }, support: { keys: ['h', 'p'] }
   };
   const parseLines = (txt, keys) => txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const parts = l.split('|').map(s => s.trim()); const o = {}; keys.forEach((k, i) => o[k] = i === keys.length - 1 ? parts.slice(i).join(' | ') : (parts[i] || '')); return o; });
   const toLines = (arr, keys) => (arr || []).map(o => keys.map(k => o[k] == null ? '' : o[k]).join(' | ')).join('\n');
@@ -235,17 +239,19 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
       company: '', contact: '', email: '', date: new Date().toISOString(), title: '', intro: '',
       problems: [], solutionName: '', solution: [], scope: [], excluded: 'Software subscriptions and usage fees, and work outside the scope above.',
       timeline: [{ phase: 'Kick-off', what: 'Tool access and confirm the details', days: 2 }, { phase: 'Build', what: 'Build and connect the system', days: 8 }, { phase: 'Test and handover', what: 'Live testing, walkthrough and handover guide', days: 3 }],
-      startNote: '', items: [], depositPct: 50, retainer: '', minMonths: 6, retainerName: 'Growth partnership',
-      retainerIncludes: 'Your growth partnership covers support and fixes, ongoing improvements, a monthly report and a quarterly review. New builds are quoted separately.',
+      startNote: '', items: [], depositPct: 50, retainer: '', retainerName: 'Monthly support',
+      supportV: 2, comeback: '', support: NSP.DEFAULT_SUPPORT.map(s => Object.assign({}, s)), supportWhy: '',
       validDays: 30, terms: NSP.DEFAULT_TERMS
     };
   }
   function fillForm() {
     const f = $('#f');
-    ['company', 'contact', 'email', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
+    ['company', 'contact', 'email', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'comeback', 'supportWhy', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
     f.scope.value = (doc.scope || []).join('\n');
     Object.entries(LISTS).forEach(([k, o]) => f[k].value = toLines(doc[k], o.keys));
     $$('#f input, #f textarea').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
+    const isNew = NSP.num(doc.supportV) >= 2;
+    $$('#f [data-new]').forEach(el => { el.hidden = !isNew; }); $$('#f [data-old]').forEach(el => { el.hidden = isNew; });
     $('#lockNote').hidden = !cur.locked; $('#aiBtn').disabled = cur.locked; $('#saveBtn').hidden = cur.locked;
   }
   function readForm(changed) {
@@ -275,7 +281,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     $('#pv').innerHTML = '<div class="empty">Loading…</div>';
     try {
       const p = (await A('get_admin', { id })).proposal;
-      doc = Object.assign(blank(), p.doc); cur = { id, version: p.version, locked: !!p.signed_at, status: p.status, sent_at: p.sent_at };
+      doc = Object.assign(blank(), { supportV: 0 }, p.doc); cur = { id, version: p.version, locked: !!p.signed_at, status: p.status, sent_at: p.sent_at };
       $('#edTitle').textContent = doc.company || 'Proposal';
       $('#savedTxt').textContent = p.sent_at ? 'Sent ' + ago(p.sent_at) : 'Draft saved';
       fillForm(); preview(); dirty = false;
@@ -352,11 +358,12 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     $('#mSend').hidden = false;
   };
   function openComplete(r) {
+    const dd = +r.retainer && !r.support_optional; // older proposals take the first month with the balance
     $('#mTitle').textContent = 'Build complete: ' + r.company;
-    $('#mSub').textContent = `Emails ${r.contact} a link to pay the balance${+r.retainer ? ` and set up the ${money(r.retainer)}/month Direct Debit` : ''}. {link} becomes the payment button.`;
+    $('#mSub').textContent = `Emails ${r.contact} a link to pay the balance${dd ? ` and set up the ${money(r.retainer)}/month Direct Debit` : ''}. {link} becomes the payment button.`;
     $('#mSubjWrap').hidden = true; $('#mTo').value = r.email;
-    $('#mMsg').value = `Hi ${first(r.contact)},\n\nGreat news: your ${r.title || 'build'} is complete and live.\n\nThe last step is the remaining balance${+r.retainer ? ` and setting up your monthly growth partnership by Direct Debit, so everything after this is automatic` : ''}. It takes about a minute here:\n\n{link}\n\nThanks for trusting us with this. I'm looking forward to the next stage.\n\nTom`;
-    $('#mHint').textContent = 'The link opens their proposal page with one button for the balance' + (+r.retainer ? ' plus Direct Debit (Bacs). The first monthly payment is taken with the balance.' : '.');
+    $('#mMsg').value = `Hi ${first(r.contact)},\n\nGreat news: your ${r.title || 'build'} is complete and live.\n\nThe last step is the remaining balance${dd ? ` and setting up your monthly growth partnership by Direct Debit, so everything after this is automatic` : ''}. It takes about a minute here:\n\n{link}\n\nThanks for trusting us with this. I'm looking forward to the next stage.\n\nTom`;
+    $('#mHint').textContent = 'The link opens their proposal page with one button for the balance' + (dd ? ' plus Direct Debit (Bacs). The first monthly payment is taken with the balance.' : r.support_optional ? '. Once that’s paid, the same page lets them start monthly support.' : '.');
     $('#mGo').textContent = 'Send payment link';
     modalAction = async () => { await A('complete', { id: r.id, to: $('#mTo').value.trim(), message: $('#mMsg').value }); toast('Payment link sent'); loadList(); };
     $('#mSend').hidden = false;
