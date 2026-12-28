@@ -123,6 +123,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
         <label class="f">Contact name<input name="contact" placeholder="Full name"></label>
         <label class="f">Contact email<input name="email" type="email"></label>
       </div>
+      <label class="f">Offer <span class="h">decides which email they get when they first pay</span><select name="offer"><option value="">Anything else: plain thank-you</option><option value="letting-agents">Landlord register (letting agents): welcome email</option></select></label>
 
       <h3>Draft from your call</h3>
       <div class="ai">
@@ -236,7 +237,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   const toLines = (arr, keys) => (arr || []).map(o => keys.map(k => o[k] == null ? '' : o[k]).join(' | ')).join('\n');
   function blank() {
     return {
-      company: '', contact: '', email: '', date: new Date().toISOString(), title: '', intro: '',
+      company: '', contact: '', email: '', offer: '', date: new Date().toISOString(), title: '', intro: '',
       problems: [], solutionName: '', solution: [], scope: [], excluded: 'Software subscriptions and usage fees, and work outside the scope above.',
       timeline: [{ phase: 'Kick-off', what: 'Tool access and confirm the details', days: 2 }, { phase: 'Build', what: 'Build and connect the system', days: 8 }, { phase: 'Test and handover', what: 'Live testing, walkthrough and handover guide', days: 3 }],
       startNote: '', items: [], depositPct: 50, retainer: '', retainerName: 'Monthly support',
@@ -246,10 +247,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   }
   function fillForm() {
     const f = $('#f');
-    ['company', 'contact', 'email', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'comeback', 'supportWhy', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
+    ['company', 'contact', 'email', 'offer', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'comeback', 'supportWhy', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
     f.scope.value = (doc.scope || []).join('\n');
     Object.entries(LISTS).forEach(([k, o]) => f[k].value = toLines(doc[k], o.keys));
-    $$('#f input, #f textarea').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
+    $$('#f input, #f textarea, #f select').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
     const isNew = NSP.num(doc.supportV) >= 2;
     $$('#f [data-new]').forEach(el => { el.hidden = !isNew; }); $$('#f [data-old]').forEach(el => { el.hidden = isNew; });
     $('#lockNote').hidden = !cur.locked; $('#aiBtn').disabled = cur.locked; $('#saveBtn').hidden = cur.locked;
