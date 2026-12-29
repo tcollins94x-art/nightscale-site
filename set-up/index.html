@@ -24,7 +24,7 @@
   const load = async () => { D = await NSP.api('offer_get', { id }); };
   try { await load(); } catch (e) { return sorry(e.message); }
   // Back from paying: the bank's message can land a few seconds after they do.
-  const landing = () => !D.paid || (q.get('paid') && !D.settled && !D.dd);
+  const landing = () => !D.paid || (q.get('paid') === 'dd' && !D.dd) || (q.get('paid') === 'final' && !D.settled && !D.dd);
   if (!D.paid && !D.signed) { location.replace('/agreement/?id=' + encodeURIComponent(id)); return; }
   while (landing() && tries++ < 15) { if (tries === 1) $('#app').innerHTML = logo + '<h1>Just checking your payment</h1><p class="lead">This takes a few seconds.</p>'; await wait(3000); try { await load(); } catch (e) { /* try again */ } }
   if (!D.paid) { $('#app').innerHTML = `${logo}<h1>Your payment hasn’t reached us yet</h1><p class="lead">If you’ve just paid, please refresh this page in a minute.</p><a class="btn" href="/agreement/?id=${esc(id)}">Go to payment</a>`; return; }
@@ -56,8 +56,14 @@
   function due() {
     if (!D.live) return '';
     const ahead = D.term === 'ahead';
-    if (D.dd && (D.settled || !ahead)) return D.settled ? '<p class="note"><b>You’re live, and your payments are set up.</b> Thank you.</p>' : '<p class="note bad"><b>Your last payment didn’t go through.</b> We’ll be in touch to sort it out, so you don’t need to do anything here.</p>';
-    if (ahead) return `<div class="ask"><h3>You’re live</h3>${D.settled ? '<p>Your bank transfer has arrived, thank you.</p>' : `<p>Please pay <b>${gbp(D.price.rest)}</b> by bank transfer:</p><p class="bank">${esc(D.bank)}</p>`}${D.dd ? '<p>Your Direct Debit is set up.</p>' : `<p>Then set up the Direct Debit for month 7 onwards. The first ${gbp(D.price.mo)} is taken on ${esc(NSP.fmtDate(D.ddfrom))}, and nothing before then.</p><p class="msg" role="alert"></p><button data-do="pay">Set up your Direct Debit</button>`}</div>`;
+    if (ahead) {
+      if (D.dd && D.settled) return '<p class="note"><b>You’re live, and your payments are set up.</b> Thank you.</p>';
+      const from = esc(NSP.fmtDate(D.ddfrom)), tick = '<b class="tag y">Done</b>';
+      return `<div class="due"><span>You’re live. Now due</span><strong>${gbp(D.price.rest)}</strong><p>The second half of your set-up fee, ${gbp(D.price.first)}, and your first six months, ${gbp(D.price.ahead)}.</p></div><p class="msg" role="alert"></p>
+        <div class="ask"><h3>1. Set up your Direct Debit ${D.dd ? tick : ''}</h3><p>Nothing is taken today. The first ${gbp(D.price.mo)} is taken on ${from}, then every month.</p>${D.dd ? '' : '<button data-do="dd">Set up your Direct Debit</button>'}</div>
+        <div class="ask" style="margin-bottom:34px"><h3>2. Pay ${gbp(D.price.rest)} by bank transfer ${D.settled ? tick : ''}</h3>${D.settled ? '<p>It’s arrived, thank you.</p>' : `<p>${D.sent ? 'We’re waiting for your transfer. If you’ve sent it, there’s nothing else to do.' : 'The next page shows the account to send it to. Please send the exact amount, with the reference it gives you.'}</p><button${D.sent ? ' class="alt"' : ''} data-do="pay">${D.sent ? 'Show the bank details again' : 'Get the bank details'}</button>`}</div>`;
+    }
+    if (D.dd) return D.settled ? '<p class="note"><b>You’re live, and your payments are set up.</b> Thank you.</p>' : '<p class="note bad"><b>Your last payment didn’t go through.</b> We’ll be in touch to sort it out, so you don’t need to do anything here.</p>';
     return `<div class="due"><span>You’re live. Now due</span><strong>${gbp(D.price.rest)}</strong><p>The second half of your set-up fee, ${gbp(D.price.first)}, and your first month, ${gbp(D.price.mo)}. After this, it’s ${gbp(D.price.mo)} on the same date each month${D.term === '12' ? ', with month 12 free' : ''}.</p></div><p class="msg" role="alert"></p><button data-do="pay" style="margin-bottom:34px">Pay and set up your Direct Debit</button>`;
   }
   const docs = () => { const v = { PRIVACY_EMAIL: S.pemail, AGENCY_PHONE: S.phone, AGENCY_RETENTION: S.keep, EMAIL_ABROAD: D.abroad[S.abroad], LAWFUL_BASIS: S.basis && '“legitimate interests”. We have a genuine need to get what we manage ready for the register, and you’d expect your letting agent to do this.', DATE: NSP.fmtDate() };
@@ -92,7 +98,8 @@
     notice: () => need([['pemail', mailOK(S.pemail), 'Please check the email address.'], ['phone', String(S.phone || '').replace(/\D/g, '').length > 9, 'Please add a full phone number.'], ['keep', txt(S.keep)], ['abroad', S.abroad], ['basis', S.basis, 'Please confirm the reason, or ask us about it.'], ['approve', S.approve, 'Please tick the box to approve it.']]) && saveStep('notice', { email: S.pemail, phone: S.phone, keep: S.keep, abroad: S.abroad, basis: true, approve: true }),
     connected: () => box(true), oncall: () => box(false),
     uploaded: () => need([['list', S.list, 'Please upload your property list first.'], ['files', S.files, 'Please upload your certificate files too. A list on its own isn’t enough.']]) && saveStep('uploaded', { list: true, files: true }),
-    pay: async () => { location.href = (await NSP.api('offer_pay', { id })).url; } };
+    pay: async () => { location.href = (await NSP.api('offer_pay', { id })).url; },
+    dd: async () => { location.href = (await NSP.api('offer_pay', { id, what: 'dd' })).url; } };
   const box = connected => need([['box', mailOK(S.box), 'Please add the new address first.'], ['prov', S.prov]]) && saveStep('mailbox', { box: S.box, prov: S.prov, connected });
   $('#app').addEventListener('click', e => {
     const t = e.target.closest('[data-do],[data-open],[data-undo]'); if (!t) return;

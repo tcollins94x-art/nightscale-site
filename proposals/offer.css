@@ -47,5 +47,4 @@ textarea.t{width:100%}
 .note{background:var(--tint);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:15px}.note.bad{background:#fdecea;color:#7a1a12}
 .err input[type=checkbox]{outline:2px solid #b42318;outline-offset:2px}
 #cal{min-height:420px;margin:16px 0;overflow:auto}
-.bank{white-space:pre-line;font-weight:600}
 @media print{body{background:#fff}.noprint,button,.btn,.logo{display:none!important}.text{max-height:none;overflow:visible;border:0;padding:0}}
