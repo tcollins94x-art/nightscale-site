@@ -99,7 +99,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
 
 <!-- List -->
 <section id="vList" class="wrap" hidden>
-  <div class="bar"><h1 class="pg">Your <em>proposals</em></h1><div class="acts"><button class="btn" id="refresh">Refresh</button><button class="btn pri" id="newBtn">+ New proposal</button></div></div>
+  <div class="bar"><h1 class="pg">Your <em>proposals</em></h1><div class="acts"><button class="btn" id="refresh">Refresh</button><button class="btn" id="newOffer" hidden>+ Landlord register</button><button class="btn pri" id="newBtn">+ New proposal</button></div></div>
   <div class="stats" id="stats"></div>
   <div id="listBox"></div>
 </section>
@@ -123,7 +123,6 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
         <label class="f">Contact name<input name="contact" placeholder="Full name"></label>
         <label class="f">Contact email<input name="email" type="email"></label>
       </div>
-      <label class="f">Offer <span class="h">decides which email they get when they first pay</span><select name="offer"><option value="">Anything else: plain thank-you</option><option value="letting-agents">Landlord register (letting agents): welcome email</option></select></label>
 
       <h3>Draft from your call</h3>
       <div class="ai">
@@ -200,6 +199,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   $('#toList').onclick = () => { location.hash = ''; };
   $('#newBtn').onclick = () => { location.hash = 'new'; };
   $('#refresh').onclick = () => loadList();
+  // Offers with their own agreement and set-up steps have their own page. Off until the workflow behind them is live.
+  const OFFER_PAGE = '/admin/proposals/offer/';
+  $('#newOffer').hidden = !(window.NS_PROPOSALS || {}).offers;
+  $('#newOffer').onclick = () => { location.href = OFFER_PAGE; };
 
   // ---------- list ----------
   const STATUS = { draft: ['Draft', ''], sent: ['Sent', 'sent'], viewed: ['Opened', 'viewed'], signed: ['Signed, unpaid', 'signed'], deposit_paid: ['Deposit paid', 'paid'], build_complete: ['Balance due', 'signed'], final_paid: ['Live client', 'live'] };
@@ -219,10 +222,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
       const st = STATUS[r.status] || [r.status, ''];
       const act = r.first_view_at ? `${r.views} view${r.views == 1 ? '' : 's'} · ${dur(r.seconds)} reading<small>last ${ago(r.last_view_at)}${r.devices > 1 ? ` · <span class="flag">${r.devices} devices, possibly shared</span>` : ''}</small>` : (r.sent_at ? `Not opened yet<small>sent ${ago(r.sent_at)}${r.followups ? ` · ${r.followups} chaser${r.followups > 1 ? 's' : ''} sent` : ''}</small>` : '<small>Not sent</small>');
       return `<tr><td><b>${esc(r.company)}</b><small>${esc(r.title)}</small></td><td>${money(r.total)}${+r.retainer ? `<small>+ ${money(r.retainer)}/mo${r.support_optional && !r.support_active ? ' optional' : ''}</small>` : ''}</td>
-        <td><span class="chip ${st[1]}">${st[0]}</span>${r.signed_at ? `<small>signed ${ago(r.signed_at)}</small>` : ''}</td><td class="hide-s">${act}</td>
-        <td><div class="acts"><button class="btn sm" data-open="${r.id}">${r.signed_at ? 'View' : 'Edit'}</button>
-        ${r.sent_at ? `<button class="btn sm" data-copy="${r.id}">Copy link</button>` : ''}
-        ${r.deposit_paid_at && !r.completed_at ? `<button class="btn sm dark" data-done="${r.id}">Build complete</button>` : ''}</div></td></tr>`;
+        <td><span class="chip ${st[1]}">${r.offer && r.status === 'deposit_paid' ? `Set-up: ${r.steps_done} of 5` : st[0]}</span>${r.signed_at ? `<small>signed ${ago(r.signed_at)}</small>` : ''}</td><td class="hide-s">${act}</td>
+        <td><div class="acts">${r.offer ? `<a class="btn sm" style="text-decoration:none" href="${OFFER_PAGE}#${esc(r.id)}">Open</a>` : `<button class="btn sm" data-open="${r.id}">${r.signed_at ? 'View' : 'Edit'}</button>`}
+        ${r.sent_at && !r.offer ? `<button class="btn sm" data-copy="${r.id}">Copy link</button>` : ''}
+        ${r.deposit_paid_at && !r.completed_at && !r.offer ? `<button class="btn sm dark" data-done="${r.id}">Build complete</button>` : ''}</div></td></tr>`;
     }).join('')}</tbody></table>`;
     $$('[data-open]').forEach(b => b.onclick = () => { location.hash = 'edit/' + b.dataset.open; });
     $$('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard.writeText(linkFor(b.dataset.copy)); toast('Link copied'); });
@@ -237,7 +240,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   const toLines = (arr, keys) => (arr || []).map(o => keys.map(k => o[k] == null ? '' : o[k]).join(' | ')).join('\n');
   function blank() {
     return {
-      company: '', contact: '', email: '', offer: '', date: new Date().toISOString(), title: '', intro: '',
+      company: '', contact: '', email: '', date: new Date().toISOString(), title: '', intro: '',
       problems: [], solutionName: '', solution: [], scope: [], excluded: 'Software subscriptions and usage fees, and work outside the scope above.',
       timeline: [{ phase: 'Kick-off', what: 'Tool access and confirm the details', days: 2 }, { phase: 'Build', what: 'Build and connect the system', days: 8 }, { phase: 'Test and handover', what: 'Live testing, walkthrough and handover guide', days: 3 }],
       startNote: '', items: [], depositPct: 50, retainer: '', retainerName: 'Monthly support',
@@ -247,10 +250,10 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   }
   function fillForm() {
     const f = $('#f');
-    ['company', 'contact', 'email', 'offer', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'comeback', 'supportWhy', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
+    ['company', 'contact', 'email', 'title', 'intro', 'solutionName', 'excluded', 'startNote', 'depositPct', 'retainer', 'minMonths', 'retainerName', 'retainerIncludes', 'comeback', 'supportWhy', 'validDays', 'terms'].forEach(k => { f[k].value = doc[k] == null ? '' : doc[k]; });
     f.scope.value = (doc.scope || []).join('\n');
     Object.entries(LISTS).forEach(([k, o]) => f[k].value = toLines(doc[k], o.keys));
-    $$('#f input, #f textarea, #f select').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
+    $$('#f input, #f textarea').forEach(el => { if (el.name !== 'notes') el.disabled = cur.locked; });
     const isNew = NSP.num(doc.supportV) >= 2;
     $$('#f [data-new]').forEach(el => { el.hidden = !isNew; }); $$('#f [data-old]').forEach(el => { el.hidden = isNew; });
     $('#lockNote').hidden = !cur.locked; $('#aiBtn').disabled = cur.locked; $('#saveBtn').hidden = cur.locked;

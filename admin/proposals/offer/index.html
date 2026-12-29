@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Landlord register · Nightscale admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/proposals/offer.css">
+</head>
+<body>
+<main id="app" class="slim"><p class="mute">Loading…</p></main>
+<script src="/proposals/config.js"></script>
+<script src="/proposals/render.js"></script>
+<script src="/proposals/offer.js"></script>
+<script>
+(function () {
+  const { $, esc, gbp, S, logo, inp, sel, need, mailOK, txt, run, say } = OFFER;
+  const KEY = sessionStorage.getItem('nsp_key'); if (!KEY) { location.replace('/admin/proposals/'); return; }
+  const A = (a, d) => NSP.api(a, Object.assign({ key: KEY }, d || {})), back = '<p><a href="/admin/proposals/">Back to all proposals</a></p>';
+  // Shown while typing. The workflow works out the real price itself when this is saved.
+  const BANDS = [[100, 'Up to 100', 799, 395, 2250], [250, '101 to 250', 1499, 695, 3970], [400, '251 to 400', 1999, 895, 5100], [600, '401 to 600', 2499, 1195, 6820]];
+  let id = location.hash.slice(1), R = null;
+  const when = d => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' });
+  function sum() { const el = $('#sum'); if (!el) return; const n = Math.floor(NSP.num(S.props)), b = BANDS.find(x => n <= x[0]), ahead = S.term === 'ahead';
+    el.innerHTML = n < 1 ? '' : !b ? '<p class="tag n">Above 600 properties, agree a price first.</p>' : `<ul class="rows"><li><span>Price band</span><b>${b[1]}</b></li><li><span>They pay on signing</span><b>${gbp(b[2] / 2)}</b></li><li><span>They pay on go-live</span><b>${gbp(b[2] / 2 + (ahead ? b[4] : b[3]))}</b></li><li><span>${ahead ? 'From month 7' : 'Then each month'}</span><b>${gbp(b[3])}</b></li></ul>`; }
+  const check = () => need([['company', txt(S.company)], ['contact', txt(S.contact)], ['email', mailOK(S.email), 'Please check their email address.'], ['props', NSP.num(S.props) >= 1], ['props', NSP.num(S.props) <= 600, 'Above 600 properties, agree a price with them first.']]);
+  async function save() { const r = await A('offer_save', { id: id || undefined, doc: { offer: 'letting-agents', company: S.company, contact: S.contact, email: S.email, props: S.props, term: S.term } }); id = r.id; history.replaceState(null, '', '#' + id); }
+  function form() {
+    $('#app').innerHTML = `${logo}${back}<h1>${id ? esc(R.doc.company) : 'Landlord register'}</h1><p class="lead">${R && R.sent_at ? `Sent ${when(R.sent_at)}. ${R.views ? `Opened ${R.views} time${R.views === 1 ? '' : 's'}.` : 'Not opened yet.'} Waiting for them to sign.` : 'They get one email, with one link to read, sign and pay.'}</p>
+      ${R && R.missing.length ? `<p class="note bad"><b>It can’t be sent yet.</b> Settings in n8n still needs ${esc(R.missing.join(', '))}.</p>` : ''}
+      <div class="grid">${inp('company', 'Agency')}${inp('contact', 'Contact’s first name')}${inp('email', 'Their email', '', 'email')}${inp('props', 'Properties they manage', '', 'number')}<div class="wide">${sel('term', 'How they’re paying', [['6', '6 months, paid monthly'], ['12', '12 months, with the last month free'], ['ahead', '6 months, paid ahead by bank transfer']])}</div></div>
+      <div id="sum"></div><p class="msg" role="alert"></p><button data-do="send">${R && R.sent_at ? 'Send it again' : 'Send agreement'}</button> <button class="alt" data-do="preview">Save and preview</button>`; sum();
+  }
+  function progress() {
+    const n = R.steps.filter(s => s.done).length, mail = R.steps.find(s => s.key === 'mailbox'), ok = n === R.steps.length && mail.info.state === 'connected', p = R.doc.price, ahead = R.doc.term === 'ahead';
+    const tag = (y, t) => `<b class="tag ${y ? 'y' : 'n'}">${t}</b>`, li = (l, y, t, x = '') => `<li class="need"><span>${l}</span><span>${tag(y, t)}${x}</span></li>`, mark = (k, t) => ` <button class="alt" data-mark="${k}">${t}</button>`;
+    $('#app').innerHTML = `${logo}${back}<h1>${esc(R.doc.company)}</h1><p class="lead">${!R.deposit_paid_at ? 'Signed. Waiting for them to pay.' : R.final_paid_at ? 'Live and paid.' : R.completed_at ? 'Live. Waiting for payment.' : n === R.steps.length ? 'Everything’s in.' : `${n} of ${R.steps.length} set-up steps done.`} ${R.final_paid_at ? '' : 'Reminders and emails go out by themselves.'}</p>
+      <ul class="rows">${li('Agreement sent', 1, when(R.sent_at))}${li('Signed by ' + esc(R.signed_name), 1, when(R.signed_at))}${li('First payment, ' + gbp(R.first), R.deposit_paid_at, R.deposit_paid_at ? when(R.deposit_paid_at) : 'Waiting')}${R.steps.map(s => s.key === 'mailbox' && s.info.state === 'call' ? li(`${esc(s.name)}<br><span class="mute small">${esc(s.info.box)}</span>`, 0, 'To do on the call', mark('mailbox', 'It’s connected')) : li(esc(s.name) + (s.info.soft || s.info.join ? `<br><span class="mute small">${esc([s.info.soft && 'Uses ' + s.info.soft, s.info.join && 'Also joining: ' + s.info.join].filter(Boolean).join('. '))}</span>` : ''), s.done, s.done ? (s.info.start ? when(s.info.start) : 'Done') : 'Waiting', !s.done && R.deposit_paid_at && ['kickoff', 'mailbox', 'uploaded'].includes(s.key) ? mark(s.key, 'Mark as done') : '')).join('')}${R.completed_at ? li('Go-live payment, ' + gbp(R.golive), R.final_paid_at, R.final_paid_at ? when(R.final_paid_at) : 'Waiting', ahead && !R.final_paid_at ? mark('bank', 'Bank transfer received') : '') + li('Direct Debit', R.dd, R.dd ? 'Set up' : 'Waiting') : ''}</ul>
+      ${R.deposit_paid_at ? `<section><h2>Their app links</h2><p style="margin-top:12px">${R.links.upload ? 'Both come from their copy of the app.' : '<b>They can’t upload until these are added.</b> Set up their copy of the app, then copy the links from it.'}</p><div class="grid"><div class="wide">${inp('upload', 'Upload link', 'It has /upload/ in it', 'url')}</div><div class="wide">${inp('connect', 'Microsoft email link', 'It has /connect/ in it. Leave it empty if they use Google', 'url')}</div></div><button class="alt" data-do="links">Save links</button></section>` : ''}
+      <p class="msg" role="alert"></p>
+      ${R.deposit_paid_at && !R.completed_at ? `<section><h2>Go-live</h2><p style="margin-top:12px">Hold the kickoff call. Once their files are loaded, their logins work and they’ve seen what’s missing, press the button. It asks them for <b>${gbp(R.golive)}</b>${ahead ? ' by bank transfer, with your details' : ' and sets up the Direct Debit'}.</p><button data-do="live"${ok ? '' : ' disabled'}>Confirm go-live and ask for payment</button>${ok ? '' : '<p class="mute small" style="margin-top:10px">This opens when all five steps are done and their email is connected.</p>'}</section>` : ''}`;
+  }
+  async function load() {
+    if (!id) { Object.assign(S, { term: '6' }); R = null; form(); return; }
+    try { R = await A('offer_admin', { id }); } catch (e) { $('#app').innerHTML = logo + back + `<p class="note bad">${esc(e.message)}</p>`; return; }
+    Object.assign(S, R.doc, { props: String(R.doc.props), upload: R.links.upload || '', connect: R.links.connect || '' }); if (R.signed_at) progress(); else form();
+  }
+  // Pressing twice is how an email or a payment request is confirmed.
+  let armed = null;
+  const sure = (t, words) => { if (armed === t) { armed = null; return true; } armed = t; const l = t.textContent; t.textContent = words; setTimeout(() => { if (armed === t) { armed = null; if (t.isConnected) t.textContent = l; } }, 5000); return false; };
+  $('#app').addEventListener('click', e => {
+    const t = e.target.closest('[data-do],[data-mark]'); if (!t) return; const d = t.dataset.do;
+    if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) run(t, async () => { await A('offer_mark', { id, what: t.dataset.mark }); await load(); }); return; }
+    if (d === 'send') { if (!check() || !sure(t, `Press again to send to ${S.email}`)) return; run(t, async () => { await save(); await A('offer_send', { id }); await load(); say('Sent.', true); }); }
+    if (d === 'preview') { if (!check()) return; const w = window.open('', '_blank'); run(t, async () => { try { await save(); } catch (er) { if (w) w.close(); throw er; } const u = '/agreement/?id=' + id + '&preview=1'; if (w) w.location.href = u; else location.href = u; await load(); }); }
+    if (d === 'links') run(t, async () => { await A('offer_links', { id, upload: S.upload, connect: S.connect }); await load(); say('Links saved.', true); });
+    if (d === 'live' && sure(t, 'Press again to send the payment email')) run(t, async () => { await A('offer_golive', { id }); await load(); say('Go-live confirmed. The email is on its way.', true); });
+  });
+  document.addEventListener('typed', () => { sum(); });
+  addEventListener('hashchange', () => { id = location.hash.slice(1); load(); });
+  load();
+})();
+</script>
+</body>
+</html>
