@@ -18,7 +18,7 @@
 <script src="/proposals/offer.js"></script>
 <script>
 (function () {
-  const { $, esc, gbp, S, logo, inp, sel, need, mailOK, txt, run, say } = OFFER;
+  const { $, esc, gbp, S, logo, inp, chk, sel, need, mailOK, txt, run, say } = OFFER;
   const KEY = sessionStorage.getItem('nsp_key'); if (!KEY) { location.replace('/admin/proposals/'); return; }
   const A = (a, d) => NSP.api(a, Object.assign({ key: KEY }, d || {})), back = '<p><a href="/admin/proposals/">Back to all proposals</a></p>';
   // Shown while typing. The workflow works out the real price itself when this is saved.
@@ -39,28 +39,42 @@
   }
   function progress() {
     const n = R.steps.filter(s => s.done).length, mail = R.steps.find(s => s.key === 'mailbox'), ok = n === R.steps.length && mail.info.state === 'connected', ahead = R.doc.term === 'ahead';
-    const tag = (y, t) => `<b class="tag ${y ? 'y' : 'n'}">${t}</b>`, li = (l, y, t, x = '') => `<li class="need"><span>${l}</span><span>${tag(y, t)}${x}</span></li>`, mark = (k, t) => ` <button class="alt" data-mark="${k}">${t}</button>`;
+    const tag = (y, t) => `<b class="tag ${y ? 'y' : 'n'}">${t}</b>`, li = (l, y, t, x = '') => `<li class="need"><span>${l}</span><span>${tag(y, t)}${x}</span></li>`, markBtn = (k, t) => ` <button class="alt" data-mark="${k}">${t}</button>`;
     $('#app').innerHTML = `${logo}${back}<h1>${esc(R.doc.company)}</h1><p class="lead">${!R.deposit_paid_at ? 'Signed. Waiting for them to pay.' : R.final_paid_at ? 'Live and paid.' : R.completed_at ? 'Live. Waiting for payment.' : n === R.steps.length ? 'Everything’s in.' : `${n} of ${R.steps.length} set-up steps done.`} ${R.final_paid_at ? '' : 'Reminders and emails go out by themselves.'}</p>
-      <ul class="rows">${li('Agreement sent', 1, when(R.sent_at))}${li('Signed by ' + esc(R.signed_name), 1, when(R.signed_at))}${li('First payment, ' + gbp(R.first), R.deposit_paid_at, R.deposit_paid_at ? when(R.deposit_paid_at) : 'Waiting')}${R.steps.map(s => s.key === 'mailbox' && s.info.state === 'call' ? li(`${esc(s.name)}<br><span class="mute small">${esc(s.info.box)}</span>`, 0, 'To do on the call', mark('mailbox', 'It’s connected')) : li(esc(s.name) + (s.info.soft || s.info.join ? `<br><span class="mute small">${esc([s.info.soft && 'Uses ' + s.info.soft, s.info.join && 'Also joining: ' + s.info.join].filter(Boolean).join('. '))}</span>` : ''), s.done, s.done ? (s.info.start ? when(s.info.start) : 'Done') : 'Waiting', !s.done && R.deposit_paid_at && ['kickoff', 'mailbox', 'uploaded'].includes(s.key) ? mark(s.key, 'Mark as done') : '')).join('')}${R.completed_at ? li('Go-live payment, ' + gbp(R.golive), R.final_paid_at, R.final_paid_at ? when(R.final_paid_at) : R.transfer_at ? 'Waiting for the transfer' : 'Waiting') + li('Direct Debit', R.dd, R.dd ? 'Set up' : 'Waiting') : ''}</ul>
+      <ul class="rows">${li('Agreement sent', 1, when(R.sent_at))}${li('Signed by ' + esc(R.signed_name), 1, when(R.signed_at))}${li('First payment, ' + gbp(R.first), R.deposit_paid_at, R.deposit_paid_at ? when(R.deposit_paid_at) : 'Waiting')}${R.steps.map(s => s.key === 'mailbox' && s.info.state === 'call' ? li(`${esc(s.name)}<br><span class="mute small">${esc(s.info.box)}</span>`, 0, 'To do on the call', markBtn('mailbox', 'It’s connected')) : li(esc(s.name) + (s.info.soft || s.info.join ? `<br><span class="mute small">${esc([s.info.soft && 'Uses ' + s.info.soft, s.info.join && 'Also joining: ' + s.info.join].filter(Boolean).join('. '))}</span>` : ''), s.done, s.saving ? 'Done, saving…' : s.done ? (s.info.start ? when(s.info.start) : 'Done') : 'Waiting', !s.done && R.deposit_paid_at && ['kickoff', 'mailbox', 'uploaded'].includes(s.key) ? markBtn(s.key, 'Mark as done') : '')).join('')}${R.completed_at ? li('Go-live payment, ' + gbp(R.golive), R.final_paid_at, R.final_paid_at ? when(R.final_paid_at) : R.transfer_at ? 'Waiting for the transfer' : 'Waiting') + li('Direct Debit', R.dd, R.dd ? 'Set up' : 'Waiting') : ''}</ul>
       ${R.deposit_paid_at ? `<section><h2>Their two links</h2><p style="margin-top:12px">${R.links.upload ? 'Both come from their own copy of PRS Bench.' : '<b>They can’t send you their files until the upload link is here.</b> Both links come from their own copy of PRS Bench. If it isn’t online yet, ask for it in your Nightscale project chat.'}</p><div class="grid"><div class="wide">${inp('connect', 'Microsoft email link', 'Lets them connect their new email address by themselves. In their app: your initials, Settings and team, Email, Outlook or Microsoft 365, then Copy. It works for 14 days. Leave it empty if the address is with Google.', 'url')}</div><div class="wide">${inp('upload', 'Upload link', 'The private page where they send their list and certificates. In their app: Deadlines, Weekly check, then right-click “their own page” near the bottom and choose Copy Link Address. It shows once their new email address is connected.', 'url')}</div></div><button class="alt" data-do="links">Save links</button></section>` : ''}
       <p class="msg" role="alert"></p>
-      ${R.deposit_paid_at && !R.completed_at ? `<section><h2>Go-live</h2><p style="margin-top:12px">Hold the kickoff call. Once their files are loaded, their logins work and they’ve seen what’s missing, press the button. It asks them for <b>${gbp(R.golive)}</b> ${ahead ? 'by bank transfer through Stripe, ' : ''}and sets up the Direct Debit${ahead ? ' for month 7 onwards' : ''}.</p><button data-do="live"${ok ? '' : ' disabled'}>Confirm go-live and ask for payment</button>${ok ? '' : '<p class="mute small" style="margin-top:10px">This opens when all five steps are done and their email is connected.</p>'}</section>` : ''}`;
+      ${R.deposit_paid_at && !R.completed_at ? `<section><h2>Go-live</h2><p style="margin-top:12px">Do these first:</p><ol><li>Load their files and show them what’s missing on the kickoff call.</li><li>Make a login for each person who needs one. In their app: your initials, Settings and team, then Add someone. Give them their starting password by phone. They choose their own when they first sign in.</li></ol>${chk('logins', 'Their logins are made')}<p>The button emails them where to sign in. It asks them for <b>${gbp(R.golive)}</b> ${ahead ? 'by bank transfer through Stripe, ' : ''}and sets up the Direct Debit${ahead ? ' for month 7 onwards' : ''}.</p><button data-do="live"${ok ? '' : ' disabled'}>Confirm go-live and ask for payment</button>${ok ? '' : '<p class="mute small" style="margin-top:10px">This opens when all five steps are done and their email is connected.</p>'}</section>` : ''}`;
   }
   async function load() {
     if (!id) { Object.assign(S, { term: '6' }); R = null; form(); return; }
     let page; try { page = await A('offer_admin', { id }); } catch (e) { $('#app').innerHTML = logo + back + `<p class="note bad">${esc(e.message)}</p>`; return; }
     show(page);
   }
+  // Shows the step as done at once and saves behind it. Saves go one at a time, and a failed one is put back.
+  let marking = Promise.resolve();
+  const marks = [];
+  const tick = k => { const s = R.steps.find(x => x.key === k); if (!s) return; s.done = true; if (k === 'mailbox') s.info.state = 'connected'; s.saving = true; };
+  function mark(k) {
+    marks.push(k); tick(k); progress();
+    marking = marking.then(async () => {
+      let page, bad; try { page = (await A('offer_mark', { id, what: k })).page; } catch (e) { bad = e.message; }
+      marks.splice(marks.indexOf(k), 1);
+      if (!page) try { page = await A('offer_admin', { id }); } catch (e) { bad = 'That may not have saved. Please reload the page.'; }
+      if (page) { const typed = { upload: S.upload, connect: S.connect }; R = page; Object.assign(S, typed); marks.forEach(tick); progress(); }
+      if (bad) say(bad);
+    });
+  }
   // Pressing twice is how an email or a payment request is confirmed.
   let armed = null;
   const sure = (t, words) => { if (armed === t) { armed = null; return true; } armed = t; const l = t.textContent; t.textContent = words; setTimeout(() => { if (armed === t) { armed = null; if (t.isConnected) t.textContent = l; } }, 5000); return false; };
   $('#app').addEventListener('click', e => {
     const t = e.target.closest('[data-do],[data-mark]'); if (!t) return; const d = t.dataset.do;
-    if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) run(t, async () => { show((await A('offer_mark', { id, what: t.dataset.mark })).page); }, 'Saving…'); return; }
+    if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) mark(t.dataset.mark); return; }
     if (d === 'send') { if (!check() || !sure(t, `Press again to send to ${S.email}`)) return; run(t, async () => { show(await save(true)); say('Sent.', true); }, 'Sending…'); }
     if (d === 'preview') { if (!check()) return; const w = window.open('', '_blank'); run(t, async () => { let page; try { page = await save(); } catch (er) { if (w) w.close(); throw er; } const u = '/agreement/?id=' + id + '&preview=1'; if (w) w.location.href = u; else location.href = u; show(page); }, 'Saving…'); }
-    if (d === 'links') run(t, async () => { show((await A('offer_links', { id, upload: S.upload, connect: S.connect })).page); say('Links saved.', true); }, 'Saving…');
-    if (d === 'live' && sure(t, 'Press again to send the payment email')) run(t, async () => { show((await A('offer_golive', { id })).page); say('Go-live confirmed. The email is on its way.', true); }, 'Sending…');
+    if (d === 'links') run(t, async () => { await marking; show((await A('offer_links', { id, upload: S.upload, connect: S.connect })).page); say('Links saved.', true); }, 'Saving…');
+    if (d === 'live' && need([['logins', S.logins, 'Please make their logins first, then tick the box.']]) && sure(t, 'Press again to send the payment email')) run(t, async () => { await marking; show((await A('offer_golive', { id, logins: true })).page); say('Go-live confirmed. The email is on its way.', true); }, 'Sending…');
   });
   document.addEventListener('typed', () => { sum(); });
   addEventListener('hashchange', () => { id = location.hash.slice(1); load(); });
