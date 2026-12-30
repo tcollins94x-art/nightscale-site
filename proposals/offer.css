@@ -50,3 +50,8 @@ textarea.t{width:100%}
 @media print{body{background:#fff}.noprint,button,.btn,.logo{display:none!important}.text{max-height:none;overflow:visible;border:0;padding:0}}
 
 .loading{color:var(--mute);padding-top:70px;font-weight:600}.loading .bar{display:block;height:4px;border-radius:4px;margin-bottom:16px;background:linear-gradient(90deg,#e4ebee 0 35%,#4f46e5 50%,#e4ebee 65% 100%);background-size:300% 100%;animation:ld 1.4s linear infinite}@keyframes ld{from{background-position:100% 0}to{background-position:0 0}}@media(prefers-reduced-motion:reduce){.loading .bar{animation:none}}
+/* the kickoff calendar, loaded out of sight and shown on top */
+.pop{position:fixed;inset:0;z-index:50;background:rgba(11,18,20,.5);display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0}.pop.on{visibility:visible;opacity:1}
+.pop>div{background:#fff;border-radius:18px;width:100%;max-width:1000px;height:min(760px,100%);overflow:auto;position:relative}.pop header{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.pop header button{min-height:44px;padding:9px 16px;font-size:15px}
+.pop .wait{padding:60px 22px;text-align:center}.pop .wait .bar{margin:0 auto 16px}
+@media(max-width:620px){.pop{padding:0}.pop>div{border-radius:0;height:100%}}

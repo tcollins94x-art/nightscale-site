@@ -39,7 +39,7 @@
   const msg = '<p class="msg" role="alert"></p>';
   const BODY = {
     kickoff: () => step('kickoff').done ? `<p>${D.kick.start ? `You booked <b>${esc(when(D.kick.start))}</b>. If you’ve moved it since, your calendar invite has the latest time.` : 'We’ve agreed your call with you.'}</p>${D.kick.uid ? `<a class="btn" target="_blank" rel="noopener" href="https://cal.com/reschedule/${esc(D.kick.uid)}">Change the time</a>` : '<button class="alt" data-undo="kickoff">Pick another time</button>'}`
-      : `<p>We’ll go through your properties, sort anything that’s holding you up, and agree who checks certificates and rings landlords.</p><div class="grid">${inp('soft', 'Which property software do you use?', 'For example, Alto, Street or Reapit')}${inp('join', 'Is anyone else joining?', 'Add their name and job title')}</div><p>We may need to finish connecting your new email address on the call. If you don’t look after your agency’s email yourself, please invite the person who does.</p>${msg}<button data-do="times">Pick a time</button><div id="cal" hidden></div>`,
+      : `<p>We’ll go through your properties, sort anything that’s holding you up, and agree who checks certificates and rings landlords.</p><div class="grid">${inp('soft', 'Which property software do you use?', 'For example, Alto, Street or Reapit')}${inp('join', 'Is anyone else joining?', 'Add their name and job title')}</div><p>We may need to finish connecting your new email address on the call. If you don’t look after your agency’s email yourself, please invite the person who does.</p>${msg}<button data-do="times">Pick a time</button>`,
     data: () => step('data').done ? `<p>Signed by <b>${esc(D.sig.name)}</b>, ${esc(D.sig.role)}. We’ve emailed you copies of both agreements.</p>${doc('data', 'Read it again')}`
       : `<p><b>The main points</b></p><ul><li>The information stays yours. We only use it to run the service for you.</li><li>Our software helps read the certificates, and your team checks every one.</li><li>If you leave, everything goes back to you and is deleted within 30 days.</li><li>If anything goes wrong with the data, we tell you within 24 hours.</li></ul>${doc('data', 'Read the full data agreement')}<div class="grid">${inp('dname', 'Your full name')}${inp('drole', 'Your role')}</div>${chk('dagree', 'I’ve read the data agreement, and I can sign it for the agency.')}${msg}<button data-do="data">Sign data agreement</button>`,
     notice: () => step('notice').done ? `<p>Approved. It goes on the page where your landlords upload documents.</p>${doc('notice', 'See the notice')}${D.live ? '' : '<button class="alt" data-undo="notice">Change something</button>'}`
@@ -85,7 +85,6 @@
   const move = () => { const t = open && $(`[data-open="${open}"]`); if (t) t.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); };
   // Redraws around someone who may be typing, without losing their place.
   function refresh() {
-    if ($('#cal') && !$('#cal').hidden) { $$('.step').forEach((el, i) => { if (D.steps[i].done) $('em', el).textContent = 'Done'; }); return; }
     const f = document.activeElement, at = f && f.id, pos = at && f.selectionStart, shown = $$('details').map(d => d.open), y = scrollY; render();
     $$('details').forEach((d, i) => { d.open = !!shown[i]; }); docs();
     const n = at && document.getElementById(at); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (e) { /* not a text box */ } } scrollTo(0, y);
@@ -112,16 +111,26 @@
     }
     job = Promise.resolve(true); return true;
   }
-  // Cal.com's own calendar, inside the page. Its "booked" message ticks the step.
-  function times() {
-    const el = $('#cal'); el.hidden = false; if (el.dataset.on) return; el.dataset.on = 1;
-    const link = D.kickoff.replace(/^https:\/\/(www\.)?cal\.com\//, '').split('?')[0], notes = [S.soft && 'Software: ' + S.soft, S.join && 'Also joining: ' + S.join].filter(Boolean).join('. ');
-    const direct = `<p>The calendar didn’t load. <a target="_blank" rel="noopener" href="${esc(D.kickoff)}">Open it on Cal.com</a> instead.</p>`;
-    (function (C, A, L) { const p = (a, ar) => a.q.push(ar), d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; const s = d.createElement('script'); s.src = A; s.onerror = () => { el.innerHTML = direct; }; d.head.appendChild(s); cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; api.q = api.q || []; p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
-    Cal('init', { origin: 'https://cal.com' });
-    Cal('inline', { elementOrSelector: '#cal', calLink: link, config: { name: D.signed_name, email: D.details.main, notes } });
-    Cal('on', { action: 'bookingSuccessfulV2', callback: e => { const b = e.detail.data || {}; run(null, () => saveStep('kickoff', { start: b.startTime, uid: b.uid, soft: S.soft, join: S.join })); } });
+  // Cal.com's own calendar. It loads out of sight as soon as this page opens, so it's there when they press the button. Its "booked" message ticks the step.
+  let cal = null;
+  function loadCal() {
+    if (cal) cal.remove(); cal = document.createElement('div'); cal.className = 'pop'; cal.id = 'pop'; cal.at = Date.now(); cal.setAttribute('role', 'dialog'); cal.setAttribute('aria-modal', 'true'); cal.setAttribute('aria-label', 'Pick a time for your kickoff call'); cal.inert = true;
+    cal.innerHTML = '<div><header><b>Pick a time</b><button class="alt" data-close>Close</button></header><div class="wait loading" role="status"><span class="bar"></span><p>Opening the calendar…</p></div><div id="cal"></div></div>'; document.body.append(cal);
+    const mine = cal, wait = $('.wait', cal), direct = `<p>The calendar is taking a while. <a target="_blank" rel="noopener" href="${esc(D.kickoff)}">Open it on Cal.com</a> instead.</p>`;
+    const slow = () => { if (mine === cal && !wait.hidden) wait.innerHTML = direct; };
+    cal.slow = () => setTimeout(slow, 12000);
+    cal.addEventListener('click', e => { if (e.target === mine || e.target.closest('[data-close]')) shut(); });
+    const link = D.kickoff.replace(/^https:\/\/(www\.)?cal\.com\//, '').split('?')[0];
+    (function (C, A, L) { const p = (a, ar) => a.q.push(ar), d = C.document; C.Cal = C.Cal || function () { const c = C.Cal, ar = arguments; if (!c.loaded) { c.ns = {}; c.q = c.q || []; const s = d.createElement('script'); s.src = A; s.onerror = slow; d.head.appendChild(s); c.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; api.q = api.q || []; p(c, ar); return; } p(c, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    if (!loadCal.on) { loadCal.on = 1; Cal('init', { origin: 'https://cal.com' });
+      Cal('on', { action: 'linkReady', callback: () => { const w = $('.wait', cal); if (w) w.hidden = true; } });
+      Cal('on', { action: 'bookingSuccessfulV2', callback: e => { const b = e.detail.data || {}; shut(); cal.at = 0; run(null, () => saveStep('kickoff', { start: b.startTime, uid: b.uid, soft: S.soft, join: S.join })); } }); }
+    Cal('inline', { elementOrSelector: '#cal', calLink: link, config: { name: D.signed_name, email: D.details.main } });
   }
+  // Free times go out of date, so a calendar that's been waiting over 15 minutes is loaded again.
+  function times() { if (!cal || Date.now() - cal.at > 9e5) loadCal(); cal.classList.add('on'); cal.inert = false; document.body.style.overflow = 'hidden'; $('[data-close]', cal).focus(); cal.slow(); }
+  function shut() { if (!cal || !cal.classList.contains('on')) return; cal.classList.remove('on'); cal.inert = true; document.body.style.overflow = ''; const b = $('[data-do=times]'); if (b) b.focus(); }
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   const DO = {
     times: async () => times(),
     copy: () => navigator.clipboard.writeText(itMsg()).then(() => { $('#copied').textContent = 'Copied'; }, () => { $('#copied').textContent = 'Couldn’t copy. Please select the text instead.'; }),
@@ -140,7 +149,7 @@
     const label = t.textContent; run(t, async () => { if ((await DO[t.dataset.do]()) === false) { t.disabled = false; t.textContent = label; } }, ['pay', 'dd'].includes(t.dataset.do) ? 'Opening the payment page…' : 'Saving…');
   });
   document.addEventListener('typed', e => { docs(); if (e.detail === 'prov') conn(); });
-  open = D.live ? '' : nextOpen(); render();
+  open = D.live ? '' : nextOpen(); render(); if (!step('kickoff').done) loadCal();
   if (D.recorded === false) job = settle();
   // Shown from this visit's copy first, then brought up to date.
   else if (quick) NSP.api('offer_get', { id }).then(x => {
