@@ -56,3 +56,7 @@ textarea.t{width:100%}
 .pop .wait{padding:60px 22px;text-align:center}.pop .wait .bar{margin:0 auto 16px}
 @media(max-width:620px){.pop{padding:0}.pop>div{border-radius:0;height:100%}}
 .ask h4{font-size:15.5px;margin:18px 0 6px}.ask ol,.ask ul{margin:0 0 12px;padding-left:22px}.ask li{margin-bottom:6px}.end{border-top:4px solid var(--ind)}
+
+[aria-busy=true]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.6em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:nsspin .7s linear infinite}
+@keyframes nsspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[aria-busy=true]::before{animation-duration:3s}}

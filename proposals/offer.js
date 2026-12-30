@@ -31,8 +31,8 @@ window.OFFER = (function () {
   // One press at a time, with any problem shown beside the button.
   let busy = false;
   async function run(btn, fn, words = 'One moment…') {
-    if (busy) return; busy = true; const l = btn && btn.innerHTML; if (btn) { btn.disabled = true; btn.textContent = words; }
-    try { await fn(); } catch (e) { say(/fetch|network|load failed/i.test(e.message) ? 'We couldn’t connect. Please check your internet and try again.' : e.message); if (btn && btn.isConnected) { btn.disabled = false; btn.innerHTML = l; } } finally { busy = false; }
+    if (busy) return; busy = true; const l = btn && btn.innerHTML; if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = words; }
+    try { await fn(); } catch (e) { say(/fetch|network|load failed/i.test(e.message) ? 'We couldn’t connect. Please check your internet and try again.' : e.message); if (btn && btn.isConnected) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = l; } } finally { busy = false; }
   }
   const sorry = m => { $('#app').innerHTML = logo + `<h1>We couldn’t open this page</h1><p class="lead">${esc(m)}</p><p>If the link in your email doesn’t work, please reply to it.</p>`; };
   // Tells us the page was opened, as proposals do. Off in preview and on Tom's own browser.

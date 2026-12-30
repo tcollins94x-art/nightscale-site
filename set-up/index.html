@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Get set up · Nightscale</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
@@ -157,6 +157,7 @@
     const label = t.textContent; run(t, async () => { if ((await DO[t.dataset.do]()) === false) { t.disabled = false; t.textContent = label; } }, ['pay', 'dd'].includes(t.dataset.do) ? 'Opening the payment page…' : t.dataset.do === 'data' ? 'Saving your signature…' : 'Saving…');
   });
   document.addEventListener('typed', e => { docs(); if (e.detail === 'prov') conn(); if (e.detail === 'keepfor' && $('#keepbox')) $('#keepbox').hidden = S.keepfor !== 'other'; });
+  NSP.keepWarm(() => ['offer_get', { id }]);
   open = D.live ? '' : nextOpen(); render(); if (!step('kickoff').done) loadCal();
   if (D.recorded === false) job = settle();
   // Shown from this visit's copy first, then brought up to date.

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Proposals · Nightscale admin</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/proposal.css">
 <style>
@@ -185,6 +185,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   let KEY = sessionStorage.getItem('nsp_key') || '';
   let doc = null, cur = { id: null, version: null, locked: false, status: 'draft' };
   const A = (action, data) => NSP.api(action, Object.assign({ key: KEY }, data || {}));
+  NSP.keepWarm(() => ['login', { key: KEY }]);
   const toast = (m, bad) => { const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), bad ? 5000 : 2600); };
   const linkFor = id => location.origin + '/p/?id=' + id;
   function show(v) { ['vLogin', 'vList', 'vEdit'].forEach(x => $('#' + x).hidden = x !== v); $('#topActs').hidden = v === 'vLogin'; window.scrollTo(0, 0); }
@@ -341,12 +342,13 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   };
 
   // ---------- send / complete modal ----------
-  let modalAction = null;
+  let modalAction = null, saved = Promise.resolve(true);
   const first = n => (n || '').trim().split(/\s+/)[0] || 'there';
   $$('[data-close]').forEach(b => b.onclick = () => $('#mSend').hidden = true);
   $('#sendBtn').onclick = async () => {
     if (!validate(true)) return;
-    if (!(await save(true))) return;
+    // The window opens at once and the draft saves behind it. "Send now" waits for that save.
+    saved = dirty || !cur.id || saving ? save(true).then(ok => { if (!ok) $('#mSend').hidden = true; return ok; }) : Promise.resolve(true);
     const resend = !!cur.sent_at;
     $('#mTitle').textContent = resend ? 'Send it again' : 'Send proposal';
     $('#mSub').textContent = 'Goes from your Gmail. {link} becomes a "View your proposal" button.';
@@ -356,6 +358,7 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
     $('#mHint').textContent = cur.locked ? '' : 'Automatic chasers go on day 3, 7 and 14 if it isn’t signed, and stop as soon as it is.';
     $('#mGo').textContent = 'Send now';
     modalAction = async () => {
+      if (!(await saved)) throw new Error('The draft didn’t save, so nothing was sent. Please try again.');
       await A('send', { id: cur.id, to: $('#mTo').value.trim(), subject: $('#mSubj').value.trim(), message: $('#mMsg').value });
       cur.sent_at = cur.sent_at || new Date().toISOString(); toast('Sent to ' + $('#mTo').value.trim()); $('#savedTxt').textContent = 'Sent just now';
     };
@@ -374,8 +377,8 @@ table.list td small{display:block;color:var(--mute);font-size:12.5px}
   }
   $('#mGo').onclick = async () => {
     if (!$('#mMsg').value.includes('{link}')) return toast('Keep {link} in the message', true);
-    const b = $('#mGo'), l = b.textContent; b.disabled = true; b.textContent = 'Sending…';
-    try { await modalAction(); $('#mSend').hidden = true; } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.textContent = l; }
+    const b = $('#mGo'), l = b.textContent; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = 'Sending…';
+    try { await modalAction(); $('#mSend').hidden = true; } catch (e) { toast(e.message, true); } finally { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = l; }
   };
 
   // ---------- routing ----------

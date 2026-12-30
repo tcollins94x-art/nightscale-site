@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Your agreement · Nightscale</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
@@ -24,6 +24,7 @@
   if (!D) { try { D = await NSP.api('offer_get', { id }); } catch (e) { return sorry(e.message); } }
   if (!preview) keep(id, D);
   track();
+  if (!preview) NSP.keepWarm(() => ['offer_get', { id }]);
   const P = D.price, twelve = D.term === '12', ahead = D.term === 'ahead', box = 'register@' + (D.email.split('@')[1] || 'youragency.co.uk');
   Object.assign(S, { main: D.email }, store(KEY) || {}, { agree: false });
   const docs = () => { const v = { AGENCY: S.legal || D.company, COMPANY_NUMBER: S.nonumber ? 'a business without a company number' : S.co && 'company number ' + S.co, AGENCY_ADDRESS: S.addr, AGENCY_EMAIL: S.main, BILLING_NAME: S.bname, BILLING_EMAIL: S.bemail };
@@ -58,7 +59,7 @@
       const { agree, ...details } = S;
       try { location.href = (await NSP.api('offer_sign', { id, version: D.version, agree, details })).url; }
       catch (er) { if (/signature is saved|already signed/.test(er.message)) { toPay(); OFFER.say(er.message); } else throw er; }
-    }, 'Signing…');
+    }, 'Saving your signature…');
   };
 })();
 </script>

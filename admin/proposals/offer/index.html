@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Landlord register · Nightscale admin</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
@@ -20,6 +20,7 @@
 (function () {
   const { $, esc, gbp, S, logo, inp, chk, sel, need, mailOK, txt, run, say } = OFFER;
   const KEY = sessionStorage.getItem('nsp_key'); if (!KEY) { location.replace('/admin/proposals/'); return; }
+  NSP.keepWarm(() => ['login', { key: KEY }]);
   const A = (a, d) => NSP.api(a, Object.assign({ key: KEY }, d || {})), back = '<p><a href="/admin/proposals/">Back to all proposals</a></p>';
   // Shown while typing. The workflow works out the real price itself when this is saved.
   const BANDS = [[100, 'Up to 100', 799, 395, 2250], [250, '101 to 250', 1499, 695, 3970], [400, '251 to 400', 1999, 895, 5100], [600, '401 to 600', 2499, 1195, 6820]];
@@ -67,7 +68,7 @@
   }
   // Pressing twice is how an email or a payment request is confirmed.
   let armed = null;
-  const sure = (t, words) => { if (armed === t) { armed = null; return true; } armed = t; const l = t.textContent; t.textContent = words; setTimeout(() => { if (armed === t) { armed = null; if (t.isConnected) t.textContent = l; } }, 5000); return false; };
+  const sure = (t, words) => { if (armed === t) { armed = null; return true; } armed = t; NSP.warm(); const l = t.textContent; t.textContent = words; setTimeout(() => { if (armed === t) { armed = null; if (t.isConnected) t.textContent = l; } }, 5000); return false; };
   $('#app').addEventListener('click', e => {
     const t = e.target.closest('[data-do],[data-mark]'); if (!t) return; const d = t.dataset.do;
     if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) mark(t.dataset.mark); return; }

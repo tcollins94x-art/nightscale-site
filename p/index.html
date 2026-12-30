@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Your proposal · Nightscale</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/proposals/proposal.css">
 <style>
@@ -87,6 +87,7 @@ label.f input:focus{outline:2px solid var(--blue);border-color:transparent}
   if (justPaid && !landed()) {
     for (let i = 0; i < 4; i++) { await new Promise(r => setTimeout(r, 2500)); try { await load(); } catch (e) { break; } if (landed()) break; }
   }
+  if (!preview) NSP.keepWarm(() => ['get', { id }]);
   draw();
 
   function draw() {
@@ -131,19 +132,19 @@ label.f input:focus{outline:2px solid var(--blue);border-color:transparent}
         const err = $('#signErr'); err.hidden = true;
         if (preview) { err.textContent = 'Signing is turned off in preview.'; err.hidden = false; return; }
         if (f.name.value.trim().split(/\s+/).length < 2) { err.textContent = 'Please type your full name (first and last).'; err.hidden = false; return; }
-        const btn = $('#signBtn'); btn.disabled = true; btn.textContent = 'Signing…';
+        const btn = $('#signBtn'); btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Saving your signature…';
         try {
           const r = await NSP.api('sign', { id, name: f.name.value.trim(), role: f.role.value.trim(), version: P.version, device: dev });
           btn.textContent = 'Taking you to secure payment…';
           location.href = r.url;
-        } catch (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; btn.textContent = `Sign and pay ${NSP.money(T.deposit)} deposit →`; }
+        } catch (e) { err.textContent = e.message; err.hidden = false; btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = `Sign and pay ${NSP.money(T.deposit)} deposit →`; }
       });
     }
     document.querySelectorAll('[data-pay]').forEach(btn => btn.addEventListener('click', async () => {
       if (preview) return;
-      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening secure payment…';
+      const label = btn.textContent; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Opening the payment page…';
       try { const r = await NSP.api('pay', { id, stage: btn.dataset.pay }); location.href = r.url; }
-      catch (e) { btn.disabled = false; btn.textContent = label; alert(e.message); }
+      catch (e) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = label; alert(e.message); }
     }));
   }
   $('#pdfBtn').addEventListener('click', () => { const t = document.querySelector('.pd-terms'); if (t) t.open = true; window.print(); });

@@ -140,8 +140,16 @@
 
   // ---- API client. Sends text/plain JSON so the browser skips the CORS pre-flight. ----
   const CFG = window.NS_PROPOSALS || {};
+  // The system goes to sleep after about 15 seconds. While someone fills in a form, a quiet request keeps it awake, so their press is quick.
+  let last = 0, warms = 0, warmer = null;
+  function warm(more) { if (more) warms = 0; if (!warmer || CFG.demo || Date.now() - last < 11000 || ++warms > 12) return; api(...warmer()).catch(() => {}); }
+  const keepWarm = f => { if (!warmer) ['focusin', 'change', 'input'].forEach(n => document.addEventListener(n, e => { if (e.target.matches && e.target.matches('input,select,textarea')) warm(); }));
+    if (!warmer) document.addEventListener('pointerover', e => { if (e.target.closest && e.target.closest('button')) warm(); }); warmer = f; };
+  // Back from the payment page with the browser's Back button: start fresh, or the pressed button stays stuck.
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   async function api(action, data) {
     if (CFG.demo) return window.NS_DEMO_API(action, data || {});
+    last = Date.now();
     const res = await fetch(CFG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(Object.assign({ action }, data || {})) });
     let out = null; try { out = await res.json(); } catch (e) { /* empty */ }
     if (Array.isArray(out)) out = out[0];
@@ -155,5 +163,5 @@
     fetch(CFG.api, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
   }
 
-  window.NSP = { render, totals, money, num, esc, fmtDate, fmtDateTime, setPath, api, beacon, supportOptional, comeback, DEFAULT_TERMS, DEFAULT_SUPPORT };
+  window.NSP = { render, totals, money, num, esc, fmtDate, fmtDateTime, setPath, api, beacon, warm, keepWarm, supportOptional, comeback, DEFAULT_TERMS, DEFAULT_SUPPORT };
 })();
