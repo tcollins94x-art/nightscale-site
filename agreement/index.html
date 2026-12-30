@@ -12,28 +12,32 @@
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
 <body>
-<main id="app" class="slim"><p class="mute">Loading…</p></main>
+<main id="app" class="slim"><div class="loading" role="status"><span class="bar"></span>Getting your page ready…</div></main>
 <script src="/proposals/config.js"></script>
 <script src="/proposals/render.js"></script>
 <script src="/proposals/offer.js"></script>
 <script>
 (async function () {
-  const { $, $$, esc, gbp, id, q, preview, logo, store, S, inp, chk, mailOK, txt, need, fill, doc, run, sorry, track } = OFFER;
+  const { $, $$, esc, gbp, id, q, preview, logo, store, S, inp, chk, mailOK, txt, need, fill, doc, redraw, keep, run, sorry, track } = OFFER;
   const KEY = 'ns_agreement_' + id; let D;
-  try { D = await NSP.api('offer_get', { id }); } catch (e) { return sorry(e.message); }
+  D = q.get('paid') === 'deposit' ? keep(id) : null; // back from paying: thank them straight away
+  if (!D) { try { D = await NSP.api('offer_get', { id }); } catch (e) { return sorry(e.message); } }
+  if (!preview) keep(id, D);
   track();
   const P = D.price, twelve = D.term === '12', ahead = D.term === 'ahead', box = 'register@' + (D.email.split('@')[1] || 'youragency.co.uk');
   Object.assign(S, { main: D.email }, store(KEY) || {}, { agree: false });
   const docs = () => { const v = { AGENCY: S.legal || D.company, COMPANY_NUMBER: S.nonumber ? 'a business without a company number' : S.co && 'company number ' + S.co, AGENCY_ADDRESS: S.addr, AGENCY_EMAIL: S.main, BILLING_NAME: S.bname, BILLING_EMAIL: S.bemail };
-    $$('[data-doc]').forEach(d => { d.innerHTML = fill(D[d.dataset.doc], v); }); };
+    redraw(k => fill(D[k], v)); };
   function paid() {
     $('#app').innerHTML = `${logo}<h1>Payment received, thank you</h1><p class="lead">Next, there are five short steps to get you set up. We’ve emailed you the link too, so you can stop and come back.</p>
       <div class="ask"><h3>One thing to start today: a new email address</h3><p>Your landlords will hear from an address in your agency’s name, such as <b>${esc(box)}</b>. It needs to be a new mailbox, used only for this. If someone else looks after your email, ask them now. There’s a message you can send them in step 4.</p></div><a class="btn" href="/set-up/?id=${esc(id)}">Go to your set-up page</a>
       <section>${doc('terms', 'Read your signed agreement')}</section>`; docs();
+    // Gets the set-up page ready while they read this.
+    NSP.api('offer_check', { id }).then(x => { D = x.page; keep(id, D); docs(); }).catch(() => {});
   }
   function toPay() {
     $('#app').innerHTML = `${logo}<h1>Thank you, that’s signed</h1><p class="lead">The last step is the first half of the set-up fee.</p><div class="due"><span>To pay today</span><strong>${gbp(P.first)}</strong><p>Half of your one-off ${gbp(P.set)} set-up fee.</p></div><p class="msg" role="alert"></p><button id="pay">Pay ${gbp(P.first)}</button><section>${doc('terms', 'Read your signed agreement')}</section>`; docs();
-    $('#pay').onclick = e => run(e.target, async () => { location.href = (await NSP.api('offer_pay', { id })).url; });
+    $('#pay').onclick = e => run(e.target, async () => { location.href = (await NSP.api('offer_pay', { id })).url; }, 'Opening the payment page…');
   }
   if (D.paid || q.get('paid') === 'deposit') return paid();
   if (D.signed) return toPay();
@@ -54,7 +58,7 @@
       const { agree, ...details } = S;
       try { location.href = (await NSP.api('offer_sign', { id, version: D.version, agree, details })).url; }
       catch (er) { if (/signature is saved|already signed/.test(er.message)) { toPay(); OFFER.say(er.message); } else throw er; }
-    });
+    }, 'Signing…');
   };
 })();
 </script>

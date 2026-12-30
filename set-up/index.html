@@ -12,21 +12,23 @@
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
 <body>
-<main id="app" class="slim"><p class="mute">Loading…</p></main>
+<main id="app" class="slim"><div class="loading" role="status"><span class="bar"></span>Getting your page ready…</div></main>
 <script src="/proposals/config.js"></script>
 <script src="/proposals/render.js"></script>
 <script src="/proposals/offer.js"></script>
 <script>
 (async function () {
-  const { $, $$, esc, gbp, id, q, logo, S, inp, sel, chk, mailOK, txt, need, fill, doc, run, sorry } = OFFER;
-  let D, open = null, tries = 0;
+  const { $, $$, esc, gbp, id, q, logo, S, inp, sel, chk, mailOK, txt, need, fill, doc, redraw, keep, run, sorry } = OFFER;
+  let D, open = null, tries = 0, saving = '', job = Promise.resolve(true);
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const load = async () => { D = await NSP.api('offer_get', { id }); };
-  try { await load(); } catch (e) { return sorry(e.message); }
+  // Asks Stripe itself whether they've paid, so nobody waits for its message to reach us.
+  const check = async late => { D = (await NSP.api('offer_check', { id, late })).page; keep(id, D); };
+  const kept = q.get('paid') ? null : keep(id), quick = !!(kept && kept.paid);
+  if (quick) D = kept; else try { await check(); } catch (e) { return sorry(e.message); }
   // Back from paying: the bank's message can land a few seconds after they do.
   const landing = () => !D.paid || (q.get('paid') === 'dd' && !D.dd) || (q.get('paid') === 'final' && !D.settled && !D.dd);
   if (!D.paid && !D.signed) { location.replace('/agreement/?id=' + encodeURIComponent(id)); return; }
-  while (landing() && tries++ < 15) { if (tries === 1) $('#app').innerHTML = logo + '<h1>Just checking your payment</h1><p class="lead">This takes a few seconds.</p>'; await wait(3000); try { await load(); } catch (e) { /* try again */ } }
+  while (landing() && tries++ < 15) { if (tries === 1) $('#app').innerHTML = logo + '<h1>Just checking your payment</h1><p class="lead">This takes a few seconds.</p>'; await wait(2000); try { await check(); } catch (e) { /* try again */ } }
   if (!D.paid) { $('#app').innerHTML = `${logo}<h1>Your payment hasn’t reached us yet</h1><p class="lead">If you’ve just paid, please refresh this page in a minute.</p><a class="btn" href="/agreement/?id=${esc(id)}">Go to payment</a>`; return; }
   Object.assign(S, { dname: D.signed_name, drole: D.signed_role, pemail: D.n.email || D.details.main, phone: D.n.phone, keep: D.n.keep, abroad: D.n.abroad, box: D.mailbox.box, prov: D.mailbox.prov });
   const SUB = { kickoff: '20 minutes', data: 'How we look after your landlords’ information', notice: 'What landlords see before they send you anything', mailbox: 'The one your landlords will hear from', uploaded: 'So we can show you every gap' };
@@ -67,7 +69,7 @@
     return `<div class="due"><span>You’re live. Now due</span><strong>${gbp(D.price.rest)}</strong><p>The second half of your set-up fee, ${gbp(D.price.first)}, and your first month, ${gbp(D.price.mo)}. After this, it’s ${gbp(D.price.mo)} on the same date each month${D.term === '12' ? ', with month 12 free' : ''}.</p></div><p class="msg" role="alert"></p><button data-do="pay" style="margin-bottom:34px">Pay and set up your Direct Debit</button>`;
   }
   const docs = () => { const v = { PRIVACY_EMAIL: S.pemail, AGENCY_PHONE: S.phone, AGENCY_RETENTION: S.keep, EMAIL_ABROAD: D.abroad[S.abroad], LAWFUL_BASIS: S.basis && '“legitimate interests”. We have a genuine need to get what we manage ready for the register, and you’d expect your letting agent to do this.', DATE: NSP.fmtDate() };
-    $$('[data-doc]').forEach(d => { d.innerHTML = fill(D[d.dataset.doc], v); }); };
+    redraw(k => fill(D[k], v)); };
   function conn() { const c = $('#conn'); if (!c) return;
     c.innerHTML = !S.prov ? '' : S.prov === 'ms' && D.connect ? `<p>You’ll sign in on Microsoft’s own page, so we never see the password. If it asks for an administrator, send the link to whoever looks after your email.</p><p><a class="btn" target="_blank" rel="noopener" href="${esc(D.connect)}">Sign in with Microsoft</a></p><p>When that page says it’s connected, come back here:</p><button data-do="connected">It’s connected</button> <button class="alt" data-do="oncall">Do this on the call</button>`
       : `<p>${S.prov === 'other' ? 'We’ll look at this together on your kickoff call. If your email isn’t with Microsoft or Google, we’ll help you choose a mailbox that works.' : 'We’ll connect this one together on your kickoff call. Please have its sign-in details with you.'}</p><button data-do="oncall">Do this on the call</button>`; }
@@ -75,12 +77,41 @@
     const n = D.steps.filter(s => s.done).length, all = n === D.steps.length;
     $('#app').innerHTML = `${logo}<h1>${D.live ? 'Your Nightscale page' : all ? 'You’re all set' : 'Get set up'}</h1><p class="lead">${D.live ? esc(D.company) : all ? `Next, we’ll show you every missing, expired or failed certificate. We aim to do that the same day, and always within 72 hours. We’ll go through it all on your kickoff call.` : `${esc(D.company)}. Your progress is saved, so you can stop and come back.`}</p>${due()}
       <b>${n} of ${D.steps.length} done</b><div class="prog"><i style="width:${n / D.steps.length * 100}%"></i></div>
-      ${D.steps.map((s, i) => { const o = open === s.key, lock = s.key === 'uploaded' && !step('data').done; return `<div class="step${s.done ? ' done' : ''}"><button data-open="${s.key}" aria-expanded="${o}"><span class="dot">${s.done ? '✓' : i + 1}</span><span>${esc(s.name)}<small>${lock ? 'Opens once the data agreement is signed' : SUB[s.key]}</small></span><em>${s.done ? (s.key === 'mailbox' && D.mailbox.state === 'call' ? 'On the call' : 'Done') : lock ? 'Locked' : o ? 'Close' : 'Open'}</em></button>${o ? `<div class="body">${BODY[s.key]()}</div>` : ''}</div>`; }).join('')}
+      ${D.steps.map((s, i) => { const o = open === s.key, lock = s.key === 'uploaded' && !step('data').done; return `<div class="step${s.done ? ' done' : ''}"><button data-open="${s.key}" aria-expanded="${o}"><span class="dot">${s.done ? '✓' : i + 1}</span><span>${esc(s.name)}<small>${lock ? 'Opens once the data agreement is signed' : SUB[s.key]}</small></span><em>${saving === s.key ? 'Saving…' : s.done ? (s.key === 'mailbox' && D.mailbox.state === 'call' ? 'On the call' : 'Done') : lock ? 'Locked' : o ? 'Close' : 'Open'}</em></button>${o ? `<div class="body">${BODY[s.key]()}</div>` : ''}</div>`; }).join('')}
       ${all && !D.live ? `<div class="ask"><h3>What happens next</h3><p>${D.props <= 250 ? 'Every landlord who owes something is emailed within 3 working days of us getting your list. ' : ''}Emails go out on weekdays, 8.30am to 6pm.</p><p>No landlord is emailed until the mailbox is connected and you’ve approved the privacy notice. Before the first emails go, we’ll give you a short message to send your landlords, so they know ours are genuine.</p></div>` : ''}
       <section>${doc('terms', 'Read your signed agreement')}</section>`;
     docs(); conn();
   }
-  async function saveStep(k, values, undo) { await NSP.api('offer_step', { id, step: k, values, undo }); await load(); open = undo ? k : nextOpen(); render(); const t = open && $(`[data-open="${open}"]`); if (t) t.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); }
+  const move = () => { const t = open && $(`[data-open="${open}"]`); if (t) t.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); };
+  // Redraws around someone who may be typing, without losing their place.
+  function refresh() {
+    if ($('#cal') && !$('#cal').hidden) { $$('.step').forEach((el, i) => { if (D.steps[i].done) $('em', el).textContent = 'Done'; }); return; }
+    const f = document.activeElement, at = f && f.id, pos = at && f.selectionStart, shown = $$('details').map(d => d.open), y = scrollY; render();
+    $$('details').forEach((d, i) => { d.open = !!shown[i]; }); docs();
+    const n = at && document.getElementById(at); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (e) { /* not a text box */ } } scrollTo(0, y);
+  }
+  // Most steps open the next one straight away and save behind it. Signing, undoing and the last step wait for the save.
+  async function saveStep(k, values, undo) {
+    if (!(await job)) return;
+    const send = () => NSP.api('offer_step', { id, step: k, values, undo }).then(r => { D = r.page; keep(id, D); });
+    if (undo || k === 'data' || D.steps.filter(s => !s.done).length < 2) { await send(); open = undo ? k : nextOpen(); render(); move(); return; }
+    const was = JSON.parse(JSON.stringify(D)); step(k).done = true; saving = k;
+    if (k === 'kickoff') D.kick = { start: values.start, uid: values.uid };
+    if (k === 'mailbox') D.mailbox = { box: values.box, state: values.connected ? 'connected' : 'call' };
+    open = nextOpen(); render(); move();
+    job = send().then(() => { saving = ''; refresh(); return true; }, e => {
+      D = was; saving = ''; open = k; render(); move(); job = Promise.resolve(true);
+      OFFER.say(/fetch|network|load failed/i.test(e.message) ? 'That didn’t save. Please check your internet and press it again.' : e.message); return false; });
+  }
+  addEventListener('beforeunload', e => { if (saving) e.preventDefault(); });
+  // Stripe says they've paid but its message hasn't reached us yet. Steps wait here; after 40 seconds we record it ourselves.
+  async function settle() {
+    for (let i = 1; i <= 12; i++) {
+      await wait(4000);
+      try { const late = i >= 10, x = late ? (await NSP.api('offer_check', { id, late })).page : await NSP.api('offer_get', { id }); if (x.paid && x.recorded !== false) { D = x; keep(id, D); refresh(); return true; } } catch (e) { /* try again */ }
+    }
+    job = Promise.resolve(true); return true;
+  }
   // Cal.com's own calendar, inside the page. Its "booked" message ticks the step.
   function times() {
     const el = $('#cal'); el.hidden = false; if (el.dataset.on) return; el.dataset.on = 1;
@@ -106,10 +137,16 @@
     if (t.dataset.open) { open = open === t.dataset.open ? '' : t.dataset.open; render(); return; }
     if (t.dataset.undo) { S.approve = false; run(t, () => saveStep(t.dataset.undo, {}, true)); return; }
     if (['copy', 'times'].includes(t.dataset.do)) { DO[t.dataset.do](); return; }
-    const label = t.textContent; run(t, async () => { if ((await DO[t.dataset.do]()) === false) { t.disabled = false; t.textContent = label; } });
+    const label = t.textContent; run(t, async () => { if ((await DO[t.dataset.do]()) === false) { t.disabled = false; t.textContent = label; } }, ['pay', 'dd'].includes(t.dataset.do) ? 'Opening the payment page…' : 'Saving…');
   });
   document.addEventListener('typed', e => { docs(); if (e.detail === 'prov') conn(); });
   open = D.live ? '' : nextOpen(); render();
+  if (D.recorded === false) job = settle();
+  // Shown from this visit's copy first, then brought up to date.
+  else if (quick) NSP.api('offer_get', { id }).then(x => {
+    if (saving || JSON.stringify(x) === JSON.stringify(D)) return;
+    D = x; keep(id, D); if (D.live) open = ''; else if (open && step(open).done) open = nextOpen(); refresh();
+  }).catch(() => {});
 })();
 </script>
 </body>

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/proposals/offer.css">
 </head>
 <body>
-<main id="app" class="slim"><p class="mute">Loading…</p></main>
+<main id="app" class="slim"><div class="loading" role="status"><span class="bar"></span>Getting this page ready…</div></main>
 <script src="/proposals/config.js"></script>
 <script src="/proposals/render.js"></script>
 <script src="/proposals/offer.js"></script>
@@ -28,7 +28,9 @@
   function sum() { const el = $('#sum'); if (!el) return; const n = Math.floor(NSP.num(S.props)), b = BANDS.find(x => n <= x[0]);
     el.innerHTML = n < 1 ? '' : !b ? '<p class="tag n">Above 600 properties, agree a price first.</p>' : `<ul class="rows"><li><span>Price band</span><b>${b[1]}</b></li><li><span>They pay on signing</span><b>${gbp(b[2] / 2)}</b></li><li><span>They pay on go-live</span><b>${gbp(b[2] / 2 + b[3])}</b></li><li><span>Then each month by Direct Debit</span><b>${gbp(b[3])}</b></li></ul>`; }
   const check = () => need([['company', txt(S.company)], ['contact', txt(S.contact)], ['email', mailOK(S.email), 'Please check their email address.'], ['props', NSP.num(S.props) >= 1], ['props', NSP.num(S.props) <= 600, 'Above 600 properties, agree a price with them first.']]);
-  async function save() { const r = await A('offer_save', { id: id || undefined, doc: { offer: 'letting-agents', company: S.company, contact: S.contact, email: S.email, props: S.props, term: '6' } }); id = r.id; history.replaceState(null, '', '#' + id); }
+  // Every save sends the up-to-date page back, so there's no second wait.
+  const show = page => { R = page; Object.assign(S, R.doc, { props: String(R.doc.props), upload: R.links.upload || '', connect: R.links.connect || '' }); if (R.signed_at) progress(); else form(); };
+  async function save(send) { const r = await A('offer_save', { send, id: id || undefined, doc: { offer: 'letting-agents', company: S.company, contact: S.contact, email: S.email, props: S.props, term: '6' } }); id = r.page.id; history.replaceState(null, '', '#' + id); return r.page; }
   function form() {
     $('#app').innerHTML = `${logo}${back}<h1>${id ? esc(R.doc.company) : 'Landlord register'}</h1><p class="lead">${R && R.sent_at ? `Sent ${when(R.sent_at)}. ${R.views ? `Opened ${R.views} time${R.views === 1 ? '' : 's'}.` : 'Not opened yet.'} Waiting for them to sign.` : 'They get one email, with one link to read, sign and pay.'}</p>
       ${R && R.missing.length ? `<p class="note bad"><b>It can’t be sent yet.</b> Settings in n8n still needs ${esc(R.missing.join(', '))}.</p>` : ''}
@@ -46,19 +48,19 @@
   }
   async function load() {
     if (!id) { Object.assign(S, { term: '6' }); R = null; form(); return; }
-    try { R = await A('offer_admin', { id }); } catch (e) { $('#app').innerHTML = logo + back + `<p class="note bad">${esc(e.message)}</p>`; return; }
-    Object.assign(S, R.doc, { props: String(R.doc.props), upload: R.links.upload || '', connect: R.links.connect || '' }); if (R.signed_at) progress(); else form();
+    let page; try { page = await A('offer_admin', { id }); } catch (e) { $('#app').innerHTML = logo + back + `<p class="note bad">${esc(e.message)}</p>`; return; }
+    show(page);
   }
   // Pressing twice is how an email or a payment request is confirmed.
   let armed = null;
   const sure = (t, words) => { if (armed === t) { armed = null; return true; } armed = t; const l = t.textContent; t.textContent = words; setTimeout(() => { if (armed === t) { armed = null; if (t.isConnected) t.textContent = l; } }, 5000); return false; };
   $('#app').addEventListener('click', e => {
     const t = e.target.closest('[data-do],[data-mark]'); if (!t) return; const d = t.dataset.do;
-    if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) run(t, async () => { await A('offer_mark', { id, what: t.dataset.mark }); await load(); }); return; }
-    if (d === 'send') { if (!check() || !sure(t, `Press again to send to ${S.email}`)) return; run(t, async () => { await save(); await A('offer_send', { id }); await load(); say('Sent.', true); }); }
-    if (d === 'preview') { if (!check()) return; const w = window.open('', '_blank'); run(t, async () => { try { await save(); } catch (er) { if (w) w.close(); throw er; } const u = '/agreement/?id=' + id + '&preview=1'; if (w) w.location.href = u; else location.href = u; await load(); }); }
-    if (d === 'links') run(t, async () => { await A('offer_links', { id, upload: S.upload, connect: S.connect }); await load(); say('Links saved.', true); });
-    if (d === 'live' && sure(t, 'Press again to send the payment email')) run(t, async () => { await A('offer_golive', { id }); await load(); say('Go-live confirmed. The email is on its way.', true); });
+    if (t.dataset.mark) { if (sure(t, 'Press again to confirm')) run(t, async () => { show((await A('offer_mark', { id, what: t.dataset.mark })).page); }, 'Saving…'); return; }
+    if (d === 'send') { if (!check() || !sure(t, `Press again to send to ${S.email}`)) return; run(t, async () => { show(await save(true)); say('Sent.', true); }, 'Sending…'); }
+    if (d === 'preview') { if (!check()) return; const w = window.open('', '_blank'); run(t, async () => { let page; try { page = await save(); } catch (er) { if (w) w.close(); throw er; } const u = '/agreement/?id=' + id + '&preview=1'; if (w) w.location.href = u; else location.href = u; show(page); }, 'Saving…'); }
+    if (d === 'links') run(t, async () => { show((await A('offer_links', { id, upload: S.upload, connect: S.connect })).page); say('Links saved.', true); }, 'Saving…');
+    if (d === 'live' && sure(t, 'Press again to send the payment email')) run(t, async () => { show((await A('offer_golive', { id })).page); say('Go-live confirmed. The email is on its way.', true); }, 'Sending…');
   });
   document.addEventListener('typed', () => { sum(); });
   addEventListener('hashchange', () => { id = location.hash.slice(1); load(); });

@@ -48,3 +48,5 @@ textarea.t{width:100%}
 .err input[type=checkbox]{outline:2px solid #b42318;outline-offset:2px}
 #cal{min-height:420px;margin:16px 0;overflow:auto}
 @media print{body{background:#fff}.noprint,button,.btn,.logo{display:none!important}.text{max-height:none;overflow:visible;border:0;padding:0}}
+
+.loading{color:var(--mute);padding-top:70px;font-weight:600}.loading .bar{display:block;height:4px;border-radius:4px;margin-bottom:16px;background:linear-gradient(90deg,#e4ebee 0 35%,#4f46e5 50%,#e4ebee 65% 100%);background-size:300% 100%;animation:ld 1.4s linear infinite}@keyframes ld{from{background-position:100% 0}to{background-position:0 0}}@media(prefers-reduced-motion:reduce){.loading .bar{animation:none}}
