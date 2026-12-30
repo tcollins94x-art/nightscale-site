@@ -55,3 +55,4 @@ textarea.t{width:100%}
 .pop>div{background:#fff;border-radius:18px;width:100%;max-width:1000px;height:min(760px,100%);overflow:auto;position:relative}.pop header{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.pop header button{min-height:44px;padding:9px 16px;font-size:15px}
 .pop .wait{padding:60px 22px;text-align:center}.pop .wait .bar{margin:0 auto 16px}
 @media(max-width:620px){.pop{padding:0}.pop>div{border-radius:0;height:100%}}
+.ask h4{font-size:15.5px;margin:18px 0 6px}.ask ol,.ask ul{margin:0 0 12px;padding-left:22px}.ask li{margin-bottom:6px}.end{border-top:4px solid var(--ind)}
