@@ -25,14 +25,14 @@
   const BANDS = [[100, 'Up to 100', 799, 395, 2250], [250, '101 to 250', 1499, 695, 3970], [400, '251 to 400', 1999, 895, 5100], [600, '401 to 600', 2499, 1195, 6820]];
   let id = location.hash.slice(1), R = null;
   const when = d => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' });
-  function sum() { const el = $('#sum'); if (!el) return; const n = Math.floor(NSP.num(S.props)), b = BANDS.find(x => n <= x[0]), ahead = S.term === 'ahead';
-    el.innerHTML = n < 1 ? '' : !b ? '<p class="tag n">Above 600 properties, agree a price first.</p>' : `<ul class="rows"><li><span>Price band</span><b>${b[1]}</b></li><li><span>They pay on signing</span><b>${gbp(b[2] / 2)}</b></li><li><span>They pay on go-live</span><b>${gbp(b[2] / 2 + (ahead ? b[4] : b[3]))}</b></li><li><span>${ahead ? 'From month 7' : 'Then each month'}</span><b>${gbp(b[3])}</b></li></ul>`; }
+  function sum() { const el = $('#sum'); if (!el) return; const n = Math.floor(NSP.num(S.props)), b = BANDS.find(x => n <= x[0]);
+    el.innerHTML = n < 1 ? '' : !b ? '<p class="tag n">Above 600 properties, agree a price first.</p>' : `<ul class="rows"><li><span>Price band</span><b>${b[1]}</b></li><li><span>They pay on signing</span><b>${gbp(b[2] / 2)}</b></li><li><span>They pay on go-live</span><b>${gbp(b[2] / 2 + b[3])}</b></li><li><span>Then each month by Direct Debit</span><b>${gbp(b[3])}</b></li></ul>`; }
   const check = () => need([['company', txt(S.company)], ['contact', txt(S.contact)], ['email', mailOK(S.email), 'Please check their email address.'], ['props', NSP.num(S.props) >= 1], ['props', NSP.num(S.props) <= 600, 'Above 600 properties, agree a price with them first.']]);
-  async function save() { const r = await A('offer_save', { id: id || undefined, doc: { offer: 'letting-agents', company: S.company, contact: S.contact, email: S.email, props: S.props, term: S.term } }); id = r.id; history.replaceState(null, '', '#' + id); }
+  async function save() { const r = await A('offer_save', { id: id || undefined, doc: { offer: 'letting-agents', company: S.company, contact: S.contact, email: S.email, props: S.props, term: '6' } }); id = r.id; history.replaceState(null, '', '#' + id); }
   function form() {
     $('#app').innerHTML = `${logo}${back}<h1>${id ? esc(R.doc.company) : 'Landlord register'}</h1><p class="lead">${R && R.sent_at ? `Sent ${when(R.sent_at)}. ${R.views ? `Opened ${R.views} time${R.views === 1 ? '' : 's'}.` : 'Not opened yet.'} Waiting for them to sign.` : 'They get one email, with one link to read, sign and pay.'}</p>
       ${R && R.missing.length ? `<p class="note bad"><b>It can’t be sent yet.</b> Settings in n8n still needs ${esc(R.missing.join(', '))}.</p>` : ''}
-      <div class="grid">${inp('company', 'Agency')}${inp('contact', 'Contact’s first name')}${inp('email', 'Their email', '', 'email')}${inp('props', 'Properties they manage', '', 'number')}<div class="wide">${sel('term', 'How they’re paying', [['6', '6 months, paid monthly'], ['12', '12 months, with the last month free'], ['ahead', '6 months, paid ahead by bank transfer']])}</div></div>
+      <div class="grid">${inp('company', 'Agency')}${inp('contact', 'Contact’s first name')}${inp('email', 'Their email', '', 'email')}${inp('props', 'Properties they manage', '', 'number')}</div>
       <div id="sum"></div><p class="msg" role="alert"></p><button data-do="send">${R && R.sent_at ? 'Send it again' : 'Send agreement'}</button> <button class="alt" data-do="preview">Save and preview</button>`; sum();
   }
   function progress() {
