@@ -85,3 +85,7 @@
 }
 
 .ns-w{letter-spacing:-.045em;font-weight:800}.ns-sc{font-weight:600;background:linear-gradient(90deg,#06b6d4,#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent}.ns-st{color:#06b6d4}
+
+[aria-busy=true]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.6em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:nsspin .7s linear infinite}
+@keyframes nsspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[aria-busy=true]::before{animation-duration:3s}}

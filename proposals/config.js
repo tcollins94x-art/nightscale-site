@@ -4,5 +4,7 @@
 window.NS_PROPOSALS = {
   api: 'https://nightscale.app.n8n.cloud/webhook/ns-proposals',
   // Set to true to try the pages with fake data and no n8n (nothing is saved or sent).
-  demo: false
+  demo: false,
+  // Set to true once the workflow with the landlord register journey is live in n8n. Shows its button in the admin.
+  offers: false
 };

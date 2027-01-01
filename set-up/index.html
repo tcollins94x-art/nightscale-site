@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Get set up · Nightscale</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://nightscale.app.n8n.cloud" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/proposals/offer.css">
+</head>
+<body>
+<main id="app" class="slim"><div class="loading" role="status"><span class="bar"></span>Getting your page ready…</div></main>
+<script src="/proposals/config.js"></script>
+<script src="/proposals/render.js"></script>
+<script src="/proposals/offer.js"></script>
+<script>
+(async function () {
+  const { $, $$, esc, gbp, id, q, logo, S, inp, sel, chk, mailOK, txt, need, fill, doc, redraw, keep, run, sorry } = OFFER;
+  let D, open = null, tries = 0, saving = '', job = Promise.resolve(true);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // Asks Stripe itself whether they've paid, so nobody waits for its message to reach us.
+  const check = async late => { D = (await NSP.api('offer_check', { id, late })).page; keep(id, D); };
+  const kept = q.get('paid') ? null : keep(id), quick = !!(kept && kept.paid);
+  if (quick) D = kept; else try { await check(); } catch (e) { return sorry(e.message); }
+  // Back from paying: the bank's message can land a few seconds after they do.
+  const landing = () => !D.paid || (q.get('paid') === 'dd' && !D.dd) || (q.get('paid') === 'final' && !D.settled && !D.dd);
+  if (!D.paid && !D.signed) { location.replace('/agreement/?id=' + encodeURIComponent(id)); return; }
+  while (landing() && tries++ < 15) { if (tries === 1) $('#app').innerHTML = logo + '<h1>Just checking your payment</h1><p class="lead">This takes a few seconds.</p>'; await wait(2000); try { await check(); } catch (e) { /* try again */ } }
+  if (!D.paid) { $('#app').innerHTML = `${logo}<h1>Your payment hasn’t reached us yet</h1><p class="lead">If you’ve just paid, please refresh this page in a minute.</p><a class="btn" href="/agreement/?id=${esc(id)}">Go to payment</a>`; return; }
+  Object.assign(S, { dname: D.signed_name, drole: D.signed_role, pemail: D.n.email || D.details.main, phone: D.n.phone, keep: D.n.keepfor === 'other' ? D.n.keep : '', keepfor: D.n.keepfor, abroad: D.n.abroad, box: D.mailbox.box, prov: D.mailbox.prov });
+  const SUB = { kickoff: '20 minutes', data: 'How we look after your landlords’ information', notice: 'What landlords see before they send you anything', mailbox: 'The one your landlords will hear from', uploaded: 'So we can show you every gap' };
+  const step = k => D.steps.find(s => s.key === k), when = d => new Date(d).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' });
+  const nextOpen = () => { const s = D.steps.find(x => !x.done); return s ? s.key : ''; };
+  const itMsg = () => `Hi,\n\nWe’re starting to use a service called Nightscale to email our landlords about the new landlord register. Could you please set up a new mailbox for it?\n\n- Address: ${D.box}, or something similar in our agency’s name\n- It needs to be a full mailbox with its own sign-in, not an alias or a forwarding address\n- It will only be used for this\n\nIf our email is with Microsoft 365, an administrator will also need to approve the connection once. I’ll send you the link for that when the mailbox is ready.\n\nThanks`;
+  const FIELDS = [['Address', 'Every rental property, one row each'], ['Postcode', 'So each certificate finds the right property'], ['Landlord’s name', 'The person or company that owns it'], ['Landlord’s email', 'Without this, we can’t contact them'], ['Landlord’s phone', 'So your team can ring them if they don’t reply']];
+  const EXTRA = [['Certificates you hold', 'Gas, electrical, energy (EPC) and council licence. Put Yes, No or the date for each one'], ['The property', 'Does it have gas? Does it need a council licence? Is it furnished?'], ['The tenancy', 'Start date, number of tenants and number of households'], ['The rent', 'How much, how often it’s paid, and any bills included'], ['The register', 'Has the landlord signed up on GOV.UK yet?']];
+  // Step 5 can't be finished until we've opened their upload page, so it says so plainly and shows what they can do now.
+  const holding = () => !D.upload && step('data').done && !step('uploaded').done, others = () => D.steps.filter(s => !s.done && s.key !== 'uploaded');
+  const pause = () => { const left = others(); return `<div class="ask end"><h3>${left.length ? 'That’s all for this step today' : 'You’ve done everything you can for now'}</h3><p>We’re setting up your private upload page. Nothing’s wrong, and you don’t need to keep this page open.</p>
+    <h4>What happens next</h4><ol><li>We email <b>${esc(D.email)}</b> as soon as your upload page opens.</li><li>You come back here with the link in that email. There’ll be an upload button in this spot.</li><li>You send your list and certificates, and set-up is finished.</li></ol>
+    <h4>What you can do now</h4><ul><li>Export your property list, or <a href="/set-up/nightscale-property-list.xlsx" download>download the blank sheet</a> and fill it in.</li><li>Put all your certificate files in one folder, ready to send.</li></ul>
+    ${left.length ? `<p>You can also finish the other steps:</p><button data-open="${left[0].key}">${esc(left[0].name)}</button>` : ''}</div>`; };
+  const kept4 = () => S.keepfor === 'other' ? S.keep : (D.keepwords || {})[S.keepfor] || '';
+  const msg = '<p class="msg" role="alert"></p>';
+  const BODY = {
+    kickoff: () => step('kickoff').done ? `<p>${D.kick.start ? `You booked <b>${esc(when(D.kick.start))}</b>. If you’ve moved it since, your calendar invite has the latest time.` : 'We’ve agreed your call with you.'}</p>${D.kick.uid ? `<a class="btn" target="_blank" rel="noopener" href="https://cal.com/reschedule/${esc(D.kick.uid)}">Change the time</a>` : '<button class="alt" data-undo="kickoff">Pick another time</button>'}`
+      : `<p>We’ll go through your properties, sort anything that’s holding you up, and agree who checks certificates and rings landlords.</p><div class="grid">${inp('soft', 'Which property software do you use?', 'For example, Alto, Street or Reapit')}${inp('join', 'Is anyone else joining?', 'Add their name and job title')}</div><p>We may need to finish connecting your new email address on the call. If you don’t look after your agency’s email yourself, please invite the person who does.</p>${msg}<button data-do="times">Pick a time</button>`,
+    data: () => step('data').done ? `<p>Signed by <b>${esc(D.sig.name)}</b>, ${esc(D.sig.role)}. We’ve emailed you copies of both agreements.</p>${doc('data', 'Read it again')}`
+      : `<p><b>The main points</b></p><ul><li>The information stays yours. We only use it to run the service for you.</li><li>Our software helps read the certificates, and your team checks every one.</li><li>If you leave, everything goes back to you and is deleted within 30 days.</li><li>If anything goes wrong with the data, we tell you within 24 hours.</li></ul>${doc('data', 'Read the full data agreement')}<div class="grid">${inp('dname', 'Your full name')}${inp('drole', 'Your role')}</div>${chk('dagree', 'I’ve read the data agreement, and I can sign it for the agency.')}${msg}<button data-do="data">Sign data agreement</button>`,
+    notice: () => step('notice').done ? `<p>Approved. It goes on the page where your landlords upload documents.</p>${doc('notice', 'See the notice')}${D.live ? '' : '<button class="alt" data-undo="notice">Change something</button>'}`
+      : `<p>It tells landlords how their information is used. We’ve written it for you, and it needs a few details from you.</p><div class="grid">${inp('pemail', 'Email for questions about their data', '', 'email')}${inp('phone', 'Your office number', '', 'tel')}<div class="wide">${sel('keepfor', 'When you stop managing a property, how long do you keep that landlord’s details?', [['', 'Choose one'], ['1', '1 year'], ['6', '6 years'], ['7', '7 years'], ['other', 'Something else'], ['unsure', 'Not sure']], 'Landlords have a right to know this, so your answer goes in the notice. It’s only about your own files. If you’re not sure, we’ll sort it out on your kickoff call.')}</div><div class="wide" id="keepbox"${S.keepfor === 'other' ? '' : ' hidden'}>${inp('keep', 'How long do you keep them?', 'For example: for 3 years after we stop managing your property')}</div><div class="wide">${sel('abroad', 'Does your email provider store information outside the UK?', [['', 'Choose one'], ['no', 'No, it’s all in the UK'], ['yes', 'Yes'], ['unsure', 'Not sure']], 'Whoever looks after your email will know')}</div></div>${chk('basis', 'We have a genuine need to use this information to get properties ready for the register, and landlords would expect us to. The notice calls this “legitimate interests”.')}${doc('notice', 'Read the notice your landlords will see')}${chk('approve', 'I’ve read the notice, and I’m happy for our landlords to see it.')}${msg}<button data-do="notice">Approve notice</button>`,
+    mailbox: () => D.mailbox.state === 'connected' ? `<p><b>${esc(D.mailbox.box)}</b> is connected.</p>` : D.mailbox.state === 'call' ? `<p>We’ll sort out <b>${esc(D.mailbox.box)}</b> together on your kickoff call. Please have its sign-in details with you.</p><button class="alt" data-undo="mailbox">Change this</button>`
+      : `<div class="ask"><h3>First, you need a new mailbox</h3><p>Your landlords’ emails come from it, and their replies go to it.</p><ul><li>In your agency’s name, such as <b>${esc(D.box)}</b></li><li>Used only for this, not one your team already uses</li><li>A full mailbox with its own sign-in, not a forwarding address</li></ul></div>
+        <details class="doc"><summary>Someone else looks after our email</summary><p>Send them this:</p><pre id="it">${esc(itMsg())}</pre><p><button class="alt" data-do="copy">Copy message</button> <span id="copied" role="status"></span></p></details>
+        <div class="grid">${inp('box', 'Your new email address', '', 'email')}${sel('prov', 'Who is it with?', [['', 'Choose one'], ['ms', 'Microsoft (Outlook)'], ['google', 'Google (Gmail)'], ['other', 'Someone else, or not sure']])}</div>${msg}<div id="conn"></div>`,
+    uploaded: () => !step('data').done ? '<p>Please sign the data agreement first. It protects your landlords’ information before you send it.</p><button data-open="data">Go to the data agreement</button>'
+      : `${step('uploaded').done ? '<p>We’ve got your list and certificate files. You can add more at any time. If your list says you hold a certificate we haven’t had, we’ll ask you for it.</p>' : ''}${holding() ? '<p><b>Your upload page isn’t open yet.</b> We’ll email you when it is. This is what to get ready.</p>' : ''}<h3>What your list needs</h3><p>Export it from your property software if you can. These five matter most:</p><table class="f">${FIELDS.map(f => `<tr><th scope="row">${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</table>
+        <details class="doc"><summary>Other details to include if you have them</summary><p>These help too. If they’re already in your software, leave them in:</p><table class="f">${EXTRA.map(f => `<tr><th scope="row">${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</table><p>Don’t go looking for anything you haven’t got. We’ll tell you what’s missing.</p></details>
+        <p><b>Please leave out</b> tenants’ names, bank details and any passwords. If you can’t export a list, <a href="/set-up/nightscale-property-list.xlsx" download>fill in this blank sheet</a>.</p>
+        <h3 style="margin-top:26px">Your certificate files</h3><p><b>We need the certificates themselves, not only a note on your list.</b> If your list says you have one and it doesn’t reach us, we’ll ask you for it, not the landlord. Upload every one you hold, as a PDF, a scan or a clear phone photo. They can be in any order, with any file name.</p><ul><li>Gas safety certificates</li><li>Electrical reports (EICR)</li><li>Energy certificates (EPC)</li><li>Council licences, if the property needs one</li></ul>
+        ${D.upload ? `<a class="btn" target="_blank" rel="noopener" href="${esc(D.upload)}">Open your upload page</a>${step('uploaded').done ? '' : `<p style="margin:22px 0 4px">When you’re done there, come back here:</p>${chk('list', 'I’ve uploaded our property list')}${chk('files', 'I’ve uploaded every certificate file we hold')}${msg}<button data-do="uploaded">That’s everything I have</button>`}`
+          : step('uploaded').done ? '' : pause()}` };
+  function due() {
+    if (!D.live) return '';
+    const ahead = D.term === 'ahead';
+    if (ahead) {
+      if (D.dd && D.settled) return '<p class="note"><b>You’re live, and your payments are set up.</b> Thank you.</p>';
+      const from = esc(NSP.fmtDate(D.ddfrom)), tick = '<b class="tag y">Done</b>';
+      return `<div class="due"><span>You’re live. Now due</span><strong>${gbp(D.price.rest)}</strong><p>The second half of your set-up fee, ${gbp(D.price.first)}, and your first six months, ${gbp(D.price.ahead)}.</p></div><p class="msg" role="alert"></p>
+        <div class="ask"><h3>1. Set up your Direct Debit ${D.dd ? tick : ''}</h3><p>Nothing is taken today. The first ${gbp(D.price.mo)} is taken on ${from}, then every month.</p>${D.dd ? '' : '<button data-do="dd">Set up your Direct Debit</button>'}</div>
+        <div class="ask" style="margin-bottom:34px"><h3>2. Pay ${gbp(D.price.rest)} by bank transfer ${D.settled ? tick : ''}</h3>${D.settled ? '<p>It’s arrived, thank you.</p>' : `<p>${D.sent ? 'We’re waiting for your transfer. If you’ve sent it, there’s nothing else to do.' : 'The next page shows the account to send it to. Please send the exact amount, with the reference it gives you.'}</p><button${D.sent ? ' class="alt"' : ''} data-do="pay">${D.sent ? 'Show the bank details again' : 'Get the bank details'}</button>`}</div>`;
+    }
+    if (D.dd) return D.settled ? '<p class="note"><b>You’re live, and your payments are set up.</b> Thank you.</p>' : '<p class="note bad"><b>Your last payment didn’t go through.</b> We’ll be in touch to sort it out, so you don’t need to do anything here.</p>';
+    return `<div class="due"><span>You’re live. Now due</span><strong>${gbp(D.price.rest)}</strong><p>The second half of your set-up fee, ${gbp(D.price.first)}, and your first month, ${gbp(D.price.mo)}. After this, it’s ${gbp(D.price.mo)} on the same date each month${D.term === '12' ? ', with month 12 free' : ''}.</p></div><p class="msg" role="alert"></p><button data-do="pay" style="margin-bottom:34px">Pay and set up your Direct Debit</button>`;
+  }
+  const docs = () => { const v = { PRIVACY_EMAIL: S.pemail, AGENCY_PHONE: S.phone, AGENCY_RETENTION: kept4(), EMAIL_ABROAD: D.abroad[S.abroad], LAWFUL_BASIS: S.basis && '“legitimate interests”. We have a genuine need to get what we manage ready for the register, and you’d expect your letting agent to do this.', DATE: NSP.fmtDate() };
+    redraw(k => fill(D[k], v)); };
+  function conn() { const c = $('#conn'); if (!c) return;
+    c.innerHTML = !S.prov ? '' : S.prov === 'ms' && D.connect ? `<p>You’ll sign in on Microsoft’s own page, so we never see the password. If it asks for an administrator, send the link to whoever looks after your email.</p><p><a class="btn" target="_blank" rel="noopener" href="${esc(D.connect)}">Sign in with Microsoft</a></p><p>When that page says it’s connected, come back here:</p><button data-do="connected">It’s connected</button> <button class="alt" data-do="oncall">Do this on the call</button>`
+      : `<p>${S.prov === 'other' ? 'We’ll look at this together on your kickoff call. If your email isn’t with Microsoft or Google, we’ll help you choose a mailbox that works.' : 'We’ll connect this one together on your kickoff call. Please have its sign-in details with you.'}</p><button data-do="oncall">Do this on the call</button>`; }
+  function render() {
+    const n = D.steps.filter(s => s.done).length, all = n === D.steps.length, waiting = holding() && !others().length;
+    $('#app').innerHTML = `${logo}<h1>${D.live ? 'Your Nightscale page' : all ? 'You’re all set' : waiting ? 'You’re done for now' : 'Get set up'}</h1><p class="lead">${D.live ? esc(D.company) : waiting ? 'The only step left is sending us your list and certificates. We’ll email you as soon as your upload page opens.' : all ? `Next, we’ll show you every missing, expired or failed certificate. We aim to do that the same day, and always within 72 hours. We’ll go through it all on your kickoff call.` : `${esc(D.company)}. Your progress is saved, so you can stop and come back.`}</p>${due()}
+      <b style="display:block">${n} of ${D.steps.length} done</b><div class="prog"><i style="width:${n / D.steps.length * 100}%"></i></div>
+      ${D.steps.map((s, i) => { const o = open === s.key, lock = s.key === 'uploaded' && !step('data').done; return `<div class="step${s.done ? ' done' : ''}"><button data-open="${s.key}" aria-expanded="${o}"><span class="dot">${s.done ? '✓' : i + 1}</span><span>${esc(s.name)}<small>${lock ? 'Opens once the data agreement is signed' : s.key === 'uploaded' && holding() ? 'We’ll email you when your upload page opens' : SUB[s.key]}</small></span><em>${saving === s.key ? 'Saving…' : s.done ? (s.key === 'mailbox' && D.mailbox.state === 'call' ? 'On the call' : 'Done') : lock ? 'Locked' : s.key === 'uploaded' && holding() && !o ? 'Not open yet' : o ? 'Close' : 'Open'}</em></button>${o ? `<div class="body">${BODY[s.key]()}</div>` : ''}</div>`; }).join('')}
+      ${all && !D.live ? `<div class="ask"><h3>What happens next</h3><p>${D.props <= 250 ? 'Every landlord who owes something is emailed within 3 working days of us getting your list. ' : ''}Emails go out on weekdays, 8.30am to 6pm.</p><p>No landlord is emailed until the mailbox is connected and you’ve approved the privacy notice. Before the first emails go, we’ll give you a short message to send your landlords, so they know ours are genuine.</p></div>` : ''}
+      <section>${doc('terms', 'Read your signed agreement')}</section>`;
+    docs(); conn();
+  }
+  const move = () => { const t = open && $(`[data-open="${open}"]`); if (t) t.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); };
+  // Redraws around someone who may be typing, without losing their place.
+  function refresh() {
+    const f = document.activeElement, at = f && f.id, pos = at && f.selectionStart, shown = $$('details').map(d => d.open), y = scrollY; render();
+    $$('details').forEach((d, i) => { d.open = !!shown[i]; }); docs();
+    const n = at && document.getElementById(at); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (e) { /* not a text box */ } } scrollTo(0, y);
+  }
+  // Most steps open the next one straight away and save behind it. Signing, undoing and the last step wait for the save.
+  async function saveStep(k, values, undo) {
+    if (!(await job)) return;
+    const send = () => NSP.api('offer_step', { id, step: k, values, undo }).then(r => { D = r.page; keep(id, D); });
+    if (undo || k === 'data' || D.steps.filter(s => !s.done).length < 2) { await send(); open = undo ? k : nextOpen(); render(); move(); return; }
+    const was = JSON.parse(JSON.stringify(D)); step(k).done = true; saving = k;
+    if (k === 'kickoff') D.kick = { start: values.start, uid: values.uid };
+    if (k === 'mailbox') D.mailbox = { box: values.box, state: values.connected ? 'connected' : 'call' };
+    open = nextOpen(); render(); move();
+    job = send().then(() => { saving = ''; refresh(); return true; }, e => {
+      D = was; saving = ''; open = k; render(); move(); job = Promise.resolve(true);
+      OFFER.say(/fetch|network|load failed/i.test(e.message) ? 'That didn’t save. Please check your internet and press it again.' : e.message); return false; });
+  }
+  addEventListener('beforeunload', e => { if (saving) e.preventDefault(); });
+  // Stripe says they've paid but its message hasn't reached us yet. Steps wait here; after 40 seconds we record it ourselves.
+  async function settle() {
+    for (let i = 1; i <= 12; i++) {
+      await wait(4000);
+      try { const late = i >= 10, x = late ? (await NSP.api('offer_check', { id, late })).page : await NSP.api('offer_get', { id }); if (x.paid && x.recorded !== false) { D = x; keep(id, D); refresh(); return true; } } catch (e) { /* try again */ }
+    }
+    job = Promise.resolve(true); return true;
+  }
+  // Cal.com's own calendar. It loads out of sight as soon as this page opens, so it's there when they press the button. Its "booked" message ticks the step.
+  let cal = null;
+  function loadCal() {
+    if (cal) cal.remove(); cal = document.createElement('div'); cal.className = 'pop'; cal.id = 'pop'; cal.at = Date.now(); cal.setAttribute('role', 'dialog'); cal.setAttribute('aria-modal', 'true'); cal.setAttribute('aria-label', 'Pick a time for your kickoff call'); cal.inert = true;
+    cal.innerHTML = '<div><header><b>Pick a time</b><button class="alt" data-close>Close</button></header><div class="wait loading" role="status"><span class="bar"></span><p>Opening the calendar…</p></div><div id="cal"></div></div>'; document.body.append(cal);
+    const mine = cal, wait = $('.wait', cal), direct = `<p>The calendar is taking a while. <a target="_blank" rel="noopener" href="${esc(D.kickoff)}">Open it on Cal.com</a> instead.</p>`;
+    const slow = () => { if (mine === cal && !wait.hidden) wait.innerHTML = direct; };
+    cal.slow = () => setTimeout(slow, 12000);
+    cal.addEventListener('click', e => { if (e.target === mine || e.target.closest('[data-close]')) shut(); });
+    const link = D.kickoff.replace(/^https:\/\/(www\.)?cal\.com\//, '').split('?')[0];
+    (function (C, A, L) { const p = (a, ar) => a.q.push(ar), d = C.document; C.Cal = C.Cal || function () { const c = C.Cal, ar = arguments; if (!c.loaded) { c.ns = {}; c.q = c.q || []; const s = d.createElement('script'); s.src = A; s.onerror = slow; d.head.appendChild(s); c.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; api.q = api.q || []; p(c, ar); return; } p(c, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    if (!loadCal.on) { loadCal.on = 1; Cal('init', { origin: 'https://cal.com' });
+      Cal('on', { action: 'linkReady', callback: () => { const w = $('.wait', cal); if (w) w.hidden = true; } });
+      Cal('on', { action: 'bookingSuccessfulV2', callback: e => { const b = e.detail.data || {}; shut(); cal.at = 0; run(null, () => saveStep('kickoff', { start: b.startTime, uid: b.uid, soft: S.soft, join: S.join })); } }); }
+    Cal('inline', { elementOrSelector: '#cal', calLink: link, config: { name: D.signed_name, email: D.details.main } });
+  }
+  // Free times go out of date, so a calendar that's been waiting over 15 minutes is loaded again.
+  function times() { if (!cal || Date.now() - cal.at > 9e5) loadCal(); cal.classList.add('on'); cal.inert = false; document.body.style.overflow = 'hidden'; $('[data-close]', cal).focus(); cal.slow(); }
+  function shut() { if (!cal || !cal.classList.contains('on')) return; cal.classList.remove('on'); cal.inert = true; document.body.style.overflow = ''; const b = $('[data-do=times]'); if (b) b.focus(); }
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+  const DO = {
+    times: async () => times(),
+    copy: () => navigator.clipboard.writeText(itMsg()).then(() => { $('#copied').textContent = 'Copied'; }, () => { $('#copied').textContent = 'Couldn’t copy. Please select the text instead.'; }),
+    data: () => need([['dname', /\S\s+\S/.test(S.dname || ''), 'Please type your full name.'], ['drole', txt(S.drole)], ['dagree', S.dagree, 'Please tick the box to sign.']]) && saveStep('data', { name: S.dname, role: S.drole, agree: true }),
+    notice: () => need([['pemail', mailOK(S.pemail), 'Please check the email address.'], ['phone', String(S.phone || '').replace(/\D/g, '').length > 9, 'Please add a full phone number.'], ['keepfor', S.keepfor], ['keep', S.keepfor !== 'other' || txt(S.keep)], ['abroad', S.abroad], ['basis', S.basis, 'Please confirm the reason, or ask us about it.'], ['approve', S.approve, 'Please tick the box to approve it.']]) && saveStep('notice', { email: S.pemail, phone: S.phone, keepfor: S.keepfor, keep: S.keep, abroad: S.abroad, basis: true, approve: true }),
+    connected: () => box(true), oncall: () => box(false),
+    uploaded: () => need([['list', S.list, 'Please upload your property list first.'], ['files', S.files, 'Please upload your certificate files too. A list on its own isn’t enough.']]) && saveStep('uploaded', { list: true, files: true }),
+    pay: async () => { location.href = (await NSP.api('offer_pay', { id })).url; },
+    dd: async () => { location.href = (await NSP.api('offer_pay', { id, what: 'dd' })).url; } };
+  const box = connected => need([['box', mailOK(S.box), 'Please add the new address first.'], ['prov', S.prov]]) && saveStep('mailbox', { box: S.box, prov: S.prov, connected });
+  $('#app').addEventListener('click', e => {
+    const t = e.target.closest('[data-do],[data-open],[data-undo]'); if (!t) return;
+    if (t.dataset.open) { open = open === t.dataset.open ? '' : t.dataset.open; render(); return; }
+    if (t.dataset.undo) { S.approve = false; run(t, () => saveStep(t.dataset.undo, {}, true)); return; }
+    if (['copy', 'times'].includes(t.dataset.do)) { DO[t.dataset.do](); return; }
+    const label = t.textContent; run(t, async () => { if ((await DO[t.dataset.do]()) === false) { t.disabled = false; t.textContent = label; } }, ['pay', 'dd'].includes(t.dataset.do) ? 'Opening the payment page…' : t.dataset.do === 'data' ? 'Saving your signature…' : 'Saving…');
+  });
+  document.addEventListener('typed', e => { docs(); if (e.detail === 'prov') conn(); if (e.detail === 'keepfor' && $('#keepbox')) $('#keepbox').hidden = S.keepfor !== 'other'; });
+  NSP.keepWarm(() => ['offer_get', { id }]);
+  open = D.live ? '' : nextOpen(); render(); if (!step('kickoff').done) loadCal();
+  if (D.recorded === false) job = settle();
+  // Shown from this visit's copy first, then brought up to date.
+  else if (quick) NSP.api('offer_get', { id }).then(x => {
+    if (saving || JSON.stringify(x) === JSON.stringify(D)) return;
+    D = x; keep(id, D); if (D.live) open = ''; else if (open && step(open).done) open = nextOpen(); refresh();
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
